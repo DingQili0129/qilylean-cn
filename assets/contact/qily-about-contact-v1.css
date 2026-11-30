@@ -20,6 +20,9 @@
 .qily-about-career h3{font-size:21px!important;margin:0 0 9px!important;color:#0f4b5a!important}
 .qily-about-career p{margin:0 0 14px!important;font-size:17px!important;line-height:1.7!important;color:#3b6264!important}
 .qily-about-career a{display:inline-flex;padding:8px 15px;background:#0f4b5a;border:1px solid #caa15f;border-radius:8px;color:#ffe39b!important;-webkit-text-fill-color:#ffe39b!important;text-decoration:none!important;font-size:16px;font-weight:750}
+/* QILY-ABOUT-P1-20261130: career button hover/tap = same gold #ffe39b as contact buttons. */
+.qily-about-career a:is(:hover,:active){background:#ffe39b!important;border-color:#caa15f!important;color:#0f4b5a!important;-webkit-text-fill-color:#0f4b5a!important}
+.qily-about-career a{-webkit-tap-highlight-color:transparent!important}
 @media(max-width:900px){.qily-unified-qr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.qily-unified-qr-card:nth-child(3){grid-column:1/-1;justify-self:center;width:min(100%,390px)}}
 @media(max-width:680px){.qily-unified-qr-grid,.qily-unified-phone-grid{grid-template-columns:1fr}.qily-unified-qr-card:nth-child(3){grid-column:auto;width:100%}.qily-unified-qr-card{padding:18px 14px}.qily-unified-qr-art{width:min(100%,245px)!important}.qily-unified-email{padding:14px 16px}}
 

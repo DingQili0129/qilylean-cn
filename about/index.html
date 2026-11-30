@@ -5,7 +5,7 @@
   <link id="qilyCnFooterActionsV1Stylesheet" rel="stylesheet" href="/assets/cn-footer-actions-v1.css?v=20261023-cn-public-footer-source-v1">
 <link id="qilyPublicFooterTypeV1" rel="stylesheet" href="/site-public-footer-type-v1.css?v=20261021-footer-type-v4">
 <link id="qilyCnAboutTwoAddressViV1" rel="stylesheet" href="/assets/cn-contact-address-vi-v1.css?v=20261021-two-address-parity">
-<link id="qilyUnifiedAboutContactVI" rel="stylesheet" href="/assets/contact/qily-about-contact-v1.css?v=20261025-contact-parity-v3">
+<link id="qilyUnifiedAboutContactVI" rel="stylesheet" href="/assets/contact/qily-about-contact-v1.css?v=20261130-com-p1-hover-v1">
 <!-- QILY-CN-ABOUT-DUAL-CONTACT-CAREER-RELEASE-20261021 -->
 <!-- QILY-CN-WECHAT-PILL-ALIGNMENT-20261026: route-local override for generic copy button rules.
      Three contact labels MUST occupy the same baseline, with copy feedback out of flex flow. -->
@@ -99,8 +99,8 @@ html:root:root:root:root body main#main #brand-philosophy .qily-philosophy-headi
   font:inherit!important;font-weight:900!important;line-height:1.45!important;
 }
 html:root:root:root:root body main#main #brand-philosophy .qily-philosophy-heading-cta{
-  display:inline!important;margin:0!important;padding:0!important;border:0!important;
-  border-bottom:1px solid #96713c!important;border-radius:0!important;background:transparent!important;
+  display:inline!important;margin:0!important;padding:1px 6px!important;border:0!important;
+  border-bottom:1px solid #96713c!important;border-radius:6px!important;background:transparent!important;
   color:#755326!important;-webkit-text-fill-color:#755326!important;
   font-size:18px!important;font-weight:800!important;line-height:1.35!important;
   text-decoration:none!important;white-space:nowrap!important;
@@ -109,6 +109,12 @@ html:root:root:root:root body main#main #brand-philosophy .qily-philosophy-link-
   display:inline!important;padding:0!important;margin:0 0 0 1px!important;
   color:#755326!important;-webkit-text-fill-color:#755326!important;
   font-size:18px!important;font-weight:800!important;
+}
+/* QILY-ABOUT-P1-20261130: "阅读全文" CTA hover/tap = same gold #ffe39b; kill iOS grey tap flash. */
+html:root:root:root:root body main#main #brand-philosophy > h3.qily-philosophy-entry-heading > a.qily-philosophy-heading-link{-webkit-tap-highlight-color:transparent!important}
+html:root:root:root:root body main#main #brand-philosophy > h3.qily-philosophy-entry-heading > a.qily-philosophy-heading-link:is(:hover,:active) .qily-philosophy-heading-cta,
+html:root:root:root:root body main#main #brand-philosophy > h3.qily-philosophy-entry-heading > a.qily-philosophy-heading-link:is(:hover,:active) .qily-philosophy-link-arrow{
+  background:#ffe39b!important;color:#0f4b5a!important;-webkit-text-fill-color:#0f4b5a!important;border-color:#caa15f!important;
 }
 html:root:root:root:root body main#main #brand-philosophy > h3.qily-philosophy-entry-heading > a.qily-philosophy-heading-link:hover .qily-philosophy-heading-title,
 html:root:root:root:root body main#main #brand-philosophy > h3.qily-philosophy-entry-heading > a.qily-philosophy-heading-link:focus-visible .qily-philosophy-heading-title{
