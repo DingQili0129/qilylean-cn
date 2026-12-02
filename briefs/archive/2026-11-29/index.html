@@ -44,10 +44,883 @@ html main:where([data-cn-source-content])[data-cn-source-body-class~="daily-sing
 .qily-model-fig img{display:block;width:100%;max-width:480px;height:auto;margin:0 auto;border-radius:18px}
 @media (max-width:640px){.qily-model-fig{margin:22px 0}}
 </style><link rel="stylesheet" href="/assets/site-mobile-visual-v1.css?v=afcbda51cef0">
+<style data-cn-lecture-css="v1" data-cn-lecture-source="qilylean/daily/2026-11-08.html">
+/* QilyLean lecture player for 2026-11-08 briefing. Scoped to #qily-lecture / #qilyLecPlayer only; does not touch site styles. */
+#qily-lecture, #qilyLecPlayer{
+  --lec-bg:#f2f5f7; --lec-surface:#ffffff; --lec-surface2:#e9eff3; --lec-ink:#15222e; --lec-ink2:#43545f; --lec-line:#d5dee4;
+  --lec-brand:#0f4b5a; --lec-brand-ink:#ffffff; --lec-accent:#178b94; --lec-accent-soft:#e3f0ee;
+  --lec-player-bg:#0f4b5a; --lec-player-ink:#f4f8f7; --lec-player-ink2:#cfe3de; --lec-player-line:#2a6b78; --lec-gold:#c8a25a; --lec-gold-light:#ffe39b;
+}
+@media (prefers-color-scheme: dark){
+  #qily-lecture, #qilyLecPlayer{
+    --lec-bg:#0c1319; --lec-surface:#141f29; --lec-surface2:#1a2835; --lec-ink:#e7eef3; --lec-ink2:#a7b7c2; --lec-line:#263646;
+    --lec-brand:#8fd0d4; --lec-brand-ink:#073c47; --lec-accent:#8fd0d4; --lec-accent-soft:#14333a;
+    --lec-player-bg:#073c47; --lec-player-ink:#eef4f8; --lec-player-ink2:#bcd6d2; --lec-player-line:#1e5a66;
+  }
+}
+#qilyLectureCta{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;text-decoration:none;border:1px solid #c8a25a;background:#0f4b5a;color:#fff;padding:8px 16px;border-radius:999px}
+#qilyLectureCta:hover{background:#178b94}
+#qily-lecture .qily-lecture-intro{font-size:15.5px;color:var(--lec-ink2)}
+#qily-lecture .chapter{background:var(--lec-surface);border:1px solid var(--lec-line);border-radius:14px;padding:18px 20px;margin-top:12px;transition:border-color .2s}
+#qily-lecture .chapter.active{border-color:var(--lec-accent);box-shadow:0 0 0 1px var(--lec-accent) inset}
+#qily-lecture .chapter-head{display:flex;align-items:center;gap:12px}
+#qily-lecture .ch-num{flex:none;width:40px;height:40px;border-radius:10px;background:var(--lec-surface2);color:var(--lec-brand);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px}
+#qily-lecture .chapter.active .ch-num{background:var(--lec-accent);color:var(--lec-brand-ink)}
+#qily-lecture .chapter h3{margin:0;font-size:17.5px;line-height:1.4;flex:1}
+#qily-lecture .ch-play{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--lec-line);background:var(--lec-surface);color:var(--lec-brand);font:inherit;font-size:13.5px;font-weight:700;padding:7px 13px;border-radius:999px;cursor:pointer}
+#qily-lecture .ch-play:hover{border-color:var(--lec-brand)}
+#qily-lecture .chapter.active .ch-play{background:var(--lec-brand);color:var(--lec-brand-ink);border-color:var(--lec-brand)}
+#qily-lecture .chapter p{margin:10px 0 0;font-size:15.5px;color:var(--lec-ink)}
+#qily-lecture .deliverable{margin-top:12px;background:var(--lec-surface2);border-radius:10px;padding:10px 14px;font-size:13.5px;color:var(--lec-ink2)}
+#qily-lecture .deliverable b{color:var(--lec-brand)}
+#qily-lecture .chapter.sub-flash{box-shadow:0 0 0 2px var(--lec-gold)}
+/* v2.4 follow-the-article: the original section being lectured gets a light-gold background (kept for the whole chapter) plus a gold outline. */
+.lec-follow{background:rgba(255,227,155,.38) !important;outline:2px solid #c8a25a !important;outline-offset:6px;border-radius:10px;transition:background-color .2s ease}
+#qilyLecPlayer .p-follow{display:inline-flex;margin:8px 0 0 0;align-items:center;gap:6px;background:none;border:1px solid var(--lec-player-line);color:var(--lec-player-ink);font:inherit;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer}
+#qilyLecPlayer .p-follow[aria-pressed="false"]{opacity:.6}
+#qilyLecPlayer{position:fixed;left:0;right:0;bottom:var(--qily-dock-footer-h,50px);z-index:50;background:var(--lec-player-bg);color:var(--lec-player-ink);border-top:3px solid var(--lec-gold);box-shadow:0 -10px 34px rgba(5,18,30,.35)}
+#qilyLecPlayer{transition:transform .2s ease,opacity .2s ease}
+#qilyLecPlayer.qily-lec-collapsed{transform:translateY(120%);opacity:0;pointer-events:none}
+#qilyLecPlayer .p-collapse{position:absolute;top:-13px;right:14px;z-index:2;display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 12px;background:var(--lec-player-bg);border:1px solid var(--lec-gold);color:var(--lec-player-ink);font:inherit;font-size:12px;font-weight:700;border-radius:999px;cursor:pointer;box-shadow:0 2px 8px rgba(5,18,30,.25);white-space:nowrap}
+#qilyLecPlayer .p-collapse:hover{border-color:var(--lec-gold-light)}
+#qilyLecMini{position:fixed;right:12px;bottom:calc(var(--qily-dock-footer-h,50px) + 12px);z-index:51;display:none;align-items:center;gap:8px;max-width:min(78vw,340px);background:var(--lec-player-bg);color:var(--lec-player-ink);border:1px solid var(--lec-player-line);border-top:3px solid var(--lec-gold);border-radius:999px;padding:8px 8px 8px 10px;box-shadow:0 8px 24px rgba(5,18,30,.35);cursor:pointer}
+#qilyLecMini.show{display:flex}
+#qilyLecMini .m-play{flex:none;width:34px;height:34px;border-radius:50%;border:none;background:var(--lec-gold);color:#073c47;font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#qilyLecMini .m-title{flex:1;min-width:0;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qilyLecMini .m-expand{flex:none;font-size:13px;color:var(--lec-gold-light);font-weight:900;white-space:nowrap}
+#qilyLecPlayer .player-inner{max-width:880px;margin:0 auto;padding:10px 16px 10px}
+#qilyLecPlayer .p-row{display:flex;align-items:center;gap:10px}
+#qilyLecPlayer .p-now{flex:1;min-width:0}
+#qilyLecPlayer .p-now .k{font-size:11.5px;color:var(--lec-gold-light);font-weight:900;letter-spacing:.12em}
+#qilyLecPlayer .p-now .t{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qilyLecPlayer .p-btn{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--lec-player-line);background:transparent;color:var(--lec-player-ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+#qilyLecPlayer .p-btn:hover{border-color:var(--lec-gold-light)}
+#qilyLecPlayer .p-btn.main{width:48px;height:48px;background:var(--lec-gold);border-color:var(--lec-gold);color:#073c47}
+#qilyLecPlayer .p-btn svg{width:20px;height:20px;fill:currentColor}
+#qilyLecPlayer .p-btn.main svg{width:24px;height:24px}
+#qilyLecPlayer .p-seek{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12.5px;color:var(--lec-player-ink2);font-variant-numeric:tabular-nums}
+#qilyLecPlayer input[type=range]{-webkit-appearance:none;appearance:none;height:6px;border-radius:99px;background:#fff;outline:none;cursor:pointer}
+#qilyLecPlayer input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--lec-gold);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+#qilyLecPlayer input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--lec-gold);border:2px solid #fff}
+#qilyLecPlayer .p-seek input{flex:1}
+#qilyLecPlayer .p-sub{margin-top:8px;padding:7px 10px;background:rgba(255,255,255,.07);border:1px solid var(--lec-player-line);border-radius:10px;cursor:pointer}
+#qilyLecPlayer .p-sub:hover{border-color:var(--lec-gold)}
+#qilyLecPlayer .p-sub .s-cur{font-size:14.5px;line-height:1.5;color:var(--lec-player-ink);min-height:44px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#qilyLecPlayer .p-sub .s-next{font-size:12.5px;line-height:1.4;color:var(--lec-player-ink2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qilyLecPlayer .p-controls{display:none;flex-wrap:wrap;gap:8px 22px;margin-top:10px;align-items:flex-end}
+#qilyLecPlayer .p-controls.open{display:flex}
+/* Settings popover (unified 2026-11-11, user-demanded): the settings panel
+   (.p-controls) floats as a popover directly above the player when open, so
+   the player keeps its collapsed height whether settings are open or closed.
+   Cloned from the visual page v2.4.9 rule; applied to all three lectures. */
+#qilyLecPlayer .p-controls.open{position:absolute!important;bottom:calc(100% + 8px)!important;left:50%!important;transform:translateX(-50%)!important;width:min(880px,calc(100% - 32px))!important;height:186px!important;box-sizing:border-box!important;margin-top:0!important;padding:12px 14px!important;background:var(--lec-player-bg)!important;color:var(--lec-player-ink)!important;border:1px solid var(--lec-player-line)!important;border-top:3px solid var(--lec-gold)!important;border-radius:12px!important;box-shadow:0 -10px 34px rgba(5,18,30,.35)!important;z-index:51!important}
+#qilyLecPlayer .ctl{min-width:150px;flex:1}
+#qilyLecPlayer .ctl label{display:flex;justify-content:space-between;font-size:12px;color:var(--lec-player-ink2);margin-bottom:5px}
+#qilyLecPlayer .ctl label output{color:var(--lec-player-ink);font-weight:700;font-variant-numeric:tabular-nums}
+#qilyLecPlayer .ctl input{width:100%;background:#fff}
+#qilyLecPlayer .chips{display:flex;gap:6px;flex-wrap:wrap}
+#qilyLecPlayer .chip{border:1px solid var(--lec-player-line);background:transparent;color:var(--lec-player-ink);font:inherit;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;cursor:pointer}
+#qilyLecPlayer .chip.on{background:var(--lec-gold);border-color:var(--lec-gold);color:#073c47}
+#qilyLecPlayer .p-toggle{display:inline-flex;margin-top:8px;align-items:center;gap:6px;background:none;border:1px solid var(--lec-player-line);color:var(--lec-player-ink);font:inherit;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer}
+#qilyLecPlayer button:focus-visible,#qilyLecPlayer input:focus-visible,#qilyLecMini:focus-visible{outline:2px solid var(--lec-gold-light);outline-offset:2px}
+@media (max-width:640px){
+  #qilyLecPlayer .ctl{min-width:44%}
+  #qilyLecPlayer .p-sub .s-cur{font-size:14px;min-height:42px}
+}
+
+/* v2.5.0 KTV-style sentence highlight (both lectures), user-approved 2026-11-11.
+   v2.5.2 fix: subtitle .s-cur was rgba(255,227,155,.22) — over the dark-teal
+   player that renders as grey-green, not light gold (browser task 0e0fafea).
+   Use solid #ffe39b + dark ink, same as the chapter-card sentence highlight:
+   Lecture text gets a synchronized background per sentence being spoken,
+   like KTV lyrics — NOT the whole module/card filled.
+   (1) Subtitle current sentence (.s-cur) gets a light-gold tint.
+   (2) Chapter-card text is split into sentence spans; the sentence being
+       spoken gets .on (light-gold bg, dark ink).
+   (3) Follow-the-article (.lec-follow) no longer fills the whole article
+       section — outline only, for location. */
+#qilyLecPlayer .p-sub .s-cur{background:#ffe39b!important;color:#15222e!important;-webkit-text-fill-color:#15222e!important;border-radius:6px!important;padding:2px 6px!important;margin:0 -6px!important}
+#qily-lecture .chapter .lec-sen.on{background:#ffe39b!important;color:#15222e!important;-webkit-text-fill-color:#15222e!important;border-radius:4px!important;padding:1px 3px!important;margin:0 -3px!important}
+/* v2.6.0 article sentence sync (v2.6.1: wrap anchor + following siblings, see JS) (user request 2026-11-11): the sentence being
+   spoken also lights up in the ORIGINAL article text, so the class can follow
+   the lecture from the article alone while the player is collapsed. Same
+   light gold as the subtitle / chapter-card highlight. */
+.lec-art-sen.on{background:#ffe39b!important;color:#15222e!important;-webkit-text-fill-color:#15222e!important;border-radius:4px!important;padding:1px 3px!important;margin:0 -3px!important}
+.lec-follow{background:transparent!important;outline:2px solid #c8a25a!important;outline-offset:6px!important;border-radius:10px!important}
+/* Buttons de-emphasized (2026-11-11, user-demanded): font size matches the
+   subtitle above (~15px), not the oversized 20-21px; smaller padding and no
+   min-height compress the player so the buttons don't stand out. */
+#qilyLecPlayer .p-follow, #qilyLecPlayer .p-toggle{font-size:15px!important;line-height:1.4!important;min-height:0!important;padding:4px 10px!important;font-weight:600!important;margin-top:6px!important}
+
+/* QILY-LECTURE-PLAYER-HARDEN-20261114: pin player / collapse-button / mini-bar
+   geometry. Same proven !important hardening as the visual lecture
+   (improvements/visual/), which Hunter confirmed renders correctly.
+   The model player lacked it, so site-wide CSS could push the "收起" button
+   to the left edge (defect a) and hide the collapsed mini bar (defect b). */
+#qilyLecPlayer{position:fixed!important;left:0!important;right:0!important;bottom:var(--qily-dock-footer-h,50px)!important;z-index:50!important}
+#qilyLecPlayer .p-collapse{position:absolute!important;top:-13px!important;right:14px!important;left:auto!important;z-index:2!important}
+#qilyLecMini{position:fixed!important;right:12px!important;bottom:calc(var(--qily-dock-footer-h,50px) + 12px)!important;z-index:51!important;display:none!important}
+#qilyLecMini.show{display:flex!important}
+/* QILY-LECTURE-DOCKFIX-20261122: player + collapsed mini clear the fixed mainland footer band.
+   The visible bottom bar is the whole footer.footer (position:fixed, z 2147481800), not just #floatDock:
+   footer band height (measured getBoundingClientRect, safe-area=0): 79px at <=820px (dock row 44 + records
+   row 30 + 3px gold border + 2px gaps), 57px at 821-1100px (single row), 49px at >1100px.
+   --qily-cn-footer-space is the dock JS's live-measured footer height (ResizeObserver; includes the
+   safe-area inset when set: 79->113px at safe-area=34). The fallback adds env(safe-area-inset-bottom)
+   for the same growth when the JS value is absent (e.g. waste page at first paint). env() sits INSIDE
+   the fallback only, so a present JS value is never double-counted. Player sits exactly on the footer
+   band (0 gap, same as the 2026-11-08 model); mini keeps the model's 12px gap. Dock itself untouched. */
+#qilyLecPlayer{bottom:var(--qily-cn-footer-space,calc(79px + env(safe-area-inset-bottom,0px)))!important}
+#qilyLecMini{bottom:calc(var(--qily-cn-footer-space,calc(79px + env(safe-area-inset-bottom,0px))) + 12px)!important}
+@media(min-width:821px){
+#qilyLecPlayer{bottom:var(--qily-cn-footer-space,calc(57px + env(safe-area-inset-bottom,0px)))!important}
+#qilyLecMini{bottom:calc(var(--qily-cn-footer-space,calc(57px + env(safe-area-inset-bottom,0px))) + 12px)!important}
+}
+@media(min-width:1101px){
+#qilyLecPlayer{bottom:var(--qily-cn-footer-space,calc(49px + env(safe-area-inset-bottom,0px)))!important}
+#qilyLecMini{bottom:calc(var(--qily-cn-footer-space,calc(49px + env(safe-area-inset-bottom,0px))) + 12px)!important}
+}
+</style>
+<style data-cn-lecture-geometry="v1">@media (min-width:821px){#qilyLecPlayer,#qilyLecMini{--qily-dock-footer-h:49px!important}}</style>
+<style data-qily-lecture-1129-compat="v1">
+/* QILY-LECTURE-1129-COMPAT-20261201: the 1129 page's card CSS forces color
+   on every <span> inside card containers (!important, 1 ID), which would
+   recolor the KTV sentence wrappers (.lec-art-sen) away from the text they
+   wrap (vi-gate light: 35 wrapper violations, all in the terminology block
+   in #logic). Make the wrappers inherit the wrapped text's own
+   color/size/background. Two IDs beat the card rule. :not(.on) keeps the
+   highlight state untouched. */
+main#main section#logic .lec-art-sen:not(.on),
+main#main section#org .lec-art-sen:not(.on),
+main#main section#engineering .lec-art-sen:not(.on),
+main#main section#execution .lec-art-sen:not(.on),
+main#main section#synergy .lec-art-sen:not(.on),
+main#main section#loop .lec-art-sen:not(.on),
+main#main section#closing .lec-art-sen:not(.on){color:inherit!important;-webkit-text-fill-color:inherit!important;font-size:inherit!important;line-height:inherit!important;background-color:inherit!important}
+/* Keep the KTV highlight (.on) winning over the card rule too. */
+main#main section#logic .lec-art-sen.on,
+main#main section#org .lec-art-sen.on,
+main#main section#engineering .lec-art-sen.on,
+main#main section#execution .lec-art-sen.on,
+main#main section#synergy .lec-art-sen.on,
+main#main section#loop .lec-art-sen.on,
+main#main section#closing .lec-art-sen.on{background:#ffe39b!important;color:#15222e!important;-webkit-text-fill-color:#15222e!important;border-radius:4px!important;padding:1px 3px!important;margin:0 -3px!important}
+</style>
 </head><body data-qily-site="com" data-cn-source-parity="v1" class="module-page qily-pro-v24 qily-knowledge-brief-page qily-value-brief daily-single-page" data-qily-daily-layout="rich" data-qily-brief-parity="v1"><a class="skip" href="#main">跳到主要内容</a><header class="site-header"><div class="header-inner"><a class="brand" href="/" aria-label="返回QilyLean首页" title="返回首页">QilyLean | <span>启力精益</span></a><div class="qily-cn-nav-shell" data-qily-cn-nav-shell="v7"><nav class="nav" aria-label="主导航" data-qily-cn-nav-contract="20260926-v7-bridge" id="qilyCnPrimaryNavigation" data-qily-cn-nav-rail="static-v1"><a href="/" data-qily-nav-key="home">首页</a><a href="/archive/profile/capabilities/" data-qily-nav-key="capabilities">能力体系</a><a href="/archive/profile/tools/" data-qily-nav-key="tools">改善工具</a><a href="/lean/" data-qily-nav-key="lean">精益生产</a><a href="/notes/" data-qily-nav-key="projects">代表项目</a><a href="/trust/" data-qily-nav-key="trust">信任中心</a><a href="/knowledge/" data-qily-nav-key="knowledge" aria-current="page">知识资产</a><a href="/resources/" data-qily-nav-key="resources">资源协同</a><a href="/about/" data-qily-nav-key="contact">关于我们</a></nav><div class="qily-primary-nav-scroll-rail" role="scrollbar" aria-label="一级导航左右滑动条" aria-controls="qilyCnPrimaryNavigation" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0%" aria-disabled="true" tabindex="-1" data-qily-nav-overflow="false"><span class="qily-primary-nav-scroll-thumb" aria-hidden="true"></span></div></div><div id="qilyCnTranslateV3" class="qily-cn-translate" data-qily-static-first-paint="v1" data-qily-header-utility="translation" data-qily-translation-provider="qilylean-api" data-qily-translation-engine="youdao" translate="no" role="group" aria-label="网页翻译"><span class="qily-cn-translate__mark" aria-hidden="true">🌐</span><select class="qily-cn-translate__select" aria-label="选择网站语言"><option value="zh-CN">中文简体</option><option value="zh-TW">中文繁体</option><option value="en">English</option><option value="__more__">其他</option></select><span class="qily-cn-translate__provider">站内翻译</span><div class="qily-cn-language-more" hidden role="dialog" aria-label="更多翻译语言"></div></div></div></header><main id="main" data-cn-source-content="qilylean/daily/2026-11-29.html" data-qily-knowledge-brief="sales-direction-engine-execution-20261129" data-cn-source-body-class="module-page qily-pro-v24 qily-knowledge-brief-page qily-value-brief daily-single-page" data-cn-source-from-body="false" data-cn-source-scrollbar-gutter="auto" data-cn-source-body-data-qily-vi-shell="v4-formal" data-cn-source-body-data-qily-daily-layout="rich">
 <section class="knowledge-brief-top-nav"><div class="module-inner"><nav class="brief-adjacent top" aria-label="简报翻页"><a href="/briefs/archive/2026-11-26/" data-qily-interaction="route" class="qily-route-action">← 上一期</a><a class="directory qily-route-action" href="/briefs/" data-qily-interaction="route">返回精选简报目录</a><span>已是最新一期</span></nav></div></section><section class="module-hero knowledge-brief-hero" aria-labelledby="briefTitle" data-qily-vi-v4-surface="secondary-content"><div class="module-inner">
 <span class="module-eyebrow">CURATED ENGINEERING BRIEF</span>
 <h1 id="briefTitle">销售是方向盘，工程是发动机，管理层卓越执行力决定企业能否走得更快、更稳、更远</h1><p class="module-lead">市场引领方向 · 工程驱动制造 · 卓越执行保障价值</p>
-<p class="lean-brief-date"><time datetime="2026-11-29">2026-11-29</time>｜2026年第48周 · 周日精选 · 企业经营管理 / 制造工程 / 精益管理</p>
-</div></section><nav class="lean-brief-toc module-inner" aria-label="本期目录"><a href="#logic">重新认识制造型企业的经营逻辑</a><a href="#org">值得反思的组织架构与管理现象</a><a href="#engineering">工程部不应只是辅助性部门</a><a href="#execution">管理层卓越执行力</a><a href="#synergy">从订单驱动走向协同驱动</a><a href="#loop">建立卓越经营的价值闭环</a><a href="#closing">结语</a></nav><article class="post knowledge-brief-article" id="2026-11-29" data-brief-title="销售是方向盘，工程是发动机，管理层卓越执行力决定企业能否走得更快、更稳、更远" data-brief-summary="从传统制造业组织架构出发，解析销售、研发、工程、设备、生产及管理层卓越执行力之间的关系，探讨精益制造、工程技术与持续改善如何共同构建企业核心竞争力。" data-brief-theme="卓越经营管理" data-related-briefings='[{"t":"让改善走在制造之前","u":"/briefs/archive/2026-11-26/","s":"从现场降本到全价值链价值创造"},{"t":"从EVT到MP","u":"/briefs/archive/2026-07-29/","s":"PE、IE、NPI、ME形成量产交付闭环"}]'><section id="logic" class="module-section knowledge-brief-section"><div class="module-inner lean-brief-copy"><div class="module-heading"><h2>一、重新认识制造型企业的经营逻辑</h2></div><p>如果将一家传统制造型企业比作一辆汽车，那么：</p> <div class="checklist brief-terminology-audit" data-daily-terminology-audit="2026-11-29"> <strong>本期术语：</strong><a href="/archive/knowledge/terminology/?opl=DFMEA" data-qily-interaction="route" class="qily-route-action">DFMEA｜设计失效模式及后果分析</a>、<a href="/archive/knowledge/terminology/?opl=PFMEA" data-qily-interaction="route" class="qily-route-action">PFMEA｜过程失效模式及后果分析</a>、<a href="/archive/knowledge/terminology/?opl=AUTOMATION" data-qily-interaction="route" class="qily-route-action">AUTOMATION｜自动化适配</a>、<a href="/archive/knowledge/terminology/?opl=DIGITALIZATION" data-qily-interaction="route" class="qily-route-action">DIGITALIZATION｜数智化</a>。点击进入中文诠释与单点培训课件。 </div> <ul><li><strong>销售部是方向盘</strong>——引领市场方向，识别客户需求，获取订单。</li><li><strong>研发部是产品设计系统</strong>——定义产品、技术及产品竞争力。</li><li><strong>工程部是发动机</strong>——构建制造技术能力，驱动效率、成本与品质改善。</li><li><strong>设备部是动力保障系统</strong>——保障设备稳定运行与技术升级。</li><li><strong>生产部是传动系统</strong>——将工程技术能力转化为实际产出。</li><li><strong>品质部是安全保障系统</strong>——保障制造过程与产品质量。</li><li><strong>PMC部是计划协调系统</strong>——统筹生产计划、物料与交付。</li><li><strong>采购部是资源供给系统</strong>——保障供应链稳定。</li><li><strong>财务部是经营仪表盘</strong>——监测成本、效率与经营成果。</li><li><strong>数智化系统是电子控制系统</strong>——实现信息协同、数据驱动与智能决策。</li></ul><p>而企业管理层，则是驾驶员与控制中枢。</p><p>所谓管理，就是明确方向、配置资源、组织协同、监督执行、验证结果，把各专业职能整合为企业整体经营竞争力，让战略转化为经营成果。</p><p>管理层需要明确方向、制定战略、配置资源、组织协同、监督执行、验证结果，并根据经营反馈不断调整企业前进方向。</p><p>方向盘决定往哪里走，发动机决定能够提供多大的动力，而管理层卓越执行力决定企业能否真正将战略转化为经营成果。</p><p>需要强调的是，这是一种经营管理的类比模型，并非要求所有企业机械地按照汽车零部件设置部门。</p></div></section><section id="org" class="module-section knowledge-brief-section"><div class="module-inner lean-brief-copy"><div class="module-heading"><h2>二、值得反思的传统制造业组织架构与管理现象</h2></div><p>纵观传统制造业，部分中小型制造企业已经建立相对完善的组织架构，设有工程部、研发部、设备部等专业职能部门。</p><p>但这种组织配置并非普遍现象。</p><p>部分企业仍然以销售、生产、品质、采购等职能为经营管理主体，将工程技术、产品研发、设备管理及持续改善职能分散于其他部门，甚至缺乏明确的职责归属与系统性的管理机制。</p><p>问题的本质并不在于企业是否设置独立的工程部，而在于经营管理层是否真正认识到工程技术职能的战略价值。</p><p>研发部解决从市场需求到产品设计的问题。</p><p>工程部解决从产品设计到高效、稳定、低成本量产的问题。</p><p>设备部解决设备运行稳定性、技术保障与设备全生命周期管理的问题。</p><p>生产部解决从制造资源到产品实际交付的问题。</p><p>管理层则需要通过卓越执行力，将各专业职能有效整合，形成企业整体经营竞争力。</p><p>即便企业已经设置工程部、研发部、设备部，如果职责边界模糊、资源配置不足、部门壁垒严重、决策效率低下、改善项目缺乏执行闭环，同样难以发挥专业职能的真正价值。</p><p>组织架构的完整，不代表组织能力的完善。</p><p>专业人才的配置，不代表专业价值的实现。</p><p>管理制度的建立，不代表管理执行的有效。</p><p>企业应当根据自身规模、产品复杂程度、制造工艺及发展阶段，合理设置组织架构，而不是盲目追求部门数量与组织形式。</p><p><strong>中/小型制造企业可以精简组织架构，但不能缺失核心职能；可以一人多岗，但不能职责不清；可以分阶段建设管理体系，但不能缺乏管理层卓越执行力。</strong></p></div></section><section id="engineering" class="module-section knowledge-brief-section"><div class="module-inner lean-brief-copy"><div class="module-heading"><h2>三、工程部不应只是辅助性部门</h2></div><p>工程部真正的价值，不仅仅在于设备维修、工装制作、作业指导书编制及现场异常处理，更在于构建企业持续发展的制造竞争力。</p><p>成熟制造型企业的工程职能，应当涵盖以下六大领域。</p><h3>01｜产品工业化</h3><p>NPI新品导入、DFMEA设计失效模式及后果分析、工艺开发、试产验证及量产导入。</p><p>将产品设计转化为可稳定、可重复、可规模化的制造过程。</p><h3>02｜制造效率提升</h3><p>标准工时、生产线平衡、单件流、瓶颈改善、人机协同及产能优化。</p><p>通过工业工程方法，提升人员、设备、场地及时间资源的综合利用效率。</p><h3>03｜制造成本优化</h3><p>消除制造过程中的七大浪费，优化工艺路线、人员配置、设备投入及生产组织方式。</p><p>通过持续改善降低单位产品制造成本。</p><h3>04｜制造技术升级</h3><p>自动化技术、工装治具创新、设备技术改造及先进制造工艺应用。</p><p>从依赖人工经验逐步转向标准化、自动化与智能化制造。</p><h3>05｜精益制造体系建设</h3><p>标准化、目视化、价值流改善、快速换型及持续改善机制建设。</p><p>让改善从单点项目转化为组织能力。</p><h3>06｜数智化工厂规划</h3><p>工厂布局、制造数据治理、信息系统协同、数字化管理及智能制造规划与实施。</p><p>推动传统制造向数字化、网络化、智能化升级。</p><p>销售创造市场机会，研发创造产品，工程构建制造能力，生产实现产品价值。</p><p>这些职能必须协同运行，而不是各自为政。</p></div></section><section id="execution" class="module-section knowledge-brief-section"><div class="module-inner lean-brief-copy"><div class="module-heading"><h2>四、管理层卓越执行力，才是企业经营战略落地的根本保障</h2></div><p>企业发展过程中，拥有先进设备、优秀工程技术人才、完善管理制度及科学改善方案，固然重要。</p><p>但如果管理层缺乏卓越执行力，这些资源和能力就难以充分转化为实际经营成果。</p><p>卓越执行力绝不是简单地发布指令、召开会议、催促进度，更不是将执行责任单方面转移给基层员工。</p><p>真正的管理层卓越执行力，应当具备七项核心能力。</p><h3>01｜战略决策力</h3><p>明确企业发展方向、经营目标与资源投入优先级。</p><p>避免部门各自为战，确保组织目标一致。</p><h3>02｜目标分解力</h3><p>将企业战略转化为可量化、可执行、可追踪的部门目标与项目任务。</p><p>明确责任人、完成节点、验收标准及预期收益。</p><h3>03｜资源配置力</h3><p>为项目实施提供必要的人力、物力、财力、技术支持及组织授权。</p><p>不能只要求结果，却不提供实现结果所需的资源。</p><h3>04｜组织协同力</h3><p>打破部门壁垒，建立跨部门项目推进机制。</p><p>让销售、研发、工程、设备、生产、品质、PMC及采购形成有效协同。</p><h3>05｜过程管控力</h3><p>建立项目里程碑、异常反馈、问题升级与PDCA管理机制。</p><p>及时识别执行偏差，解决影响项目进度的关键问题。</p><h3>06｜结果验收力</h3><p>以实际数据和经营成果验证项目价值。</p><p>不仅检查任务是否完成，更要确认改善是否有效、收益是否真实、标准是否建立。</p><h3>07｜持续改善力</h3><p>将经过验证的改善成果标准化、制度化，并推动横向复制。</p><p>让一次改善成为长期组织能力。</p><p>管理者不能只要求下属具备执行力，却忽略自身的决策效率、资源配置能力与组织协调能力。</p><p>管理层的执行力，首先体现在自身是否能够履行管理职责、及时做出决策、兑现管理承诺，以及主动消除组织内部的执行障碍。</p><p><strong>卓越执行力始于管理层，贯穿组织全层级，最终体现于经营成果。</strong></p></div></section><section id="synergy" class="module-section knowledge-brief-section"><div class="module-inner lean-brief-copy"><div class="module-heading"><h2>五、从订单驱动走向市场、工程与管理协同驱动</h2></div><p>传统订单驱动型企业：</p><p>订单增长 → 增加人员与设备 → 管理复杂度上升 → 经营成本增加 → 利润空间可能受到挤压。</p><p>具备工程思维与卓越执行力的企业：</p><p>市场需求 → 战略决策 → 工程技术改善 → 管理层高效协同 → 制造能力提升 → 单位成本优化 → 核心竞争力增强 → 持续改善。</p><p>两种经营模式的根本区别，在于企业究竟是依靠资源的不断投入实现规模增长，还是依靠组织能力与制造技术的不断升级实现高质量发展。</p><p>工程技术投入不是简单增加管理成本，而应当通过效率、质量、交付及成本改善，创造可验证的经营价值。</p><p>当然，工程投入也必须经过合理的投资评估、项目验证与收益核算，不能为了自动化而自动化，为了数字化而数字化。</p></div></section><section id="loop" class="module-section knowledge-brief-section"><div class="module-inner lean-brief-copy"><div class="module-heading"><h2>六、建立卓越经营的价值闭环</h2></div><p>企业经营不能停留在战略规划、会议决议与改善方案层面。</p><p>真正的管理闭环应当是：</p><p><strong>市场引领 → 战略决策 → 工程驱动 → 卓越执行 → 生产交付 → 价值验证 → 标准固化 → 持续改善。</strong></p><figure class="qily-model-fig" aria-label="制造型企业卓越经营模型：市场引领方向，工程驱动制造，卓越执行保障价值"><img src="/briefs/archive/2026-11-29/model-diagram-20261129.svg" alt="制造型企业卓越经营模型：市场需求经销售、管理层、研发、工程、设备、生产、品质保障形成客户价值，组织资源协同保障，持续改善反馈回管理层" loading="lazy"></figure><p>优秀的企业，不仅能够发现问题、分析问题、制定方案，更重要的是能够有效执行、解决问题、验证成果，并将改善成果沉淀为可持续、可复制的组织能力。</p><p>管理层既是持续改善的倡导者，也是持续改善的践行者、推动者和保障者。</p><p>改善不是某一个部门的职责，而是整个企业的经营管理责任。</p></div></section><section id="closing" class="module-section knowledge-brief-section"><div class="module-inner lean-brief-copy"><div class="module-heading"><h2>七、结语</h2></div><p>销售决定企业的市场机会，工程决定企业的制造竞争力，管理层卓越执行力决定企业的发展质量，持续改善决定企业的长期生命力。</p><p>方向盘再灵敏，没有强劲的发动机，也难以走得更快。</p><p>发动机再强劲，没有卓越的驾驶与控制能力，也未必能够走得更稳、更远。</p><p>真正具有生命力的制造型企业，应当：</p><p>以市场为导向，以研发创造产品，以工程技术为动力，以管理层卓越执行力为保障，以持续改善为经营常态，以价值创造为最终目标。</p><p><strong>IE精髓：永远有更好的方法。</strong></p><p><strong>改善没有终点，协同创造价值。</strong></p><p>—— QilyLean｜启力精益</p></div></section></article><section class="knowledge-brief-top-nav"><div class="module-inner"><nav class="brief-adjacent bottom" aria-label="简报翻页"><a href="/briefs/archive/2026-11-26/" data-qily-interaction="route" class="qily-route-action">← 上一期</a><a class="directory qily-route-action" href="/briefs/" data-qily-interaction="route">返回精选简报目录</a><span>已是最新一期</span></nav></div></section></main><footer class="footer"><div class="footer-inner"><nav id="floatDock" class="footer-actions qily-float-dock qily-page-action-nav" aria-label="精益制造经验分享页面快捷导航" data-qily-footer-contract="top,previous,search,current" data-qily-standalone-dock="v5.8" data-qily-dock-layout="fixed-bottom-footer-navigation"><button type="button" class="qily-float-btn qily-float-top" data-action="top" data-qily-footer-action="top" aria-label="回到顶部" title="回到顶部" data-qily-label-owner="dock-v5.8-footer"><span class="qily-dock-label" aria-hidden="true"><span>回到顶部</span></span></button><button type="button" class="qily-float-btn qily-float-previous" data-action="previous" data-qily-footer-action="previous" aria-label="上一网页" title="上一网页" data-qily-label-owner="dock-v5.8-footer"><span class="qily-dock-label" aria-hidden="true"><span>上一网页</span></span></button><button type="button" class="qily-float-btn qily-float-search" data-action="search" data-qily-footer-action="search" aria-label="本站搜索" title="本站搜索" data-qily-label-owner="dock-v5.8-footer"><span class="qily-dock-label" aria-hidden="true"><span>本站搜索</span></span></button><button type="button" class="qily-float-btn qily-float-current" data-action="current" data-qily-footer-action="current" aria-label="分享当前" title="分享当前" data-qily-label-owner="dock-v5.8-footer"><span class="qily-dock-label" aria-hidden="true"><span>分享当前</span></span></button></nav></a></span></div></footer><script defer src="/assets/cn-translate-baidu-v1.js?v=20261017-cn-mainland-nmt-v2&header_sha=63f95edd14c0"></script><script defer src="/assets/cn-footer-actions-v1.js?v=20261130-com-dock-full-v2&share=20261028-cn-copy-first-v1"></script><script defer src="/assets/cn-nav-rail-v1.js?v=20261021-nav-rail-v23-about&anchors=20261013-v1&header_sha=7ffec4f7bde2&aboutcareer=20261021-about-contact-career-v1"></script><script defer data-cn-native-prefetch="v2" src="/assets/site-native-prefetch-v1.js?v=ea5701e39d92"></script>
-<script defer data-cn-source-actions="v1" src="/assets/source-content/daily-knowledge-enhancement.js?v=f72c002fea1d"></script><script defer data-cn-source-runtime="v1" src="/assets/public-content-interactions.js?v=23f82e035fa2"></script></body></html>
+<p class="lean-brief-date"><time datetime="2026-11-29">2026-11-29</time>｜2026年第48周 · 周日精选 · 企业经营管理 / 制造工程 / 精益管理</p> <p><a id="qilyLectureCta" href="#qily-lecture"><svg class="qily-lecture-icon" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 13v-1a9 9 0 0 1 18 0v1"></path><rect x="3" y="12" width="4" height="8" rx="2"></rect><rect x="17" y="12" width="4" height="8" rx="2"></rect></svg>语音讲课 · 全文四十二段，约 23 分钟</a></p>
+</div></section><nav class="lean-brief-toc module-inner" aria-label="本期目录"><a href="#logic">重新认识制造型企业的经营逻辑</a><a href="#org">值得反思的组织架构与管理现象</a><a href="#engineering">工程部不应只是辅助性部门</a><a href="#execution">管理层卓越执行力</a><a href="#synergy">从订单驱动走向协同驱动</a><a href="#loop">建立卓越经营的价值闭环</a><a href="#closing">结语</a></nav><article class="post knowledge-brief-article" id="2026-11-29" data-brief-title="销售是方向盘，工程是发动机，管理层卓越执行力决定企业能否走得更快、更稳、更远" data-brief-summary="从传统制造业组织架构出发，解析销售、研发、工程、设备、生产及管理层卓越执行力之间的关系，探讨精益制造、工程技术与持续改善如何共同构建企业核心竞争力。" data-brief-theme="卓越经营管理" data-related-briefings='[{"t":"让改善走在制造之前","u":"/briefs/archive/2026-11-26/","s":"从现场降本到全价值链价值创造"},{"t":"从EVT到MP","u":"/briefs/archive/2026-07-29/","s":"PE、IE、NPI、ME形成量产交付闭环"}]'><section id="logic" class="module-section knowledge-brief-section"><div class="module-inner lean-brief-copy"><div class="module-heading"><h2>一、重新认识制造型企业的经营逻辑</h2></div><p>如果将一家传统制造型企业比作一辆汽车，那么：</p> <div class="checklist brief-terminology-audit" data-daily-terminology-audit="2026-11-29"> <strong>本期术语：</strong><a href="/archive/knowledge/terminology/?opl=EXCELLENT_EXECUTION" data-qily-interaction="route" class="qily-route-action">卓越执行力｜把决策、计划和标准变成结果的能力，并且又快又好、可验证、可固化。</a><a href="/archive/knowledge/terminology/?opl=DFMEA" data-qily-interaction="route" class="qily-route-action">DFMEA｜设计失效模式及后果分析</a>、<a href="/archive/knowledge/terminology/?opl=PFMEA" data-qily-interaction="route" class="qily-route-action">PFMEA｜过程失效模式及后果分析</a>、<a href="/archive/knowledge/terminology/?opl=AUTOMATION" data-qily-interaction="route" class="qily-route-action">AUTOMATION｜自动化适配</a>、<a href="/archive/knowledge/terminology/?opl=DIGITALIZATION" data-qily-interaction="route" class="qily-route-action">DIGITALIZATION｜数智化</a>。点击进入中文诠释与单点培训课件。 </div> <ul><li><strong>销售部是方向盘</strong>——引领市场方向，识别客户需求，获取订单。</li><li><strong>研发部是产品设计系统</strong>——定义产品、技术及产品竞争力。</li><li><strong>工程部是发动机</strong>——构建制造技术能力，驱动效率、成本与品质改善。</li><li><strong>设备部是动力保障系统</strong>——保障设备稳定运行与技术升级。</li><li><strong>生产部是传动系统</strong>——将工程技术能力转化为实际产出。</li><li><strong>品质部是安全保障系统</strong>——保障制造过程与产品质量。</li><li><strong>PMC部是计划协调系统</strong>——统筹生产计划、物料与交付。</li><li><strong>采购部是资源供给系统</strong>——保障供应链稳定。</li><li><strong>财务部是经营仪表盘</strong>——监测成本、效率与经营成果。</li><li><strong>数智化系统是电子控制系统</strong>——实现信息协同、数据驱动与智能决策。</li></ul><p>而企业管理层，则是驾驶员与控制中枢。</p><p>所谓管理，就是明确方向、配置资源、组织协同、监督执行、验证结果，把各专业职能整合为企业整体经营竞争力，让战略转化为经营成果。</p><p>管理层需要明确方向、制定战略、配置资源、组织协同、监督执行、验证结果，并根据经营反馈不断调整企业前进方向。</p><p>方向盘决定往哪里走，发动机决定能够提供多大的动力，而管理层卓越执行力决定企业能否真正将战略转化为经营成果。</p><p>需要强调的是，这是一种经营管理的类比模型，并非要求所有企业机械地按照汽车零部件设置部门。</p></div></section><section id="org" class="module-section knowledge-brief-section"><div class="module-inner lean-brief-copy"><div class="module-heading"><h2>二、值得反思的传统制造业组织架构与管理现象</h2></div><p>纵观传统制造业，部分中小型制造企业已经建立相对完善的组织架构，设有工程部、研发部、设备部等专业职能部门。</p><p>但这种组织配置并非普遍现象。</p><p>部分企业仍然以销售、生产、品质、采购等职能为经营管理主体，将工程技术、产品研发、设备管理及持续改善职能分散于其他部门，甚至缺乏明确的职责归属与系统性的管理机制。</p><p>问题的本质并不在于企业是否设置独立的工程部，而在于经营管理层是否真正认识到工程技术职能的战略价值。</p><p>研发部解决从市场需求到产品设计的问题。</p><p>工程部解决从产品设计到高效、稳定、低成本量产的问题。</p><p>设备部解决设备运行稳定性、技术保障与设备全生命周期管理的问题。</p><p>生产部解决从制造资源到产品实际交付的问题。</p><p>管理层则需要通过卓越执行力，将各专业职能有效整合，形成企业整体经营竞争力。</p><p>即便企业已经设置工程部、研发部、设备部，如果职责边界模糊、资源配置不足、部门壁垒严重、决策效率低下、改善项目缺乏执行闭环，同样难以发挥专业职能的真正价值。</p><p>组织架构的完整，不代表组织能力的完善。</p><p>专业人才的配置，不代表专业价值的实现。</p><p>管理制度的建立，不代表管理执行的有效。</p><p>企业应当根据自身规模、产品复杂程度、制造工艺及发展阶段，合理设置组织架构，而不是盲目追求部门数量与组织形式。</p><p><strong>中/小型制造企业可以精简组织架构，但不能缺失核心职能；可以一人多岗，但不能职责不清；可以分阶段建设管理体系，但不能缺乏管理层卓越执行力。</strong></p></div></section><section id="engineering" class="module-section knowledge-brief-section"><div class="module-inner lean-brief-copy"><div class="module-heading"><h2>三、工程部不应只是辅助性部门</h2></div><p>工程部真正的价值，不仅仅在于设备维修、工装制作、作业指导书编制及现场异常处理，更在于构建企业持续发展的制造竞争力。</p><p>成熟制造型企业的工程职能，应当涵盖以下六大领域。</p><h3>01｜产品工业化</h3><p>NPI新品导入、DFMEA设计失效模式及后果分析、工艺开发、试产验证及量产导入。</p><p>将产品设计转化为可稳定、可重复、可规模化的制造过程。</p><h3>02｜制造效率提升</h3><p>标准工时、生产线平衡、单件流、瓶颈改善、人机协同及产能优化。</p><p>通过工业工程方法，提升人员、设备、场地及时间资源的综合利用效率。</p><h3>03｜制造成本优化</h3><p>消除制造过程中的七大浪费，优化工艺路线、人员配置、设备投入及生产组织方式。</p><p>通过持续改善降低单位产品制造成本。</p><h3>04｜制造技术升级</h3><p>自动化技术、工装治具创新、设备技术改造及先进制造工艺应用。</p><p>从依赖人工经验逐步转向标准化、自动化与智能化制造。</p><h3>05｜精益制造体系建设</h3><p>标准化、目视化、价值流改善、快速换型及持续改善机制建设。</p><p>让改善从单点项目转化为组织能力。</p><h3>06｜数智化工厂规划</h3><p>工厂布局、制造数据治理、信息系统协同、数字化管理及智能制造规划与实施。</p><p>推动传统制造向数字化、网络化、智能化升级。</p><p>销售创造市场机会，研发创造产品，工程构建制造能力，生产实现产品价值。</p><p>这些职能必须协同运行，而不是各自为政。</p></div></section><section id="execution" class="module-section knowledge-brief-section"><div class="module-inner lean-brief-copy"><div class="module-heading"><h2>四、管理层卓越执行力，才是企业经营战略落地的根本保障</h2></div><p>企业发展过程中，拥有先进设备、优秀工程技术人才、完善管理制度及科学改善方案，固然重要。</p><p>但如果管理层缺乏卓越执行力，这些资源和能力就难以充分转化为实际经营成果。</p><p>卓越执行力绝不是简单地发布指令、召开会议、催促进度，更不是将执行责任单方面转移给基层员工。</p><p>真正的管理层卓越执行力，应当具备七项核心能力。</p><h3>01｜战略决策力</h3><p>明确企业发展方向、经营目标与资源投入优先级。</p><p>避免部门各自为战，确保组织目标一致。</p><h3>02｜目标分解力</h3><p>将企业战略转化为可量化、可执行、可追踪的部门目标与项目任务。</p><p>明确责任人、完成节点、验收标准及预期收益。</p><h3>03｜资源配置力</h3><p>为项目实施提供必要的人力、物力、财力、技术支持及组织授权。</p><p>不能只要求结果，却不提供实现结果所需的资源。</p><h3>04｜组织协同力</h3><p>打破部门壁垒，建立跨部门项目推进机制。</p><p>让销售、研发、工程、设备、生产、品质、PMC及采购形成有效协同。</p><h3>05｜过程管控力</h3><p>建立项目里程碑、异常反馈、问题升级与PDCA管理机制。</p><p>及时识别执行偏差，解决影响项目进度的关键问题。</p><h3>06｜结果验收力</h3><p>以实际数据和经营成果验证项目价值。</p><p>不仅检查任务是否完成，更要确认改善是否有效、收益是否真实、标准是否建立。</p><h3>07｜持续改善力</h3><p>将经过验证的改善成果标准化、制度化，并推动横向复制。</p><p>让一次改善成为长期组织能力。</p><p>管理者不能只要求下属具备执行力，却忽略自身的决策效率、资源配置能力与组织协调能力。</p><p>管理层的执行力，首先体现在自身是否能够履行管理职责、及时做出决策、兑现管理承诺，以及主动消除组织内部的执行障碍。</p><p><strong>卓越执行力始于管理层，贯穿组织全层级，最终体现于经营成果。</strong></p></div></section><section id="synergy" class="module-section knowledge-brief-section"><div class="module-inner lean-brief-copy"><div class="module-heading"><h2>五、从订单驱动走向市场、工程与管理协同驱动</h2></div><p>传统订单驱动型企业：</p><p>订单增长 → 增加人员与设备 → 管理复杂度上升 → 经营成本增加 → 利润空间可能受到挤压。</p><p>具备工程思维与卓越执行力的企业：</p><p>市场需求 → 战略决策 → 工程技术改善 → 管理层高效协同 → 制造能力提升 → 单位成本优化 → 核心竞争力增强 → 持续改善。</p><p>两种经营模式的根本区别，在于企业究竟是依靠资源的不断投入实现规模增长，还是依靠组织能力与制造技术的不断升级实现高质量发展。</p><p>工程技术投入不是简单增加管理成本，而应当通过效率、质量、交付及成本改善，创造可验证的经营价值。</p><p>当然，工程投入也必须经过合理的投资评估、项目验证与收益核算，不能为了自动化而自动化，为了数字化而数字化。</p></div></section><section id="loop" class="module-section knowledge-brief-section"><div class="module-inner lean-brief-copy"><div class="module-heading"><h2>六、建立卓越经营的价值闭环</h2></div><p>企业经营不能停留在战略规划、会议决议与改善方案层面。</p><p>真正的管理闭环应当是：</p><p><strong>市场引领 → 战略决策 → 工程驱动 → 卓越执行 → 生产交付 → 价值验证 → 标准固化 → 持续改善。</strong></p><figure class="qily-model-fig" aria-label="制造型企业卓越经营模型：市场引领方向，工程驱动制造，卓越执行保障价值"><img src="/briefs/archive/2026-11-29/model-diagram-20261129.svg" alt="制造型企业卓越经营模型：市场需求经销售、管理层、研发、工程、设备、生产、品质保障形成客户价值，组织资源协同保障，持续改善反馈回管理层" loading="lazy"></figure><p>优秀的企业，不仅能够发现问题、分析问题、制定方案，更重要的是能够有效执行、解决问题、验证成果，并将改善成果沉淀为可持续、可复制的组织能力。</p><p>管理层既是持续改善的倡导者，也是持续改善的践行者、推动者和保障者。</p><p>改善不是某一个部门的职责，而是整个企业的经营管理责任。</p></div></section><section id="closing" class="module-section knowledge-brief-section"><div class="module-inner lean-brief-copy"><div class="module-heading"><h2>七、结语</h2></div><p>销售决定企业的市场机会，工程决定企业的制造竞争力，管理层卓越执行力决定企业的发展质量，持续改善决定企业的长期生命力。</p><p>方向盘再灵敏，没有强劲的发动机，也难以走得更快。</p><p>发动机再强劲，没有卓越的驾驶与控制能力，也未必能够走得更稳、更远。</p><p>真正具有生命力的制造型企业，应当：</p><p>以市场为导向，以研发创造产品，以工程技术为动力，以管理层卓越执行力为保障，以持续改善为经营常态，以价值创造为最终目标。</p><p><strong>IE精髓：永远有更好的方法。</strong></p><p><strong>改善没有终点，协同创造价值。</strong></p><p>—— QilyLean｜启力精益</p></div></section></article><section class="knowledge-brief-top-nav"><div class="module-inner"><nav class="brief-adjacent bottom" aria-label="简报翻页"><a href="/briefs/archive/2026-11-26/" data-qily-interaction="route" class="qily-route-action">← 上一期</a><a class="directory qily-route-action" href="/briefs/" data-qily-interaction="route">返回精选简报目录</a><span>已是最新一期</span></nav></div></section><section id="qily-lecture" class="module-section knowledge-brief-section" aria-labelledby="qilyLectureTitle">
+<div class="module-inner lean-brief-copy"><div class="module-heading"><h2 id="qilyLectureTitle">讲课音频 · 全文重讲版</h2></div>
+<p class="qily-lecture-intro">本篇简报配有全文讲课音频：从汽车模型讲起，依次走完组织现象、工程六大领域、执行七项能力、两种经营模式、价值闭环和结语，从头到尾讲一遍全文，抓重点讲，不照着原文念。全文四十二段，约 23 分钟，3 号声音录制，全程中文讲，英文词按英文读、英文字母按字母读。点任意一段可单独收听，播完自动接下一段；用底部播放器可以控制播放、进度、语速和音调。语速调节不改变音调；调音调时播放速度会随之微变。播放时播放器里会同步显示字幕，当前一句在上、下一句在下，点字幕可以定位到原文段落。播放时原文也会跟着讲课自动滚动到正在讲的那一段，正在讲的那一段会以浅金色底色标出来；点播放器里的“跟随原文”可以开关跟随，你自己滚动页面后，本段不再自动抢，到下一段再跟上。语速、音调、音量默认收起来，点“语速 / 音调 / 音量设置”展开。播放器平时固定在页面底部，点播放器右上角的“收起”可以把它收起来，变成右下角一个小按钮，点“展开”随时弹回来。</p>
+<div id="qilyLecChapters"></div>
+<div aria-hidden="true" style="height:200px"></div>
+</div>
+</section>
+
+<div class="player" id="qilyLecPlayer" role="region" aria-label="讲课音频播放器">
+<button class="p-collapse" id="qilyLecCollapseBtn" aria-label="收起播放器">▾ 收起</button>
+<div class="player-inner">
+<div class="p-row">
+<button class="p-btn" id="qilyLecPrevBtn" aria-label="上一段"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
+<button class="p-btn main" id="qilyLecPlayBtn" aria-label="播放或暂停"><svg id="qilyLecPlayIcon" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg><svg id="qilyLecPauseIcon" viewBox="0 0 24 24" style="display:none"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+<button class="p-btn" id="qilyLecNextBtn" aria-label="下一段"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
+<div class="p-now"><div class="k" id="qilyLecNowStep">讲课音频 · 已就绪</div><div class="t" id="qilyLecNowTitle">销售是方向盘，工程是发动机 — 全文重讲版</div></div>
+</div>
+<div class="p-seek"><span id="qilyLecCurTime">0:00</span><input type="range" id="qilyLecSeek" min="0" max="100" step="0.1" value="0" aria-label="播放进度" /><span id="qilyLecDurTime">0:00</span></div>
+<div class="p-sub" id="qilyLecSub" role="button" tabindex="0" aria-label="字幕：点一下定位到原文段落"><div class="s-cur" id="qilyLecSubCur">点播放开始，字幕会跟读同步显示。</div><div class="s-next" id="qilyLecSubNext">点字幕可定位到原文段落</div></div>
+<button class="p-follow" id="qilyLecFollowBtn" aria-pressed="true">跟随原文：开</button>
+<button class="p-toggle" id="qilyLecCtlToggle" aria-expanded="false">语速 / 音调 / 音量设置</button>
+<div class="p-controls" id="qilyLecControls">
+<div class="ctl"><label>语速 <output id="qilyLecSpeedOut">1.00×</output></label><input type="range" id="qilyLecSpeed" min="0.5" max="2" step="0.05" value="1" aria-label="语速" /></div>
+<div class="ctl" style="flex:none"><label>倍速快捷</label><div class="chips" id="qilyLecSpeedChips"><button class="chip" data-speed="0.75">0.75×</button><button class="chip on" data-speed="1">1.0×</button><button class="chip" data-speed="1.25">1.25×</button><button class="chip" data-speed="1.5">1.5×</button><button class="chip" data-speed="2">2.0×</button></div></div>
+<div class="ctl"><label>音调（半音） <output id="qilyLecPitchOut">原调</output></label><input type="range" id="qilyLecPitch" min="-4" max="4" step="0.5" value="0" aria-label="音调" /></div>
+<div class="ctl"><label>音量 <output id="qilyLecVolOut">100%</output></label><input type="range" id="qilyLecVolume" min="0" max="1" step="0.05" value="1" aria-label="音量" /></div>
+<div class="ctl" style="flex:none"><label>&nbsp;</label><button class="chip" id="qilyLecResetBtn">语速 / 音调复位</button></div>
+</div>
+</div>
+</div>
+<div id="qilyLecMini" role="button" tabindex="0" aria-label="展开讲课音频播放器"><button class="m-play" id="qilyLecMiniPlay" aria-label="播放或暂停">▶</button><span class="m-title" id="qilyLecMiniTitle">讲课音频 · 开场</span><span class="m-expand">▴ 展开</span></div>
+<audio id="qilyLecAudio" preload="metadata"></audio>
+<!-- QILY-CN-LECTURE-MODULE:END -->
+
+<section class="knowledge-brief-top-nav"><div class="module-inner"><nav class="brief-adjacent bottom" aria-label="简报翻页"><a href="/briefs/archive/2026-11-01/" data-qily-interaction="route" class="qily-route-action">← 上一期</a><a class="directory qily-route-action" href="/briefs/" data-qily-interaction="route">返回精选简报目录</a><a href="/briefs/archive/2026-11-10/" data-qily-interaction="route" class="qily-route-action">下一期 →</a></nav></div></section>
+</main><footer class="footer"><div class="footer-inner"><nav id="floatDock" class="footer-actions qily-float-dock qily-page-action-nav" aria-label="精益制造经验分享页面快捷导航" data-qily-footer-contract="top,previous,search,current" data-qily-standalone-dock="v5.8" data-qily-dock-layout="fixed-bottom-footer-navigation"><button type="button" class="qily-float-btn qily-float-top" data-action="top" data-qily-footer-action="top" aria-label="回到顶部" title="回到顶部" data-qily-label-owner="dock-v5.8-footer"><span class="qily-dock-label" aria-hidden="true"><span>回到顶部</span></span></button><button type="button" class="qily-float-btn qily-float-previous" data-action="previous" data-qily-footer-action="previous" aria-label="上一网页" title="上一网页" data-qily-label-owner="dock-v5.8-footer"><span class="qily-dock-label" aria-hidden="true"><span>上一网页</span></span></button><button type="button" class="qily-float-btn qily-float-search" data-action="search" data-qily-footer-action="search" aria-label="本站搜索" title="本站搜索" data-qily-label-owner="dock-v5.8-footer"><span class="qily-dock-label" aria-hidden="true"><span>本站搜索</span></span></button><button type="button" class="qily-float-btn qily-float-current" data-action="current" data-qily-footer-action="current" aria-label="分享当前" title="分享当前" data-qily-label-owner="dock-v5.8-footer"><span class="qily-dock-label" aria-hidden="true"><span>分享当前</span></span></button></nav></a></span></div></footer><script defer src="/assets/cn-translate-baidu-v1.js?v=20261017-cn-mainland-nmt-v2&header_sha=63f95edd14c0"></script><script defer src="/assets/cn-footer-actions-v1.js?v=20261023-cn-public-footer-source-v1&share=20261028-cn-copy-first-v1"></script><script defer src="/assets/cn-nav-rail-v1.js?v=20261021-nav-rail-v23-about&anchors=20261013-v1&header_sha=7ffec4f7bde2&aboutcareer=20261021-about-contact-career-v1"></script><script defer data-cn-native-prefetch="v2" src="/assets/site-native-prefetch-v1.js?v=ea5701e39d92"></script>
+<script defer data-cn-source-actions="v1" src="/assets/source-content/daily-knowledge-enhancement.js?v=f72c002fea1d"></script><script defer data-cn-source-runtime="v1" src="/assets/public-content-interactions.js?v=23f82e035fa2"></script><script data-cn-lecture-runtime="v1" data-cn-lecture-source="qilylean/daily/2026-11-08.html">
+var CHAPTERS = [
+        { step:"开场", title:"开场：课题与讲法", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full00.mp3.b64?v=0fdf0d8559e9e45b",
+          text:"大家好，我是丁启利。今天我们一起学习，课题叫《销售是方向盘，工程是发动机：管理层卓越执行力与制造企业竞争力》。讲课之前，先把这篇简报里最关键的一个词讲清楚，就是卓越执行力。什么叫执行力？就是把决策、计划和标准，变成结果的能力。不是开了会、发了文、下了指令，就叫执行；按时、按质、按量做出来，有结果、有验证、有闭环，这才叫执行。那什么叫卓越？卓越不是做完就行，而是又快又好：速度快、动作准、结果实，还能复盘、能固化，一次比一次做得更好。所以，卓越执行力，就是把方向和动力，变成速度、稳定和远行的能力。方向盘决定往哪里走，发动机决定能跑多快，卓越执行力决定这辆车是不是真的能走得更快、更稳、更远。接下来，我们就顺着这篇简报的思路，把关键的地方从头到尾讲清楚。" },
+        { step:"一·汽车模型", title:"先看整辆车，再谈一个零件", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full01.mp3.b64?v=8ef41e17b036989e",
+          text:"这篇简报一开头，先请大家换一个视角看企业。如果把一家传统制造型企业比作一辆汽车，销售、研发、工程、设备、生产、品质、计划、采购、财务、数智化，就是车上的十个系统，而管理层就是驾驶员。这个比方的好处是，它逼着我们先看整辆车怎么跑，而不是只盯着某一个零件修得好不好。",
+          deliverable:"本段要点：十个系统加一个驾驶员，先看整车怎么跑，再谈单个零件。" },
+        { step:"一·方向盘与设计", title:"销售定方向，研发定产品", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full02.mp3.b64?v=1b25466aff193840",
+          text:"先看方向盘，也就是销售部。销售引领市场方向，识别客户需求，获取订单，决定这辆车往哪里走。方向错了，动力越强，偏得越远。再看产品设计系统，也就是研发部。研发定义产品、技术和产品竞争力，回答的是我们靠什么产品去赢得市场。方向盘和产品设计系统，一个定方向，一个定产品，都是车头的部分。",
+          deliverable:"本段要点：销售定方向，研发定产品，方向错了动力越强偏得越远。" },
+        { step:"一·发动机", title:"工程是发动机，设备是动力保障", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full03.mp3.b64?v=93c8a32e8db9787e",
+          text:"再看发动机，也就是工程部。工程构建制造技术能力，驱动效率、成本与品质的改善，车能不能跑得快、跑得稳，动力够不够，全看发动机。设备部是动力保障系统，保障设备稳定运行和技术升级，发动机再好，油路、电路、冷却跟不上，一样跑不起来。所以简报一开头就点明，工程不是修修补补的后勤，而是整辆车的动力来源。",
+          deliverable:"本段要点：工程是动力来源，设备是动力保障，两者缺一不可。" },
+        { step:"一·生产与品质", title:"生产把能力变成产出，品质守住安全", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full04a.mp3.b64?v=b06b022215804b60",
+          text:"先说生产。生产部就是汽车里把动力送到车轮的那一套装置，发动机转得再有力，动力送不到车轮上，车还是动不了。它负责把工程技术能力变成实实在在的产出。再说品质。品质部是整辆车的安全保障，好比刹车和安全带，制造过程和产品质量都由它把关。没有它，速度越快越危险。",
+          deliverable:"本段要点：生产把能力变成产出，品质守住安全底线。" },
+        { step:"一·计划协调", title:"PMC让全车按同一个节奏转", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full04b.mp3.b64?v=f66729a7cefaae2c",
+          text:"最后说PMC。PMC是计划协调系统，统筹生产计划、物料和交付，让各个系统按同一个节奏转。缺了这个协调，发动机和传动各转各的，整辆车就散了。",
+          deliverable:"本段要点：PMC统筹计划物料交付，让各系统同节奏。" },
+        { step:"一·供给与仪表", title:"采购、财务与数智化", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full05.mp3.b64?v=fd987e9de25828db",
+          text:"采购部是资源供给系统，保障供应链稳定，油料和零部件供不上，车就得趴窝。财务部是经营仪表盘，监测成本、效率和经营成果，车速多少、油耗多少、发动机有没有过热，驾驶员低头就能看到。数智化系统是电子控制系统，实现信息协同、数据驱动和智能决策，让整辆车的各个系统不是靠喊话配合，而是靠数据实时联动。",
+          deliverable:"本段要点：采购保供给，财务是仪表盘，数智化让各系统靠数据联动。" },
+        { step:"一·驾驶员", title:"管理层是驾驶员与控制中枢", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full06.mp3.b64?v=33a15f3d9c2470b8",
+          text:"最后看驾驶员，也就是企业管理层。所谓管理，就是明确方向、配置资源、组织协同、监督执行、验证结果，把各专业职能整合为企业整体经营竞争力，让战略转化为经营成果。管理层还要根据经营反馈，不断调整企业前进的方向。方向盘决定往哪里走，发动机决定能提供多大的动力，而管理层卓越执行力，决定企业能不能真正把战略转化为经营成果。这里要特别说明，这只是一个经营管理的类比模型，并不是要求所有企业机械地照着汽车零部件去设置部门。",
+          deliverable:"本段要点：管理是五件事，执行力决定战略能不能变成经营成果。" },
+        { step:"二·现实对照", title:"有的企业组织架构已经比较完整", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full07.mp3.b64?v=604b37ee93b53b69",
+          text:"第二部分，我们看现实。纵观传统制造业，部分中小型制造企业已经建立了相对完善的组织架构，设有工程部、研发部、设备部等专业职能部门。这说明，重视专业职能的企业不是少数，组织架构该有的样子，大家心里其实都有数。但这种组织配置并非普遍现象。",
+          deliverable:"本段要点：组织架构该有的样子，不少企业已经有了。" },
+        { step:"二·另一半现实", title:"职能分散，甚至没有明确归属", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full08.mp3.b64?v=63a9380679fb0c62",
+          text:"另一部分企业，仍然以销售、生产、品质、采购这些职能作为经营管理的主体，而把工程技术、产品研发、设备管理、持续改善这些职能，分散到其他部门，有的甚至没有明确的职责归属，也没有系统性的管理机制。活有人干，但没有人真正对这件事负责；问题有人处理，但没有人从系统上解决它。这就是很多企业改善做了不少、效果留不下来的原因之一。",
+          deliverable:"本段要点：职能分散、无人负责，改善做了不少却留不下来。" },
+        { step:"二·本质", title:"本质是管理层认不认识工程价值", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full09a.mp3.b64?v=8511bcc0370c5ab2",
+          text:"所以问题的本质，并不在于企业有没有设置一个独立的工程部，而在于经营管理层是不是真正认识到了工程技术职能的战略价值。研发的活儿，是把市场需求变成产品设计。到了工程这里，任务就变了，要把产品设计变成高效、稳定、低成本的量产。",
+          deliverable:"本段要点：本质是管理层认不认识工程技术的战略价值。" },
+        { step:"二·四段链条", title:"四段各管一段，缺哪段链条都断", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full09b.mp3.b64?v=86e5f60c40cb958d",
+          text:"设备部门盯的是另一头，设备运行稳不稳、技术保障够不够、全生命周期怎么管，都归它。生产部门最后接棒，把制造资源变成实际交付的产品。这四段各管一段，缺了哪一段，链条都会断。",
+          deliverable:"本段要点：研发、工程、设备、生产四段各管一段。" },
+        { step:"二·三句不代表", title:"架构完整，不代表能力完善", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full10.mp3.b64?v=406efb0bbb2fccc0",
+          text:"管理层则需要通过卓越执行力，把各专业职能有效整合起来，形成企业整体的经营竞争力。这里有三句话值得记下来。第一句，组织架构的完整，不代表组织能力的完善。第二句，专业人才的配置，不代表专业价值的实现。第三句，管理制度的建立，不代表管理执行的有效。制度、架构、人才都有了，执行跟不上，价值还是落不了地。",
+          deliverable:"本段要点：三句不代表，制度架构人才都有了，执行跟不上等于零。" },
+        { step:"二·有部门也不行", title:"职责不清，有部门也发挥不出价值", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full11.mp3.b64?v=58ac219ec482d1a7",
+          text:"就算企业已经设了工程部、研发部、设备部，如果职责边界模糊、资源配置不足、部门壁垒严重、决策效率低下、改善项目没有执行闭环，同样发挥不出专业职能的真正价值。部门挂了牌子，不等于能力长在了身上。牌子是给外人看的，能力是给经营结果看的，这两者之间差的，就是执行力。",
+          deliverable:"本段要点：牌子是给外人看的，能力是给经营结果看的。" },
+        { step:"二·按自身设架构", title:"精简可以，缺核心职能不行", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full12a.mp3.b64?v=3a57f3e9cdd9f6e6",
+          text:"企业设组织架构，先看自身规模和产品复杂程度，再看制造工艺和企业发展到哪一步，不能盲目追求部门数量和组织形式。中小型制造企业把组织架构精简一点，没有问题，问题是核心职能一个都不能缺。",
+          deliverable:"本段要点：按自身情况设架构，精简可以，缺核心职能不行。" },
+        { step:"二·三条底线", title:"职责要清，执行力一刻不能缺", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full12b.mp3.b64?v=76e03a601da109a2",
+          text:"一个人兼几个岗位，也没有问题，问题是职责边界必须清楚。至于管理体系，分阶段建设完全可以，只有一条底线，管理层卓越执行力一刻都不能缺。精简是手段，缺职能是事故，两者要分清楚。",
+          deliverable:"本段要点：一人多岗职责要清，执行力一刻不能缺。" },
+        { step:"三·总起", title:"工程部不只是辅助性部门", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full13.mp3.b64?v=5dacf4d671a0e71f",
+          text:"第三部分，讲工程部。工程部真正的价值，不仅仅在于设备维修、工装制作、作业指导书编制和现场异常处理，更在于构建企业持续发展的制造竞争力。维修、工装、指导书、异常处理，这些都要做，但它们只是工程职能的表层。成熟制造型企业的工程职能，应当涵盖下面六大领域，我们一个一个讲。",
+          deliverable:"本段要点：维修工装只是表层，工程的价值是构建制造竞争力。" },
+        { step:"三·产品工业化（上）", title:"NPI、DFMEA、PFMEA", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full14a.mp3.b64?v=4d2af32b25e69b80",
+          text:"第一个领域，产品工业化。它的起点是NPI，也就是新品导入，新产品从设计图纸一步步带进量产。设计阶段要同步做DFMEA，也就是设计失效模式及后果分析，把风险想在前面、堵在前面。到了过程阶段，还有PFMEA，过程失效模式及后果分析，管的是制造过程里的风险点。",
+          deliverable:"本段要点：NPI加DFMEA加PFMEA，风险想在前面、堵在前面。" },
+        { step:"三·产品工业化（下）", title:"工艺开发、试产验证、量产导入", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full14b.mp3.b64?v=f7bef71da2c0d302",
+          text:"接下来是工艺开发，定下来这款产品到底怎么做。然后小批量试产验证，先跑一跑，看看设计和工艺有没有打架。最后完成量产导入。这一整套的目标，是把产品设计转化为稳定、可重复的制造过程，并且能够规模化生产。设计得再好，如果量产跟不上，或者质量稳不住，都等于零。",
+          deliverable:"本段要点：工艺开发、试产验证、量产导入，把设计变成规模化制造。" },
+        { step:"三·制造效率（上）", title:"标准工时、线平衡、单件流", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full15a.mp3.b64?v=4656fbd108725f9a",
+          text:"第二个领域，制造效率提升。先定标准工时，每个工序的时间都有依据。再做生产线平衡，各工序的节拍尽量一致，谁也不等谁、谁也不压谁。然后推单件流，产品一个一个顺畅地走，不批量等待。",
+          deliverable:"本段要点：标准工时、线平衡、单件流，让产品顺畅地走。" },
+        { step:"三·制造效率（下）", title:"瓶颈、人机协同、产能优化", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full15b.mp3.b64?v=e5b1c7d84ccf7435",
+          text:"接着抓瓶颈改善，哪里堵就先疏哪里，瓶颈不解决，全线的效率都上不去。同时讲究人机协同，让人和设备各自做最擅长的事。最后是产能优化，把整条线的产出能力提上去。用的都是工业工程的方法，目标是把人员、设备、场地和时间这些资源的综合利用效率提上去。效率提升好不好，最终要看数字能不能算出来、能不能复制。",
+          deliverable:"本段要点：瓶颈、人机协同、产能优化，效率要算得出来。" },
+        { step:"三·制造成本", title:"第三，制造成本优化", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full16.mp3.b64?v=13f410deca7197fc",
+          text:"第三个领域，制造成本优化。先消除制造过程中的七大浪费，不创造价值的动作、等待、搬运、库存，一个一个找出来、干掉；再优化工艺路线，看看工序能不能合并、能不能换更经济的做法；同时优化人员配置和设备投入，该配的人配到位，不该投的设备不投；最后优化生产组织方式，让整套生产安排更紧凑。目标很明确，通过持续改善降低单位产品的制造成本。这里要强调，成本优化不是压人工、压工资，而是去掉不创造价值的消耗，压人工压出来的成本，迟早会从质量和交付上还回去。",
+          deliverable:"本段要点：消除七大浪费，优化路线、配置、投入和组织，成本优化不是压人工。" },
+        { step:"三·制造技术", title:"第四，制造技术升级", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full17.mp3.b64?v=4e3b33a266cc4baa",
+          text:"第四个领域，制造技术升级。先上自动化技术，把重复性高、强度大、容易出错的环节交给机器；再做工装治具创新，好的工装能让作业又快又稳，还不容易出错；同时做设备技术改造，让老设备焕发新能力；最后应用先进制造工艺，把行业里验证过的好方法引进来。这一整条路，是从依赖人工经验，逐步转向标准化、自动化和智能化制造。但技术升级一定要算账，投入产出算不过来，就不能为了自动化而自动化。",
+          deliverable:"本段要点：自动化、工装创新、设备技改、先进工艺，从依赖经验转向标准智能。" },
+        { step:"三·精益体系", title:"第五，精益制造体系建设", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full18.mp3.b64?v=2f0d7407a68921d0",
+          text:"第五个领域，精益制造体系建设。先做标准化，把好的做法写成标准，让每个人按同一个标准做；再做目视化，让现场状态一眼就能看明白，异常一眼就能发现；然后做价值流改善，顺着价值流找到不增值的环节，一段一段改；同时做快速换型，把换模换线的时间压下来，小批量也能灵活生产；最后是持续改善机制建设，让改善不是一阵风，而是有节奏、有责任、有验收的日常工作。做到这一步，改善就从单点项目转化成了组织能力。体系建成的标志是，离开谁，它都能转。",
+          deliverable:"本段要点：标准化、目视化、价值流、快速换型、持续改善机制，让改善变成组织能力。" },
+        { step:"三·数智化工厂", title:"第六，数智化工厂规划", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full19.mp3.b64?v=33ac5ddbc9c5c127",
+          text:"第六个领域，数智化工厂规划。先做工厂布局，让物流、人流、信息流顺畅；再做制造数据治理，让数据真实、准确、及时，口径一致；同时做信息系统协同，让各个系统之间能对话、能联动；然后是数字化管理，用数据看现场、用数据做决策；最后是智能制造规划和实施，一步一步把传统制造推向数字化、网络化、智能化升级。这里要提醒一句，数智化是手段，管理改善是底子，底子没打好，系统上得越多，乱得越快。",
+          deliverable:"本段要点：布局、数据治理、系统协同、数字化管理、智能制造规划，数智化是手段。" },
+        { step:"三·收束", title:"六个领域必须协同运行", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full20.mp3.b64?v=8f30ca7431114210",
+          text:"六大领域讲完了，收一句。销售创造市场机会，研发创造产品，工程构建制造能力，生产实现产品价值。这四个职能必须协同运行，而不是各自为政。工程部把六个领域都建起来，研发、生产、销售却各干各的，制造竞争力还是形不成。协同不是一句口号，是组织设计、流程设计和考核设计一起到位。",
+          deliverable:"本段要点：销售、研发、工程、生产必须协同运行，而不是各自为政。" },
+        { step:"四·总起", title:"执行力不是发指令开会催进度", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full21.mp3.b64?v=1bee691b2b2bc0cc",
+          text:"第四部分，讲管理层卓越执行力。企业发展过程中，拥有先进设备、优秀工程技术人才、完善管理制度和科学改善方案，固然重要。但如果管理层缺乏卓越执行力，这些资源和能力就难以充分转化为实际经营成果。卓越执行力绝不是简单地发布指令、召开会议、催促进度，更不是将执行责任单方面转移给基层员工。真正的管理层卓越执行力，应当具备七项核心能力，我们一项一项讲。",
+          deliverable:"本段要点：有资源没执行力，资源转化不成经营成果。" },
+        { step:"四·战略决策力", title:"第一，战略决策力", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full22.mp3.b64?v=0146cf032359c79e",
+          text:"第一项能力，战略决策力。先明确企业发展方向，再明确经营目标，最后明确资源投入的优先级，这三样定了，全公司才知道力气往哪里使。战略决策力强的管理层，不会让部门各自为战，也不会今天一个方向、明天一个方向。决策慢、方向摇摆，底下的人再努力，也是白费力气。方向是第一生产力，方向错了，执行越快，错得越远。",
+          deliverable:"本段要点：明确方向、目标和投入优先级，避免部门各自为战。" },
+        { step:"四·目标分解力", title:"第二，目标分解力", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full23.mp3.b64?v=91547cf794caa54e",
+          text:"第二项能力，目标分解力。先把企业战略转化为可以量化、可以执行、可以追踪的部门目标和项目任务，战略不再是墙上的一句话，而是每个部门手里的具体任务；同时明确责任人、完成节点、验收标准和预期收益，这四样缺一样，任务就落不了地。没有分解的战略只是口号，分解不到人的目标只是愿望。",
+          deliverable:"本段要点：战略变任务，责任人、节点、标准、收益四样齐全。" },
+        { step:"四·资源配置力", title:"第三，资源配置力", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full24.mp3.b64?v=ead724fded33602a",
+          text:"第三项能力，资源配置力。先为项目实施提供必要的人力，再配齐物力、财力、技术支持，最后给足组织授权，项目要什么，管理层就配什么。不能只要求结果，却不提供实现结果所需的资源。只要求结果、不给资源，等于让马儿跑，又不让马儿吃草，项目做不成，责任还在基层身上，这样的管理层是没有执行力的。",
+          deliverable:"本段要点：要结果先给资源，只要求结果不给资源，等于不让马儿吃草。" },
+        { step:"四·组织协同力", title:"第四，组织协同力", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full25.mp3.b64?v=e40d89bd14c84c87",
+          text:"第四项能力，组织协同力。先打破部门壁垒，再建立跨部门项目推进机制，让销售、研发、工程、设备、生产、品质、PMC和采购这些职能，围绕同一个项目、同一个目标形成有效协同。协同不是开会，开会不产生协同；协同是有共同目标、共同节奏、共同责任，出了问题一起扛，出了成果一起分。部门墙不拆，项目推进到一半就会卡在两个部门之间。",
+          deliverable:"本段要点：打破部门壁垒，建跨部门推进机制，协同是共同目标节奏责任。" },
+        { step:"四·过程管控力", title:"第五，过程管控力", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full26.mp3.b64?v=b44c752174a38f6e",
+          text:"第五项能力，过程管控力。先建立项目里程碑，让每个阶段都有明确的交付物和时间点；再建立异常反馈和问题升级机制，现场一有异常，信息能立刻传上来，问题能立刻升级到能解决它的人手里；同时用PDCA管理机制循环推进，计划、执行、检查、改进，一圈一圈转下去。过程管控的目标，是及时识别执行偏差，解决影响项目进度的关键问题。管过程不是管人，是管住偏差不放大，等偏差放大到失控再管，就晚了。",
+          deliverable:"本段要点：里程碑、异常反馈、问题升级、PDCA，管住偏差不放大。" },
+        { step:"四·结果验收力", title:"第六，结果验收力", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full27.mp3.b64?v=e7146973ee7c661f",
+          text:"第六项能力，结果验收力。先以实际数据和经营成果验证项目价值，数字说了算，感觉说了不算；不仅检查任务是不是完成了，更要确认改善是不是有效、收益是不是真实、标准是不是建立。这三样确认下来，项目才算真正结案。验收不过关，改善等于没做，汇报做得再漂亮，现场没有变化，经营没有改善，这个项目就是假的。",
+          deliverable:"本段要点：数据验证价值，确认改善有效、收益真实、标准建立。" },
+        { step:"四·持续改善力", title:"第七，持续改善力", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full28.mp3.b64?v=9d3e78ed43e5cf87",
+          text:"第七项能力，持续改善力。先把经过验证的改善成果标准化、制度化，写成标准、变成制度，让好的做法留下来；再推动横向复制，一个车间做成了，别的车间、别的产线也能照着做。这样，一次改善就成了长期组织能力。持续改善力的本质，是让改善的成果不随项目结束而消失，不随人员离开而流失。项目会结案，能力要留下。",
+          deliverable:"本段要点：改善成果标准化、制度化、横向复制，一次改善变成长期能力。" },
+        { step:"四·收束", title:"执行力始于管理层自身", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full29.mp3.b64?v=e988abb25bd66016",
+          text:"七项能力讲完了，收一句。管理者不能只要求下属具备执行力，却忽略自身的决策效率、资源配置能力与组织协调能力。管理层的执行力，首先体现在自身是不是能够履行管理职责、及时做出决策、兑现管理承诺，以及主动消除组织内部的执行障碍。要求别人做到的，自己要先做到。卓越执行力始于管理层，贯穿组织全层级，最终体现于经营成果。执行力不是管出来的，是管理层自己带出来的。",
+          deliverable:"本段要点：要求别人做到的自己先做到，执行力始于管理层。" },
+        { step:"五·订单驱动", title:"订单驱动：越长大，利润越薄", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full30.mp3.b64?v=d0b213c4e007ca52",
+          text:"第五部分，讲两种经营模式。先看传统订单驱动型企业。订单一增长，就增加人员和设备；人员设备一多，管理复杂度就上升；复杂度一上升，经营成本就跟着增加；成本一增加，利润空间就可能受到挤压。这条路的特点是，企业靠资源的不断投入实现规模增长，规模越大，管得越难，赚得越薄。订单越多越忙，忙到最后发现，利润并没有跟着订单一起长。",
+          deliverable:"本段要点：订单驱动靠投入换规模，规模越大管得越难赚得越薄。" },
+        { step:"五·能力驱动", title:"能力驱动：市场拉动能力升级", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full31.mp3.b64?v=884ffc2ff250dc77",
+          text:"再看具备工程思维与卓越执行力的企业。先由市场需求出发，再做出战略决策，然后通过工程技术改善提升制造能力，同时管理层高效协同，让改善真正落地；制造能力一提升，单位成本就优化；成本一优化，核心竞争力就增强；竞争力一增强，又回到持续改善。这条路的特点是，企业靠组织能力与制造技术的不断升级实现高质量发展，越改善，底子越厚，竞争力越强。",
+          deliverable:"本段要点：能力驱动靠组织能力和制造技术升级实现高质量发展。" },
+        { step:"五·根本区别", title:"投入要算账，不能为自动化而自动化", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full32.mp3.b64?v=627d4a4e40fb0b18",
+          text:"两种经营模式的根本区别，在于企业究竟是依靠资源的不断投入实现规模增长，还是依靠组织能力与制造技术的不断升级实现高质量发展。再看工程技术投入，它不是简单增加管理成本，而应当通过效率、质量、交付和成本改善，创造可验证的经营价值。话又说回来，工程投入也必须经过合理的投资评估、项目验证与收益核算，不能为了自动化而自动化，不能为了数字化而数字化。投钱之前先算账，算不过来的投入，再时髦也不能投。",
+          deliverable:"本段要点：工程投入要创造可验证的经营价值，投钱之前先算账。" },
+        { step:"六·价值闭环", title:"八步闭环，一步都不能少", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full33.mp3.b64?v=70441ce9ae7d827b",
+          text:"第六部分，讲卓越经营的价值闭环。企业经营不能停留在战略规划、会议决议与改善方案层面。真正的管理闭环应当是八步：先由市场引领，再做出战略决策，然后由工程驱动，接着靠卓越执行，再到生产交付，然后是价值验证，再是标准固化，最后回到持续改善。这八步环环相扣，少了哪一步，闭环就断了：没有价值验证，改善好不好不知道；没有标准固化，改善留不下来；没有持续改善，闭环转一圈就停了。",
+          deliverable:"本段要点：八步闭环环环相扣，少了哪一步闭环就断了。" },
+        { step:"六·闭环深意", title:"改善是整个企业的经营管理责任", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full34.mp3.b64?v=86a1cadfac558a4d",
+          text:"优秀的企业，不仅能够发现问题、分析问题、制定方案，更重要的是能够有效执行、解决问题、验证成果，并将改善成果沉淀为可持续、可复制的组织能力。管理层既是持续改善的倡导者，也是持续改善的践行者、推动者和保障者。改善不是某一个部门的职责，而是整个企业的经营管理责任。哪个部门觉得改善跟自己没关系，哪个部门就是闭环上的断点。",
+          deliverable:"本段要点：管理层既是倡导者也是践行者，改善是整个企业的责任。" },
+        { step:"七·结语", title:"四句话收束全文", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full35.mp3.b64?v=b17bbdb95e644898",
+          text:"最后一部分，结语。销售决定企业的市场机会，工程决定企业的制造竞争力，管理层卓越执行力决定企业的发展质量，持续改善决定企业的长期生命力。方向盘再灵敏，没有强劲的发动机，也难以走得更快。发动机再强劲，没有卓越的驾驶与控制能力，也未必能够走得更稳、更远。真正具有生命力的制造型企业，应当以市场为导向，以研发创造产品，以工程技术为动力，以管理层卓越执行力为保障，以持续改善为经营常态，以价值创造为最终目标。IE精髓，永远有更好的方法。改善没有终点，协同创造价值。",
+          deliverable:"本段要点：销售定机会，工程定竞争力，执行力定质量，改善定生命力。" },
+        { step:"作业与问答", title:"作业：给自己的企业画一张汽车图", src:"/assets/public-media/qilylean/daily/assets/audio/2026-11-29/full36.mp3.b64?v=84058526eb0fcb40",
+          text:"最后，我留一个作业给大家：请大家拿这篇简报里的汽车模型，对照自己企业的实际情况画一张图，标出十个系统里哪一个最弱、哪一个缺位，再写出第一个要补的具体动作，下次我们一起讨论。讲到这里，大家有什么要提问的？对汽车模型、对六个领域、对七项能力，或者对作业本身，都可以提出来，我们一起讨论。",
+          deliverable:"本段要点：作业是画一张自己企业的汽车图，找出最弱的系统。" }
+      ]
+      /* v2.4: where each lecture chapter lives in the ORIGINAL article text.
+         0 开场 -> hero title, 1 引子 -> first article section, 2 核心判断 ->
+         the thesis box, 3-9 -> article sections 1-7 in order. */
+      var CHAPTER_ANCHORS = ['#briefTitle', '#logic', '#logic', '#logic', '#logic', '#logic', '#logic', '#logic', '#org', '#org', '#org', '#org', '#org', '#org', '#org', '#org', '#engineering', '#engineering', '#engineering', '#engineering', '#engineering', '#engineering', '#engineering', '#engineering', '#engineering', '#engineering', '#execution', '#execution', '#execution', '#execution', '#execution', '#execution', '#execution', '#execution', '#execution', '#synergy', '#synergy', '#synergy', '#loop', '#loop', '#closing', '#closing'];
+var audio = document.getElementById('qilyLecAudio');
+
+      var current = 0, speed = 1, pitch = 0;
+
+      /* ---- subtitles: sentence split (char-weighted) + sync ---- */
+      var lastRate = null, lastSubIdx = -1;
+      function splitSentences(t){
+        var m = t.match(/[^。！？；…]+[。！？；…]*/g);
+        return m ? m : [t];
+      }
+      CHAPTERS.forEach(function(ch){
+        ch.sentences = splitSentences(ch.text);
+        var total = 0, cum = [0];
+        ch.sentences.forEach(function(s){ total += s.length; cum.push(total); });
+        ch.cum = cum.map(function(v){ return total ? v / total : 0; });
+      });
+      function subIndexFor(ch){
+        if (!audio.duration || !isFinite(audio.duration) || audio.duration <= 0) return 0;
+        var p = Math.min(1, Math.max(0, audio.currentTime / audio.duration));
+        var idx = 0;
+        for (var k = 0; k < ch.sentences.length; k++){ if (p >= ch.cum[k]) idx = k; }
+        return idx;
+      }
+      function updateSubtitle(force){
+        var ch = CHAPTERS[current];
+        var idx = subIndexFor(ch);
+        if (!force && idx === lastSubIdx) return;
+        lastSubIdx = idx;
+        var cur = document.getElementById('qilyLecSubCur');
+        var nxt = document.getElementById('qilyLecSubNext');
+        if (!cur || !nxt) return;
+        cur.textContent = ch.sentences[idx] || '';
+        var nextTxt = ch.sentences[idx + 1];
+        nxt.textContent = nextTxt ? nextTxt : (current < CHAPTERS.length - 1 ? '本段完 · 将自动接下一段' : '本段完 · 全文结束');
+        var card = document.getElementById('qilyLecCh-' + current);
+        if (card){
+          var spans = card.querySelectorAll('.lec-sen');
+          for (var j = 0; j < spans.length; j++) spans[j].classList.toggle('on', j === idx);
+        }
+        lecHighlightArticleSentence(current, idx);
+      }
+      /* play() can reject when called outside a user gesture (iOS Safari):
+         surface it honestly instead of failing silently. */
+      function safePlay(){
+        var p;
+        try{ p = audio.play(); }catch(err){ p = null; }
+        if (p && p.catch) p.catch(function(){
+          setPlayUI(false);
+          document.getElementById('qilyLecNowStep').textContent = '讲课音频 · ' + CHAPTERS[current].step + '（' + (current + 1) + ' / ' + CHAPTERS.length + '）· 点播放继续';
+        });
+      }
+      /* Shared fetch+decode for loadChapter and preloadChapter. */
+      function fetchChapterData(ch, i, stepLabel){
+        fetch(ch.src).then(function(r){ if(!r.ok) throw new Error('audio load failed'); return r.text(); }).then(function(b64){
+          var bin = atob(b64.replace(/\s+/g, ''));
+          var bytes = new Uint8Array(bin.length);
+          for (var k = 0; k < bin.length; k++) bytes[k] = bin.charCodeAt(k);
+          ch.blobUrl = URL.createObjectURL(new Blob([bytes], {type: 'audio/mpeg'}));
+          ch.loading = false;
+          /* v2.6.2 (2026-11-14): preload the NEXT chapter as soon as this one
+             is ready, so tapping next/prev finds it already downloaded
+             instead of starting a cold fetch. The <10s and on-play preloads
+             remain as fallbacks; preloadChapter() no-ops if already loaded. */
+          preloadChapter(i + 1);
+          if (current !== i){
+            if (ch.wantPlay){ ch.wantPlay = false; loadChapter(i, true); }
+            return;
+          }
+          audio.src = ch.blobUrl;
+          audio.load();
+          applyRate();
+          document.getElementById('qilyLecNowStep').textContent = stepLabel;
+          updateSubtitle(true);
+          if (ch.wantPlay){ ch.wantPlay = false; safePlay(); }
+        }).catch(function(){
+          ch.loading = false;
+          if (current !== i){
+            if (ch.wantPlay){ ch.wantPlay = false; document.getElementById('qilyLecNowStep').textContent = '讲课音频 · ' + ch.step + '（' + (i + 1) + ' / ' + CHAPTERS.length + '）· 加载失败，请重试'; }
+            return;
+          }
+          document.getElementById('qilyLecNowStep').textContent = stepLabel + ' · 加载失败，请重试';
+        });
+      }
+      /* Download the next chapter in the background while the current one
+         plays, so tapping "next" hits the cached path and play() still runs
+         inside the tap gesture. */
+      function preloadChapter(i){
+        if (i < 0 || i >= CHAPTERS.length) return;
+        var ch = CHAPTERS[i];
+        if (ch.blobUrl || ch.loading) return;
+        ch.loading = true; ch.wantPlay = false;
+        fetchChapterData(ch, i, '讲课音频 · ' + ch.step + '（' + (i + 1) + ' / ' + CHAPTERS.length + '）');
+      }
+      /* Step to a chapter without skipping: if the target is still loading,
+         just queue the play and wait for its fetch instead of advancing again.
+         v2.6.2 (2026-11-14): a tap on next/prev must NEVER be silent — show
+         "正在加载下一段/上一段…" immediately so the user sees the tap was
+         heard, then play the target as soon as its fetch completes. */
+      function goTo(i, autoplay){
+        if (i < 0) i = 0;
+        if (i > CHAPTERS.length - 1) i = CHAPTERS.length - 1;
+        var ch = CHAPTERS[i];
+        if (ch.loading){
+          ch.wantPlay = ch.wantPlay || autoplay;
+          var dir = (i > current) ? '下一段' : (i < current ? '上一段' : '本段');
+          document.getElementById('qilyLecNowStep').textContent = '正在加载' + dir + ' · ' + ch.step + '（' + (i + 1) + ' / ' + CHAPTERS.length + '）…';
+          return;
+        }
+        loadChapter(i, autoplay);
+      }
+      /* A rapid second tap on prev/next (within 300ms) is one intended step,
+         not two: ignore it. Deliberate steps more than 300ms apart still
+         work, and auto-advance on chapter end bypasses this guard.
+         v2.6.2 (2026-11-14): 1s was too long — a normal single tap after a
+         loading tap felt dead. 300ms still blocks accidental double-taps
+         while letting deliberate steps through. */
+      var lastNavAt = 0;
+      function navGuard(){
+        var now = Date.now();
+        if (now - lastNavAt < 300) return false;
+        lastNavAt = now;
+        return true;
+      }
+
+      /* build chapter cards */
+      var list = document.getElementById('qilyLecChapters');
+      CHAPTERS.forEach(function(ch, i){
+        var el = document.createElement('article');
+        el.className = 'chapter'; el.id = 'qilyLecCh-' + i;
+        var html = '<div class="chapter-head"><div class="ch-num">' + (i===0 ? '序' : (i===CHAPTERS.length-1 ? '结' : i)) + '</div>' +
+          '<h3>' + ch.step + ' · ' + ch.title + '</h3>' +
+          '<button class="ch-play" data-play="' + i + '">▶ 播放本段</button></div>' +
+          '<p>' + ch.sentences.map(function(s){ return '<span class="lec-sen">' + s + '</span>'; }).join('') + '</p>';
+        if (ch.deliverable) html += '<div class="deliverable"><b>交付物与易错点：</b>' + ch.deliverable + '</div>';
+        el.innerHTML = html;
+        list.appendChild(el);
+      });
+
+      function fmt(s){ if(!isFinite(s)) s = 0; s = Math.max(0, Math.floor(s)); return Math.floor(s/60) + ':' + ('0' + (s%60)).slice(-2); }
+
+      function applyRate(){
+        /* Speed uses pitch-preserving time-stretch. When a pitch shift is
+           requested, pitch-preserving is switched off and the rate is
+           compounded so the pitch moves by the chosen semitones.
+           The rate is only re-applied when it actually changed: setting
+           playbackRate on every timeupdate can interrupt playback on iOS. */
+        var rate = (pitch === 0) ? speed : speed * Math.pow(2, pitch / 12);
+        var preserve = (pitch === 0);
+        if (audio.preservesPitch !== preserve){
+          audio.preservesPitch = preserve;
+          audio.mozPreservesPitch = preserve;
+          audio.webkitPreservesPitch = preserve;
+        }
+        if (lastRate !== rate){ audio.playbackRate = rate; lastRate = rate; }
+        document.getElementById('qilyLecSpeedOut').textContent = speed.toFixed(2) + '×';
+        document.getElementById('qilyLecPitchOut').textContent = pitch === 0 ? '原调' : (pitch > 0 ? '+' : '') + pitch + ' 半音';
+        var chips = document.querySelectorAll('#qilyLecSpeedChips .chip');
+        chips.forEach(function(c){ c.classList.toggle('on', Math.abs(parseFloat(c.dataset.speed) - speed) < 0.01); });
+      }
+
+      function loadChapter(i, autoplay){
+        clearAutoNext();
+        current = i;
+        lastRate = null;
+        lastSubIdx = -1;
+        var ch = CHAPTERS[i];
+        var stepLabel = '讲课音频 · ' + ch.step + '（' + (i+1) + ' / ' + CHAPTERS.length + '）';
+        document.getElementById('qilyLecNowStep').textContent = stepLabel;
+        document.getElementById('qilyLecNowTitle').textContent = ch.title;
+        syncMini();
+        document.querySelectorAll('#qily-lecture .lec-sen.on').forEach(function(sp){ sp.classList.remove('on'); });
+        updateSubtitle(true);
+        document.querySelectorAll('#qily-lecture .chapter').forEach(function(el, j){ el.classList.toggle('active', j === i); });
+        document.querySelectorAll('#qily-lecture [data-play]').forEach(function(b, j){ b.textContent = (j === i && !audio.paused) ? '⏸ 播放中' : '▶ 播放本段'; });
+        followChapter(i, autoplay || !audio.paused);
+        if (ch.blobUrl){
+          audio.src = ch.blobUrl;
+          audio.load();
+          applyRate();
+          if (autoplay) safePlay();
+          return;
+        }
+        if (ch.loading){ ch.wantPlay = ch.wantPlay || autoplay; return; }
+        ch.loading = true;
+        ch.wantPlay = autoplay;
+        document.getElementById('qilyLecNowStep').textContent = stepLabel + ' · 加载中…';
+        fetchChapterData(ch, i, stepLabel);
+      }
+
+      function setPlayUI(playing){
+        document.getElementById('qilyLecPlayIcon').style.display = playing ? 'none' : '';
+        document.getElementById('qilyLecPauseIcon').style.display = playing ? '' : 'none';
+        document.querySelectorAll('#qily-lecture [data-play]').forEach(function(b, j){ b.textContent = (j === current && playing) ? '⏸ 播放中' : '▶ 播放本段'; });
+        syncMini();
+      }
+
+      document.getElementById('qilyLecPlayBtn').addEventListener('click', function(){
+        if (!audio.src) { loadChapter(current, true); return; }
+        if (audio.paused) safePlay(); else audio.pause();
+      });
+      document.getElementById('qilyLecPrevBtn').addEventListener('click', function(){ if (navGuard()) goTo(current - 1, true); });
+      document.getElementById('qilyLecNextBtn').addEventListener('click', function(){ if (navGuard()) goTo(current + 1, true); });
+      list.addEventListener('click', function(e){
+        var b = e.target.closest('[data-play]'); if(!b) return;
+        var i = parseInt(b.dataset.play, 10);
+        if (i === current && audio.src){ if (audio.paused) safePlay(); else audio.pause(); }
+        else loadChapter(i, true);
+      });
+
+      audio.addEventListener('play', function(){ clearAutoNext(); setPlayUI(true); preloadChapter(current + 1); scrollToArticle(current); });
+      audio.addEventListener('pause', function(){ setPlayUI(false); });
+      audio.addEventListener('loadedmetadata', function(){
+        document.getElementById('qilyLecDurTime').textContent = fmt(audio.duration);
+        updateSubtitle(true);
+      });
+      audio.addEventListener('timeupdate', function(){
+        document.getElementById('qilyLecCurTime').textContent = fmt(audio.currentTime);
+        if (audio.duration) document.getElementById('qilyLecSeek').value = (audio.currentTime / audio.duration) * 100;
+        updateSubtitle(false);
+        if (audio.duration && audio.duration - audio.currentTime < 10) preloadChapter(current + 1);
+      });
+      /* Auto-advance rule (user-set 2026-11-11, 1.5s from 2026-11-11 21:15):
+         when a segment ends, pause 1.5 seconds, then automatically play the
+         next segment. The 1.5s gap is a short breathing pause between
+         segments, not a stall — the next chapter is preloaded during the
+         pause so the switch is immediate. If the user navigates or presses
+         play during the pause, the timer is cancelled and no auto-advance
+         happens. */
+      var autoNextTimer = null;
+      function clearAutoNext(){ if (autoNextTimer){ clearTimeout(autoNextTimer); autoNextTimer = null; } }
+      audio.addEventListener('ended', function(){
+        if (current >= CHAPTERS.length - 1){ setPlayUI(false); return; }
+        var endedIdx = current;
+        var nextIdx = current + 1;
+        preloadChapter(nextIdx);
+        var stepEl = document.getElementById('qilyLecNowStep');
+        stepEl.textContent = '本段完 · 1.5 秒后自动接下一段';
+        autoNextTimer = setTimeout(function(){
+          autoNextTimer = null;
+          if (current === endedIdx && audio.paused) goTo(nextIdx, true);
+        }, 1500);
+      });
+
+      document.getElementById('qilyLecSeek').addEventListener('input', function(e){
+        if (audio.duration) audio.currentTime = (parseFloat(e.target.value) / 100) * audio.duration;
+      });
+      document.getElementById('qilyLecSpeed').addEventListener('input', function(e){
+        speed = parseFloat(e.target.value); applyRate();
+      });
+      document.getElementById('qilyLecSpeedChips').addEventListener('click', function(e){
+        var c = e.target.closest('[data-speed]'); if(!c) return;
+        speed = parseFloat(c.dataset.speed);
+        document.getElementById('qilyLecSpeed').value = speed; applyRate();
+      });
+      document.getElementById('qilyLecPitch').addEventListener('input', function(e){
+        pitch = parseFloat(e.target.value); applyRate();
+      });
+      document.getElementById('qilyLecVolume').addEventListener('input', function(e){
+        audio.volume = parseFloat(e.target.value);
+        document.getElementById('qilyLecVolOut').textContent = Math.round(audio.volume * 100) + '%';
+      });
+      document.getElementById('qilyLecResetBtn').addEventListener('click', function(){
+        speed = 1; pitch = 0;
+        document.getElementById('qilyLecSpeed').value = 1;
+        document.getElementById('qilyLecPitch').value = 0;
+        applyRate();
+      });
+      document.getElementById('qilyLecCtlToggle').addEventListener('click', function(){
+        var c = document.getElementById('qilyLecControls');
+        var open = c.classList.toggle('open');
+        this.setAttribute('aria-expanded', open);
+        this.textContent = open ? '收起语速 / 音调 / 音量设置' : '语速 / 音调 / 音量设置';
+      });
+
+      /* ---- player auto-hide / pop-out ---- */
+      var playerEl = document.getElementById('qilyLecPlayer');
+      var miniEl = document.getElementById('qilyLecMini');
+      var miniPlayEl = document.getElementById('qilyLecMiniPlay');
+      var miniTitleEl = document.getElementById('qilyLecMiniTitle');
+      var collapseBtn = document.getElementById('qilyLecCollapseBtn');
+      function syncMini(){
+        if (!miniTitleEl || !miniPlayEl) return;
+        var ch = CHAPTERS[current];
+        miniTitleEl.textContent = '讲课音频 · ' + ch.step + ' — ' + ch.title;
+        miniPlayEl.textContent = audio.paused ? '▶' : '⏸';
+      }
+      function setCollapsed(collapsed, manual){
+        playerEl.classList.toggle('qily-lec-collapsed', collapsed);
+        miniEl.classList.toggle('show', collapsed);
+        collapseBtn.textContent = collapsed ? '▴ 展开' : '▾ 收起';
+        if (manual){ try{ localStorage.setItem('qilyLecCollapsed', collapsed ? '1' : '0'); }catch(e){} }
+        syncMini();
+      }
+      collapseBtn.addEventListener('click', function(){ setCollapsed(true, true); });
+      miniEl.addEventListener('click', function(e){
+        if (e.target === miniPlayEl){
+          if (!audio.src){ loadChapter(current, true); }
+          else if (audio.paused){ safePlay(); } else { audio.pause(); }
+          return;
+        }
+        setCollapsed(false, true);
+      });
+      miniEl.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); setCollapsed(false, true); }
+      });
+      try{
+        if (localStorage.getItem('qilyLecCollapsed') !== '0'){ setCollapsed(true, false); }
+      }catch(e){}
+
+      /* ---- subtitle click: jump to the matching chapter card in the article ---- */
+      (function(){
+        var sub = document.getElementById('qilyLecSub');
+        if (!sub) return;
+        function jumpToCard(){
+          var card = document.getElementById('qilyLecCh-' + current);
+          if (!card) return;
+          card.scrollIntoView({behavior: 'smooth', block: 'center'});
+          card.classList.add('sub-flash');
+          setTimeout(function(){ card.classList.remove('sub-flash'); }, 1400);
+        }
+        sub.addEventListener('click', jumpToCard);
+        sub.addEventListener('keydown', function(e){
+          if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); jumpToCard(); }
+        });
+      })();
+
+      /* ---- v2.4 follow-the-article: scroll the original text in sync ----
+         While the lecture plays, the matching original section scrolls into
+         view and gets a light-gold background (kept for the whole chapter,
+         moving to the next section when the chapter changes), so the reader
+         can follow the article without staying in the lecture section. Chapter-level sync only:
+         the lecture is a re-teaching, not a verbatim reading, so sentences
+         have no one-to-one article anchor. A manual scroll suspends the
+         follow for the current chapter only; the next chapter resumes it.
+         The toggle is remembered per browser. */
+      var followOn = true, followSuspended = false, followTarget = null;
+      try{ if (localStorage.getItem('qilyLecFollow') === '0') followOn = false; }catch(e){}
+      function followLabel(){
+        var b = document.getElementById('qilyLecFollowBtn');
+        if (!b) return;
+        b.setAttribute('aria-pressed', followOn ? 'true' : 'false');
+        b.textContent = followOn ? '跟随原文：开' : '跟随原文：关';
+      }
+      function scrollToArticle(i){
+        if (!followOn || followSuspended) return;
+        var sel = CHAPTER_ANCHORS[i];
+        var el = sel ? document.querySelector(sel) : null;
+        if (!el) return;
+        if (followTarget && followTarget !== el) followTarget.classList.remove('lec-follow');
+        followTarget = el;
+        el.classList.add('lec-follow');
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+      }
+      function followChapter(i, playing){
+        followSuspended = false;
+        if (playing) scrollToArticle(i);
+      }
+      ['wheel', 'touchmove'].forEach(function(ev){
+        window.addEventListener(ev, function(){
+          if (!audio.paused) followSuspended = true;
+        }, {passive: true});
+      });
+      (function(){
+        var b = document.getElementById('qilyLecFollowBtn');
+        if (!b) return;
+        followLabel();
+        b.addEventListener('click', function(){
+          followOn = !followOn;
+          try{ localStorage.setItem('qilyLecFollow', followOn ? '1' : '0'); }catch(e){}
+          followLabel();
+          if (!followOn && followTarget) followTarget.classList.remove('lec-follow');
+          if (followOn && !audio.paused){ followSuspended = false; scrollToArticle(current); }
+        });
+      })();
+
+
+      /* ---- v2.6.0 article sentence sync: highlight the sentence being spoken
+         in the ORIGINAL article text, so the class can follow from the article
+         alone while the player is collapsed. The lecture re-teaches rather than
+         reading verbatim, so each lecture sentence is matched to the article
+         sentence in the same section with the longest shared run of characters
+         (longest common substring); a match needs >= 8 shared characters, else
+         no article highlight for that sentence (subtitle + chapter card still
+         highlight). Sentence spans are built once at load; matching is lazy
+         and cached per (chapter, sentence).
+         v4 (2026-12-01): tiered thresholds — a strong literal match (>= 8) or
+         a strong semantic match (>= 0.40) wins as before; in the marginal zone
+         a literal run of >= 6 or a semantic score of >= 0.30 also lights up
+         (19 near-miss sentences that previously stayed dark, e.g. the
+         engineering-department sentence in segment 11 and the horizontal-copy
+         sentence in segment 34). A strong semantic match (>= 0.40) is checked
+         before a marginal literal run (6-7), so a correct meaning match is
+         never displaced by a generic shared phrase (e.g. “中小型制造企业”).
+         Sentences shorter than 8 characters are still never matched. */
+      function lecStripPunct(t){
+        return t.replace(/[。！？；…，、：；""''（）《》【】·—…\s]/g, '');
+      }
+      function lecLCS(a, b){
+        var m = a.length, n = b.length;
+        if (!m || !n) return 0;
+        var prev = [], cur = [], best = 0, i, j;
+        for (j = 0; j <= n; j++){ prev[j] = 0; cur[j] = 0; }
+        for (i = 1; i <= m; i++){
+          for (j = 1; j <= n; j++){
+            if (a.charAt(i - 1) === b.charAt(j - 1)){
+              cur[j] = prev[j - 1] + 1;
+              if (cur[j] > best) best = cur[j];
+            } else {
+              cur[j] = 0;
+            }
+          }
+          var tmp = prev; prev = cur; cur = tmp;
+          for (j = 0; j <= n; j++) cur[j] = 0;
+        }
+        return best;
+      }
+      /* KTV-SEMANTIC-20261125: semantic-scene mapping (Hunter 2026-11-25).
+         Path 1 literal LCS>=8 (existing). Path 2 bigram containment>=0.40.
+         v4 (2026-12-01): marginal zone — LCS>=6 or bigram>=0.30; a strong
+         semantic match (>=0.40) is preferred over a marginal LCS (6-7). */
+      function lecSemanticScore(a, b){
+        if (a.length < 2 || b.length < 2) return 0;
+        var setA = {}, setB = {}, i;
+        for (i = 0; i < a.length - 1; i++) setA[a.substr(i, 2)] = 1;
+        for (i = 0; i < b.length - 1; i++) setB[b.substr(i, 2)] = 1;
+        var inter = 0, total = 0;
+        for (var k in setA){ total++; if (setB[k]) inter++; }
+        return total ? inter / total : 0;
+      }
+      var lecArtSpansBySection = [];
+      function lecWrapArticleSentences(){
+        CHAPTER_ANCHORS.forEach(function(sel, ci){
+          var root = sel ? document.querySelector(sel) : null;
+          var spans = [];
+          if (root){
+            /* v2.6.1: the anchor may be a HEADING, not a container. On the
+               visual page the anchors are h3s whose paragraphs are SIBLINGS,
+               so wrapping only inside the anchor covered just the heading and
+               no article sentence could ever light up (user report 2026-11-11:
+               visual page "还未闭环"). Wrap the anchor PLUS its following
+               siblings up to the next anchor (or the end of the parent). On
+               the model page the anchors are <section> containers, so the
+               range is just the section itself — same behaviour as v2.6.0. */
+            var nextSel = CHAPTER_ANCHORS[ci + 1];
+            var nextEl = (nextSel && nextSel !== sel) ? document.querySelector(nextSel) : null;
+            var els = [root];
+            var sib = root.nextSibling;
+            while (sib){
+              if (sib === nextEl) break;
+              if (sib.nodeType === 1) els.push(sib);
+              sib = sib.nextSibling;
+            }
+            els.forEach(function(el){
+              var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+              var nodes = [];
+              while (walker.nextNode()) nodes.push(walker.currentNode);
+              nodes.forEach(function(node){
+                var parent = node.parentNode;
+                if (!parent) return;
+                var tag = parent.nodeName;
+                if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return;
+                /* QILY-LECTURE-SVG-TEXT-20261114: never wrap text inside SVG.
+                   An HTML <span> is not renderable inside SVG <text>; wrapping
+                   figure labels in <span class="lec-art-sen"> makes them
+                   invisible (hometown Fig2/Fig3/Fig4, 2026-11-14). */
+                if (parent.closest && parent.closest('svg')) return;
+                var text = node.nodeValue;
+                if (!text || !text.trim()) return;
+                var parts = text.match(/[^。！？；…]+[。！？；…]*/g);
+                if (!parts) return;
+                var frag = document.createDocumentFragment();
+                parts.forEach(function(p){
+                  var sp = document.createElement('span');
+                  sp.className = 'lec-art-sen';
+                  sp.textContent = p;
+                  frag.appendChild(sp);
+                  spans.push(sp);
+                });
+                parent.replaceChild(frag, node);
+              });
+            });
+          }
+          lecArtSpansBySection[ci] = spans;
+        });
+      }
+      function lecArticleSpanFor(chIdx, senIdx){
+        var ch = CHAPTERS[chIdx];
+        if (!ch.artMap) ch.artMap = {};
+        if (ch.artMap.hasOwnProperty(senIdx)) return ch.artMap[senIdx];
+        var best = null, bestScore = 0;
+        var key = lecStripPunct(ch.sentences[senIdx] || '');
+        var spans = lecArtSpansBySection[chIdx] || [];
+        if (key.length >= 8){
+          for (var i = 0; i < spans.length; i++){
+            var cand = lecStripPunct(spans[i].textContent);
+            if (!cand) continue;
+            var score = lecLCS(key, cand);
+            if (score > bestScore){ bestScore = score; best = spans[i]; }
+          }
+          /* KTV-SEMANTIC-20261125: semantic fallback when literal LCS < 8.
+             v4 (2026-12-01): tiered — a strong semantic match (>=0.40) beats a
+             marginal literal run (6-7); otherwise a literal run >= 6 or a
+             semantic score >= 0.30 also matches. The 8-character minimum key
+             length is unchanged: short bridge sentences are never matched. */
+          if (bestScore < 8){
+            var bestSem = 0, bestSemSpan = null;
+            for (var j = 0; j < spans.length; j++){
+              var cand2 = lecStripPunct(spans[j].textContent);
+              if (!cand2) continue;
+              var s = lecSemanticScore(key, cand2);
+              if (s > bestSem){ bestSem = s; bestSemSpan = spans[j]; }
+            }
+            if (bestSem >= 0.40){ bestScore = 8; best = bestSemSpan; }
+            else if (bestScore >= 6){ bestScore = 6; }
+            else if (bestSem >= 0.30){ bestScore = 6; best = bestSemSpan; }
+          }
+        }
+        var found = (bestScore >= 6) ? best : null;
+        ch.artMap[senIdx] = found;
+        return found;
+      }
+      var lecLastArtSpan = null;
+      function lecHighlightArticleSentence(chIdx, senIdx){
+        var span = lecArticleSpanFor(chIdx, senIdx);
+        if (lecLastArtSpan && lecLastArtSpan !== span) lecLastArtSpan.classList.remove('on');
+        lecLastArtSpan = span;
+        if (!span) return;
+        span.classList.add('on');
+        if (followOn && !followSuspended){
+          var r = span.getBoundingClientRect();
+          if (r.top < 80 || r.bottom > window.innerHeight - 320){
+            span.scrollIntoView({behavior: 'smooth', block: 'center'});
+          }
+        }
+      }
+      lecWrapArticleSentences();
+
+      loadChapter(0, false);
+      /* v2.6.2 (2026-11-14): start downloading chapter 1 immediately on page
+         load (in parallel with chapter 0), so the first "next" tap finds it
+         ready instead of starting a cold fetch. */
+      preloadChapter(1);
+</script>
+</body></html>
