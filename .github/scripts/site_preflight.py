@@ -208,6 +208,83 @@ if readme_path.is_file():
     if not any("Public repository" in line for line in readme.splitlines()):
         fail("README.md must state that the repository is public")
 
+
+# 6. Resource page content boundary and the unchanged 100-company directory
+resource_page = ROOT / "resources" / "index.html"
+directory_script = ROOT / "assets" / "cn-public-tech-directory-v1.js"
+
+if not resource_page.is_file():
+    fail("Resource page is missing: resources/index.html")
+else:
+    resource_html = resource_page.read_text(encoding="utf-8")
+    resource_sections = [
+        ("manufacturing knowledge index", "qilyHometownManufacturingKnowledge"),
+        ("career industry index", "qilyCareerIndustryIndex"),
+    ]
+    forbidden_resource_patterns = re.compile(
+        r"mailto:|tel:|wa\.me|whatsapp|line\.me|"
+        r"询价|报价|采购|招商|代理|下单|支付|购买|联系销售|立即联系|"
+        r"contact sales|request a quote|buy now|shop now",
+        re.IGNORECASE,
+    )
+    for label, section_id in resource_sections:
+        match = re.search(
+            rf'<section\b[^>]*id="{re.escape(section_id)}"[^>]*>(.*?)</section>',
+            resource_html,
+            re.IGNORECASE | re.DOTALL,
+        )
+        if not match:
+            fail(f"Resource page is missing the {label} section")
+            continue
+        section_html = match.group(1)
+        if re.search(r'href\s*=\s*["]https?://', section_html, re.IGNORECASE):
+            fail(f"{label} contains an external link")
+        elif forbidden_resource_patterns.search(section_html):
+            fail(f"{label} contains a contact or commercial-action marker")
+        else:
+            print(f"PASS: {label} is a non-commercial, internal-reference section")
+
+    required_resource_labels = [
+        "汽车电子与零部件",
+        "PCBA／SMT与电子制造",
+        "半导体与光电制造",
+        "电气与机电制造",
+        "新能源与装备制造",
+        "小家电与智能硬件",
+        "模具、工装与注塑制造",
+        "工业工程与工厂规划",
+        "包装工程与工业辅料",
+        "库柏电子",
+        "伟创力",
+        "广东恒润光电",
+        "天星电子",
+        "广东精工智能系统有限公司",
+    ]
+    missing_labels = [label for label in required_resource_labels if label not in resource_html]
+    if missing_labels:
+        for label in missing_labels:
+            fail(f"Resource page is missing the approved classification item: {label}")
+    else:
+        print("PASS: manufacturing classifications and career-background entries are present")
+
+if not directory_script.is_file():
+    fail("Global technology directory dataset is missing")
+else:
+    directory_text = directory_script.read_text(encoding="utf-8")
+    tick = chr(96)
+    rows_match = re.search(r"var rows=" + tick + r"(.*?)" + tick + r";", directory_text, re.DOTALL)
+    if not rows_match:
+        fail("Global technology directory data block could not be found")
+    else:
+        company_rows = [line.strip() for line in rows_match.group(1).splitlines() if line.strip()]
+        if len(company_rows) != 100 or len(set(company_rows)) != 100:
+            fail(
+                "Global technology directory must remain exactly 100 unique entries; "
+                f"found {len(company_rows)} rows / {len(set(company_rows))} unique"
+            )
+        else:
+            print("PASS: global technology directory remains exactly 100 unique entries")
+
 if ERRORS:
     print(f"\nFAILED: {len(ERRORS)} error(s). No deployment settings or site files were changed.")
     sys.exit(1)
