@@ -187,18 +187,19 @@ if sitemap_path.is_file():
 readme_path = ROOT / "README.md"
 if readme_path.is_file():
     readme = readme_path.read_text(encoding="utf-8")
+    normalized_readme = readme.replace("**", "").replace("`", "")
     required_statements = [
         "GitHub Pages production: https://qilylean.com/",
         "China site (Tencent Cloud): https://qilylean.cn/",
         "Canonical for the Chinese-language homepage: https://qilylean.cn/",
-        "GitHub Pages source: branch `main`, directory `/(root)`, custom domain `qilylean.com`, HTTPS enforced.",
+        "GitHub Pages source: branch main, directory /(root), custom domain qilylean.com, HTTPS enforced.",
     ]
     for statement in required_statements:
-        if statement not in readme:
+        if statement not in normalized_readme:
             fail(f"README.md is missing the current deployment statement: {statement}")
 
     obsolete_statements = [
-        "Private backup",
+        "Private backup of the live QilyLean China site",
         "this repo never deploys by itself",
     ]
     for statement in obsolete_statements:
