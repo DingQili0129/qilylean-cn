@@ -4,7 +4,7 @@ main:where([data-cn-source-content])[data-cn-source-body-data-qily-home-conversi
     linear-gradient(128deg,#082f39 0%,#0f4b5a 48%,#12616e 100%)!important;color:#fff!important;border-bottom:1px solid rgba(255,255,255,.1)!important}
 :where(main[data-cn-source-content]) .qily-home-conversion-hero__inner{width:min(var(--qily-content-axis,1560px),100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.03fr) minmax(520px,.97fr);gap:clamp(28px,4vw,64px);align-items:center}
 :where(main[data-cn-source-content]) .qily-home-conversion-hero__kicker,:where(main[data-cn-source-content]) .qily-home-conversion-kicker{display:block;margin:0 0 10px;color:#ffe39b!important;-webkit-text-fill-color:#ffe39b!important;font-size:13px!important;font-weight:950!important;line-height:1.4!important;letter-spacing:.08em!important}
-:where(main[data-cn-source-content]) .qily-home-conversion-hero h1{max-width:780px;margin:0!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:clamp(28px,2.25vw,38px)!important;line-height:1.16!important;letter-spacing:-.02em!important;text-wrap:balance;word-break:keep-all;overflow-wrap:normal}
+:where(main[data-cn-source-content]) .qily-home-conversion-hero h1{max-width:780px;margin:0!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:clamp(28px,2.25vw,38px)!important;line-height:1.16!important;letter-spacing:-.02em!important;text-wrap:balance;word-break:normal;overflow-wrap:break-word}
 :where(main[data-cn-source-content]) .qily-home-conversion-hero__lead{max-width:860px;margin:18px 0 0!important;color:#e7f3f1!important;-webkit-text-fill-color:#e7f3f1!important;font-size:clamp(18px,1.45vw,23px)!important;font-weight:720!important;line-height:1.7!important}
 :where(main[data-cn-source-content]) .qily-home-conversion-hero__chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
 :where(main[data-cn-source-content]) .qily-home-conversion-hero__chips span{display:inline-flex;align-items:center;min-height:34px;padding:6px 10px;border:1px solid rgba(255,227,155,.42);border-radius:999px;background:rgba(255,255,255,.08);color:#fff8e5!important;-webkit-text-fill-color:#fff8e5!important;font-size:13px!important;font-weight:850!important;line-height:1.35!important}
@@ -98,7 +98,9 @@ main:where([data-cn-source-content])[data-cn-source-body-data-qily-home-conversi
 :where(main[data-cn-source-content]) .qily-home-launch{grid-template-columns:1fr}
 :where(main[data-cn-source-content]) .qily-home-launch__cta{justify-self:start}}
 @media(max-width:560px){:where(main[data-cn-source-content]) .qily-home-conversion-hero{padding-top:30px!important;padding-bottom:38px!important}
-:where(main[data-cn-source-content]) .qily-home-conversion-hero h1{max-width:100%;font-size:clamp(27px,7.2vw,33px)!important;line-height:1.22!important;letter-spacing:-.012em!important}
+:where(main[data-cn-source-content]) .qily-home-conversion-hero h1{max-width:100%!important;word-break:normal!important;overflow-wrap:break-word!important;text-wrap:pretty!important;font-size:clamp(27px,7.2vw,33px)!important;line-height:1.22!important;letter-spacing:-.012em!important}
+:where(main[data-cn-source-content]) .qily-home-conversion-hero__kicker,:where(main[data-cn-source-content]) .qily-home-conversion-kicker{white-space:normal!important;overflow-wrap:break-word!important}
+:where(main[data-cn-source-content]) .qily-home-conversion-hero__chips{flex-wrap:wrap!important}
 :where(main[data-cn-source-content]) .qily-home-conversion-hero__lead{font-size:17px!important}
 :where(main[data-cn-source-content]) .qily-home-conversion-actions a{width:100%}
 :where(main[data-cn-source-content]) .qily-home-project-visual{grid-template-columns:1fr}

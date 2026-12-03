@@ -52,3 +52,26 @@ html :where(main[data-cn-source-content])[data-cn-source-body-data-qily-home-con
 html :where(main[data-cn-source-content])[data-cn-source-body-data-qily-home-conversion="v1"]:is(body,main) .qily-home-conversion-actions a,html :where(main[data-cn-source-content])[data-cn-source-body-data-qily-home-conversion="v1"]:is(body,main) #qily-core-services .qily-ia-card p,html :where(main[data-cn-source-content])[data-cn-source-body-data-qily-home-conversion="v1"]:is(body,main) #qily-core-services .qily-ia-result,html :where(main[data-cn-source-content])[data-cn-source-body-data-qily-home-conversion="v1"]:is(body,main) .qily-home-card p,html :where(main[data-cn-source-content])[data-cn-source-body-data-qily-home-conversion="v1"]:is(body,main) .qily-home-role p,html :where(main[data-cn-source-content])[data-cn-source-body-data-qily-home-conversion="v1"]:is(body,main) .qily-home-launch__step strong,html :where(main[data-cn-source-content])[data-cn-source-body-data-qily-home-conversion="v1"]:is(body,main) .qily-home-launch__cta,html :where(main[data-cn-source-content])[data-cn-source-body-data-qily-home-conversion="v1"]:is(body,main) .qily-home-brand-extension__head p{font-size:17px!important}}
 @media(min-width:1280px){html:root:root :where(main[data-cn-source-content])[data-cn-source-body-data-qily-home-conversion="v1"]:not([data-qily-site="cn"]):is(body,main) .qily-home-conversion-hero__chips{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important}
 html:root:root :where(main[data-cn-source-content])[data-cn-source-body-data-qily-home-conversion="v1"]:not([data-qily-site="cn"]):is(body,main) .qily-home-conversion-hero__chips>span{flex:0 0 auto!important;white-space:nowrap!important}}
+/* Keep the one-column hero track within its available width. */
+@media (max-width: 1100px) {
+  main[data-cn-source-content="index.html"] .qily-home-conversion-hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  main[data-cn-source-content="index.html"] .qily-home-conversion-hero__copy {
+    min-width: 0;
+  }
+}
+
+/* Match the visual-fix selector that sets keep-all on the wide layout. */
+@media (max-width: 820px) {
+  html main[data-cn-source-content="index.html"][data-cn-source-body-data-qily-home-conversion="v1"]
+    .qily-home-conversion-hero h1 {
+    max-width: 100% !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: anywhere !important;
+    text-wrap: wrap !important;
+  }
+}
+
