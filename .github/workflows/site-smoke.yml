@@ -1,6 +1,12 @@
 name: QilyLean Daily Site Smoke
 
 on:
+  push:
+    branches:
+      - 'ops/**'
+  pull_request:
+    branches:
+      - main
   schedule:
     - cron: '17 0 * * *' # 08:17 China Standard Time (UTC+8)
   workflow_dispatch:
@@ -9,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: qilylean-daily-site-smoke
+  group: qilylean-daily-site-smoke-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
