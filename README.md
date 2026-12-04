@@ -45,7 +45,7 @@ The snapshot contains no `.env`, keys, tokens, credentials, logs, database dumps
 
 ## Resource page maintenance boundary
 
-- resources/index.html is maintained as a factual index of public manufacturing knowledge categories and user-confirmed career background; use neutral, non-promotional wording.
+- resources/index.html is maintained as a factual index of public manufacturing knowledge categories; do not publish personal career-history cards, company endorsements, promotional copy, contact routes, or commercial lead-generation features.
 - This page is published to the international GitHub Pages site. The Tencent Cloud .cn site is a separate production release; do not copy this path to .cn automatically. Review and release the China-site version separately.
 - The 100-company directory dataset remains isolated in assets/cn-public-tech-directory-v1.js; resource taxonomy changes must not alter that file.
 
