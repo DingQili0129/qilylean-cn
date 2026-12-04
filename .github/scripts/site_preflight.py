@@ -217,32 +217,27 @@ if not resource_page.is_file():
     fail("Resource page is missing: resources/index.html")
 else:
     resource_html = resource_page.read_text(encoding="utf-8")
-    resource_sections = [
-        ("manufacturing knowledge index", "qilyHometownManufacturingKnowledge"),
-        ("career industry index", "qilyCareerIndustryIndex"),
-    ]
-    forbidden_resource_patterns = re.compile(
-        r"mailto:|tel:|wa\.me|whatsapp|line\.me|"
-        r"询价|报价|采购|招商|代理|下单|支付|购买|联系销售|立即联系|"
-        r"contact sales|request a quote|buy now|shop now",
-        re.IGNORECASE,
+    knowledge_match = re.search(
+        r'<section\b[^>]*id="qilyHometownManufacturingKnowledge"[^>]*>(.*?)</section>',
+        resource_html,
+        re.IGNORECASE | re.DOTALL,
     )
-    for label, section_id in resource_sections:
-        match = re.search(
-            rf'<section\b[^>]*id="{re.escape(section_id)}"[^>]*>(.*?)</section>',
-            resource_html,
-            re.IGNORECASE | re.DOTALL,
+    if not knowledge_match:
+        fail("Resource page is missing the manufacturing knowledge index")
+    else:
+        knowledge_html = knowledge_match.group(1)
+        forbidden_resource_patterns = re.compile(
+            r"mailto:|tel:|wa\.me|whatsapp|line\.me|"
+            r"询价|报价|采购|招商|代理|下单|支付|购买|联系销售|立即联系|"
+            r"contact sales|request a quote|buy now|shop now",
+            re.IGNORECASE,
         )
-        if not match:
-            fail(f"Resource page is missing the {label} section")
-            continue
-        section_html = match.group(1)
-        if re.search(r'href\s*=\s*["]https?://', section_html, re.IGNORECASE):
-            fail(f"{label} contains an external link")
-        elif forbidden_resource_patterns.search(section_html):
-            fail(f"{label} contains a contact or commercial-action marker")
+        if re.search(r'href\s*=\s*["]https?://', knowledge_html, re.IGNORECASE):
+            fail("Manufacturing knowledge index contains an external link")
+        elif forbidden_resource_patterns.search(knowledge_html):
+            fail("Manufacturing knowledge index contains a contact or commercial-action marker")
         else:
-            print(f"PASS: {label} is a non-commercial, internal-reference section")
+            print("PASS: manufacturing knowledge index is a non-commercial, internal-reference section")
 
     required_resource_labels = [
         "汽车电子与零部件",
@@ -254,18 +249,28 @@ else:
         "模具、工装与注塑制造",
         "工业工程与工厂规划",
         "包装工程与工业辅料",
-        "库柏电子",
-        "伟创力",
-        "广东恒润光电",
-        "天星电子",
-        "广东精工智能系统有限公司",
     ]
     missing_labels = [label for label in required_resource_labels if label not in resource_html]
     if missing_labels:
         for label in missing_labels:
             fail(f"Resource page is missing the approved classification item: {label}")
     else:
-        print("PASS: manufacturing classifications and career-background entries are present")
+        print("PASS: all nine manufacturing knowledge categories are present")
+
+    removed_personal_content = [
+        "qilyCareerIndustryIndex",
+        "个人职业经历与产业实践背景",
+        "库柏电子",
+        "伟创力",
+        "广东恒润光电",
+        "天星电子",
+        "广东精工智能系统有限公司",
+    ]
+    remaining_personal_content = [label for label in removed_personal_content if label in resource_html]
+    if remaining_personal_content:
+        fail("Removed personal career content is still present: " + ", ".join(remaining_personal_content))
+    else:
+        print("PASS: personal career-history section and company names are absent")
 
 if not directory_script.is_file():
     fail("Global technology directory dataset is missing")
