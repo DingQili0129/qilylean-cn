@@ -300,7 +300,7 @@ html :where(main[data-cn-source-content]):is(body,main) header.qily-site-header 
 <script id="qilyHomeCopyActionV1">
 (function(){function cp(v){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(v);return new Promise(function(r,j){var t=document.createElement('textarea');t.value=v;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');r();}catch(e){j(e);}finally{t.remove();}});}document.querySelectorAll('.qily-copy-action[data-qily-copy]').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.qilyCopy,l=b.dataset.qilyCopyLabel||'内容',f=b.nextElementSibling;cp(v).then(function(){if(f){f.textContent='已复制'+l;f.classList.add('is-visible');setTimeout(function(){f.classList.remove('is-visible');},1800);}if(confirm(l+' '+v+' 已复制。是否现在打开网页？'))window.open(v,'_blank','noopener,noreferrer');});});});})();
 </script>
-<script defer src="/assets/cn-translate-baidu-v1.js?v=20261017-cn-mainland-nmt-v2&header_sha=63f95edd14c0"></script>
+<script defer src="/assets/cn-translate-baidu-v1.js?v=20261017-cn-mainland-nmt-v2&header_sha=d31e80c64638"></script>
 <script defer src="/assets/cn-footer-actions-v1.js?v=20261130-com-dock-full-v2&share=20261028-cn-copy-first-v1"></script>
 <script defer src="/assets/cn-nav-rail-v1.js?v=20261021-nav-rail-v23-about&anchors=20261013-v1&aboutcareer=20261021-about-contact-career-v1&header_sha=7ffec4f7bde2"></script>
 <script defer data-cn-native-prefetch="v2" src="/assets/site-native-prefetch-v1.js?v=ea5701e39d92"></script>

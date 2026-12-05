@@ -6,7 +6,11 @@
 if(w.__qilyCnTranslateV3)return;w.__qilyCnTranslateV3=true;
 var CONTROL_ID='qilyCnTranslateV3',MORE='__more__';
 // Browser requests stay on the mainland site; the server owns the upstream route.
-var API_BASES=[''];
+// .com (GitHub Pages, static) has no /translate backend, so fall back to the
+// .cn translator endpoint. On .cn the same-origin '' succeeds first; on .com
+// it 404s and the fallback below is used. The .cn endpoint must allow CORS
+// from https://qilylean.com for this to work.
+var API_BASES=['','https://qilylean.cn'];
 var LANGS=[
  ['ja','日本語 / Japanese'],['ko','한국어 / Korean'],['fr','Français / French'],['de','Deutsch / German'],
  ['es','Español / Spanish'],['ru','Русский / Russian'],['pt','Português / Portuguese'],['it','Italiano / Italian'],
