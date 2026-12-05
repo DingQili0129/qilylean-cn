@@ -304,7 +304,15 @@ else:
         r"contact sales|request a quote|buy now|shop now",
         re.IGNORECASE,
     )
-    if public_knowledge_forbidden.search(public_knowledge_html):
+    # Narrow exemption (2026-12-05): the entry carries an explicit
+    # non-commercial disclaimer, "不提供商业撮合、报价、采购或招商服务".
+    # The words 报价/采购/招商 there are negated by 不提供, so they are not
+    # commercial-action markers. Strip only that exact disclaimer before the
+    # forbidden-word scan; the forbidden list itself is unchanged.
+    public_knowledge_scanned = public_knowledge_html.replace(
+        "不提供商业撮合、报价、采购或招商服务", ""
+    )
+    if public_knowledge_forbidden.search(public_knowledge_scanned):
         fail("Public-knowledge paper entry contains a contact or commercial-action marker")
 
 paper_page = ROOT / "links" / "hometown-manufacturing" / "index.html"
