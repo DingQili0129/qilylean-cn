@@ -272,6 +272,59 @@ else:
     else:
         print("PASS: personal career-history section and company names are absent")
 
+public_knowledge_match = re.search(
+    r'<section\b[^>]*id="qilyPublicKnowledgeInitiative"[^>]*>(.*?)</section>',
+    resource_html if resource_page.is_file() else "",
+    re.IGNORECASE | re.DOTALL,
+)
+if not public_knowledge_match:
+    fail("Resource page is missing the public-knowledge paper entry")
+else:
+    public_knowledge_html = public_knowledge_match.group(1)
+    required_public_knowledge = [
+        "PUBLIC KNOWLEDGE INITIATIVE",
+        "公益知识传播",
+        "精益改善与数智化：给家乡制造业的一点思考",
+        "立足醴陵",
+        "服务株洲",
+        "面向湖南",
+        "配套17段语音讲课",
+    ]
+    missing_public_knowledge = [label for label in required_public_knowledge if label not in public_knowledge_html]
+    if missing_public_knowledge:
+        fail("Public-knowledge paper entry is missing required content: " + ", ".join(missing_public_knowledge))
+    elif not re.search(r'href="/links/hometown-manufacturing/"', public_knowledge_html):
+        fail("Public-knowledge paper entry is missing its direct article link")
+    else:
+        print("PASS: public-knowledge paper has a clear resource-page entry and 17-part lecture reference")
+
+    public_knowledge_forbidden = re.compile(
+        r"mailto:|tel:|wa\.me|whatsapp|line\.me|"
+        r"询价|报价|采购|招商|代理|下单|支付|购买|联系销售|立即联系|"
+        r"contact sales|request a quote|buy now|shop now",
+        re.IGNORECASE,
+    )
+    if public_knowledge_forbidden.search(public_knowledge_html):
+        fail("Public-knowledge paper entry contains a contact or commercial-action marker")
+
+paper_page = ROOT / "links" / "hometown-manufacturing" / "index.html"
+paper_audio_dir = ROOT / "links" / "hometown-manufacturing" / "assets" / "audio"
+if not paper_page.is_file():
+    fail("Public-knowledge paper source is missing: links/hometown-manufacturing/index.html")
+else:
+    paper_html = paper_page.read_text(encoding="utf-8")
+    if "精益改善与数智化：给家乡制造业的一点思考" not in paper_html:
+        fail("Public-knowledge paper title is missing from its original page")
+    else:
+        print("PASS: original public-knowledge paper page is present")
+
+expected_paper_audio = [paper_audio_dir / f"full{index:02d}.mp3.b64" for index in range(17)]
+missing_paper_audio = [str(path.relative_to(ROOT)) for path in expected_paper_audio if not path.is_file()]
+if missing_paper_audio:
+    fail("Public-knowledge paper lecture audio assets are missing: " + ", ".join(missing_paper_audio))
+else:
+    print("PASS: all 17 original public-knowledge lecture audio assets are present")
+
 if not directory_script.is_file():
     fail("Global technology directory dataset is missing")
 else:
