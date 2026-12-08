@@ -68,4 +68,4 @@ a:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){color
 .btn:hover:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)),.btn:active:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)),.nav a:active:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){transform:none}}
 :root:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){--qily-content-axis:1180px!important}
 html:root body :is(.header-inner,.content,.hero-inner,.footer-inner):not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){width:min(1180px,calc(100% - (var(--qily-gutter)*2)))!important;max-width:1180px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}
-.trust-box:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){height:100%}.brand{display:inline-flex;align-items:center;}.brand img{display:block;height:28px;width:auto;}
+.trust-box:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){height:100%}
