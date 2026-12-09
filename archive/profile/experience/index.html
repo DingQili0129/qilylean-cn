@@ -920,6 +920,8 @@ var audio = document.getElementById('qilyLecAudio');
         if (!span && LEC_BLOCK_FALLBACK){
           var sel = (typeof CHAPTER_ANCHORS !== 'undefined') ? CHAPTER_ANCHORS[chIdx] : null;
           block = sel ? document.querySelector(sel) : null;
+          /* KTV dark-surface guard (2026-12-09): never paint the light block highlight on a dark surface: white text would vanish under #fff8e1. */
+          if (block && block.closest && block.closest('.module-hero,.daily-hero,.hero,[data-qily-dark-surface="true"]')) block = null;
         }
         if (lecLastArtBlock && lecLastArtBlock !== block) lecLastArtBlock.classList.remove('lec-art-sec-on');
         lecLastArtBlock = block;
