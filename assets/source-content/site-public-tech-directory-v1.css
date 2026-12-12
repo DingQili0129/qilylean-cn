@@ -1681,3 +1681,11 @@ main:where([data-cn-source-content]):is(#main#main#main#main#main#main#main#main
 /* 20261212 button unified v5: tea entry + official website, prominent light gold */
 main#main[data-qily-public-tech-directory="v2"] a.qily-electrical-recommendation__link,main#main[data-qily-public-tech-directory="v2"] a.qily-resource-network__button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;border:2px solid #0f4b5a!important;background:#f3e5c3!important;background-color:#f3e5c3!important;color:#17322d!important;-webkit-text-fill-color:#17322d!important;padding:14px 28px!important;min-height:52px!important;font-weight:900!important;border-radius:999px!important;text-decoration:none!important;box-shadow:0 2px 8px rgba(15,75,90,.18)!important}
 main#main[data-qily-public-tech-directory="v2"] a.qily-electrical-recommendation__link:hover,main#main[data-qily-public-tech-directory="v2"] a.qily-resource-network__button:hover,main#main[data-qily-public-tech-directory="v2"] a.qily-electrical-recommendation__link:focus-visible,main#main[data-qily-public-tech-directory="v2"] a.qily-resource-network__button:focus-visible{background:#ecd9a8!important;background-color:#ecd9a8!important;border-color:#0f4b5a!important;color:#17322d!important;-webkit-text-fill-color:#17322d!important}
+
+/* 20261212 industry collaboration cards */
+main#main .qily-industry-collaboration__media{display:block;margin:-20px -20px 16px;overflow:hidden;border-radius:10px 10px 0 0}
+main#main .qily-industry-collaboration__media img{display:block;width:100%;height:150px;object-fit:cover}
+main#main .qily-industry-collaboration .qily-electrical-recommendation__link{margin-top:auto}
+main#main .qily-industry-collaboration__card--soon{background:#f7fbfa!important;border-style:dashed!important}
+main#main .qily-industry-collaboration__soon{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border:2px dashed #9db8b5;border-radius:999px;color:#5f7474;background:#fff;font-weight:900}
+@media(max-width:560px){main#main .qily-industry-collaboration__media{margin:-18px -18px 14px}}
