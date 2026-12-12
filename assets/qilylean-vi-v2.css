@@ -424,7 +424,6 @@ html:root body .nav>a[href="/knowledge/"]{
   word-break:keep-all!important;
   overflow-wrap:normal!important;
 }
-html:root body .nav>a[href="/lean/"]::before{content:'精益生产'}
 html:root body .nav>a[href="/ie/"]::before{content:'工业工程'}
 html:root body .nav>a[href="/standardization/"]::before{content:'标准体系'}
 html:root body .nav>a[href="/factory/"]::before{content:'工厂规划'}

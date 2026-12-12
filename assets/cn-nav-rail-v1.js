@@ -320,7 +320,10 @@ function routeKey(path){
   if(/^\/about(?:\/|$)/.test(path))return 'contact';
   if(/^\/(?:trust|archive\/records|archive\/learning)(?:\/|$)/.test(path))return 'trust';
   if(/^\/resources(?:\/|$)/.test(path))return 'resources';
+  if(/^\/links\/anxi-tea(?:\/|$)/.test(path))return 'resources';
+  if(/^\/tools(?:\/|$)/.test(path))return 'tools';
   if(/^\/(?:knowledge|briefs|archive)(?:\/|$)/.test(path))return 'knowledge';
+  if(/^\/briefs(?:\/|$)/.test(path))return 'knowledge';
   return '';
 }
 function mark(nav){
@@ -351,19 +354,7 @@ function mark(nav){
   }
   return best;
 }
-function reveal(nav,active){
-  if(!nav||!active)return;
-  w.requestAnimationFrame(function(){
-    var left=active.offsetLeft;
-    var right=left+active.offsetWidth;
-    var viewLeft=nav.scrollLeft;
-    var viewRight=viewLeft+nav.clientWidth;
-    if(left>=viewLeft+8&&right<=viewRight-8)return;
-    var target=Math.max(0,left-(nav.clientWidth-active.offsetWidth)/2);
-    nav.scrollLeft=target;
-    nav.dispatchEvent(new Event('scroll'));
-  });
-}
+function reveal(nav,active){nav.scrollLeft=0;nav.dispatchEvent(new Event("scroll",{bubbles:true}));}
 function boot(){
   Array.prototype.slice.call(d.querySelectorAll('header.site-header nav.nav,header nav[aria-label="主导航"]')).forEach(function(nav){
     reveal(nav,mark(nav));
@@ -371,7 +362,7 @@ function boot(){
 }
 function scheduleBoot(){
   boot();
-  [80,250,700].forEach(function(delay){w.setTimeout(boot,delay);});
+  [80,250,700,1500,3000].forEach(function(delay){w.setTimeout(boot,delay);});
 }
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',scheduleBoot,{once:true});else scheduleBoot();
 w.addEventListener('pageshow',scheduleBoot,{passive:true});
