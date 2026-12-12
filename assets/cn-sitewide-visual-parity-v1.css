@@ -413,3 +413,5 @@ html:root:root:root body .site-header #qilyCnPrimaryNavigation>a[aria-current="p
 html:root:root:root body .site-header #qilyCnPrimaryNavigation>a[href="/lean/"]::before{content:none!important}
 html:root:root:root body .site-header .qily-primary-nav-scroll-rail{display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;left:0!important;right:0!important;bottom:0!important;height:14px!important;overflow:hidden!important;cursor:pointer!important}
 html:root:root:root body .site-header .qily-primary-nav-scroll-thumb{display:block!important;visibility:visible!important;opacity:1!important;background:#caa15f!important}
+html:root:root:root body .site-header .qily-cn-nav-shell .qily-primary-nav-scroll-rail{background:rgba(15,75,90,.14)!important;border-radius:999px!important}
+html:root:root:root body .site-header .qily-cn-nav-shell .qily-primary-nav-scroll-rail .qily-primary-nav-scroll-thumb{background:#caa15f!important;background-color:#caa15f!important;height:6px!important;top:4px!important;border-radius:999px!important;box-shadow:none!important}
