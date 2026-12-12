@@ -18,3 +18,5 @@
 :where(main[data-cn-source-content]) .qily-electrical-recommendations__grid{grid-template-columns:1fr}
 :where(main[data-cn-source-content]) .qily-electrical-recommendation{padding:18px}}
 main:where([data-cn-source-content]):is(#main,#qilyResourcePublicDirectory) .qily-electrical-recommendation__link{border:2px solid #0f4b5a!important;background:#f3e5c3!important;color:#17322d!important;padding:14px 28px!important;min-height:52px!important;font-weight:900!important;border-radius:999px!important}
+
+main:where([data-cn-source-content]):is(#main,#qilyResourcePublicDirectory)[data-qily-public-tech-directory="v2"] .qily-electrical-recommendation__link{border:2px solid #0f4b5a!important;background:#f3e5c3!important;color:#17322d!important;padding:14px 28px!important;min-height:52px!important;font-weight:900!important;border-radius:999px!important}
