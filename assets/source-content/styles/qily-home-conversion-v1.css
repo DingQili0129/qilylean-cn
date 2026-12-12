@@ -110,3 +110,5 @@ main:where([data-cn-source-content])[data-cn-source-body-data-qily-home-conversi
 :where(main[data-cn-source-content]) .qily-home-launch__cta{width:100%}
 :where(main[data-cn-source-content]) .qily-home-extended summary{align-items:flex-start}}
 @media(max-width:620px){html:root:root:root main:where([data-cn-source-content]):is(body,main) > section.hero.qily-home-conversion-hero{padding-left:15px!important;padding-right:15px!important}}
+/* Prevent the global dark-hero inline-link color from overriding the gold primary CTA. */
+html body main[data-cn-source-content="index.html"] .qily-home-conversion-actions > a.primary:is(:link,:visited,:hover,:focus-visible,:active){color:#17322d!important;-webkit-text-fill-color:#17322d!important}
