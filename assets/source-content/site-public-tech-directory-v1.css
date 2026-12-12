@@ -1689,3 +1689,8 @@ main#main .qily-industry-collaboration .qily-electrical-recommendation__link{mar
 main#main .qily-industry-collaboration__card--soon{background:#f7fbfa!important;border-style:dashed!important}
 main#main .qily-industry-collaboration__soon{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border:2px dashed #9db8b5;border-radius:999px;color:#5f7474;background:#fff;font-weight:900}
 @media(max-width:560px){main#main .qily-industry-collaboration__media{margin:-18px -18px 14px}}
+
+/* 20261212 module buttons horizontally centered */
+main#main[data-qily-public-tech-directory="v2"] a.qily-electrical-recommendation__link{align-self:center!important;margin-left:auto!important;margin-right:auto!important}
+main#main .qily-industry-collaboration__soon{align-self:center!important;margin-left:auto!important;margin-right:auto!important}
+main#main .qily-industry-collaboration__media{margin:0 0 16px!important;border-radius:10px!important}
