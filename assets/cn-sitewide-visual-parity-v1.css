@@ -420,3 +420,9 @@ html:root:root:root body[class] .site-header .header-inner{max-width:none!import
 html:root:root:root body[class] .site-header .header-inner:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){width:calc(100% - 36px)!important;max-width:none!important}
 
 html:root:root:root body[class] .site-header #qilyCnPrimaryNavigation{gap:8px!important}html:root:root:root body[class] .site-header #qilyCnPrimaryNavigation>a{font-size:17px!important;padding:7px 6px!important}
+
+html:root:root:root body[class] .site-header .qily-cn-nav-shell{flex:1 1 auto!important;min-width:min(920px,calc(100vw - 520px))!important}html:root:root:root body[class] .site-header #qilyCnPrimaryNavigation{flex-wrap:nowrap!important;overflow-x:auto!important}
+
+html:root:root:root body[class] .site-header .header-inner:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)) #qilyCnPrimaryNavigation{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto!important}
+
+html:root:root:root body[class] .site-header #qilyCnPrimaryNavigation{height:52px!important;max-height:52px!important;overflow-y:hidden!important;align-items:center!important}html:root:root:root body[class] .site-header .qily-cn-nav-shell{height:52px!important}
