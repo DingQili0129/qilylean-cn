@@ -401,3 +401,7 @@ html body header.site-header #qilyCnPrimaryNavigation>a[href="/standardization/"
 html body header.site-header #qilyCnPrimaryNavigation>a[href="/factory/"]::before,
 html body header.site-header #qilyCnPrimaryNavigation>a[href="/digital/"]::before,
 html body header.site-header #qilyCnPrimaryNavigation>a[href="/methods/"]::before{line-height:1.22!important}
+
+/* VI dark hero white text 20261214 */
+.page-hero,.knowledge-brief-hero{color:#fff!important}
+.page-hero :is(h1,h2,h3,h4,p,li,strong,small,span:not(.hero-eyebrow):not(.eyebrow)),.knowledge-brief-hero :is(h1,h2,h3,h4,p,li,strong,small,span:not(.hero-eyebrow):not(.eyebrow)){color:#fff!important;-webkit-text-fill-color:#fff!important}

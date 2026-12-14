@@ -1601,3 +1601,7 @@ html:root:root body *,html:root:root body *::before,html:root:root body *::after
 }
 
 html:root body .nav>a[href="/lean/"]::before{content:'精益生产'}
+
+/* VI dark hero white text 20261214 */
+.page-hero,.knowledge-brief-hero{color:#fff!important}
+.page-hero :is(h1,h2,h3,h4,p,li,strong,small,span:not(.hero-eyebrow):not(.eyebrow)),.knowledge-brief-hero :is(h1,h2,h3,h4,p,li,strong,small,span:not(.hero-eyebrow):not(.eyebrow)){color:#fff!important;-webkit-text-fill-color:#fff!important}
