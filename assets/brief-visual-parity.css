@@ -495,3 +495,7 @@ html:root:root:root body.qily-knowledge-brief-page[data-qily-brief-parity] #main
     padding:24px 18px!important;border-radius:18px!important;
   }
 }
+
+/* P0 clone 2026-12-15 */
+.daily-hero .brief-hero-title{font-size:clamp(2.2rem,5vw,4rem);line-height:1.05;font-weight:800;color:#fff;margin:.35rem 0;letter-spacing:.02em}
+.brief-article-title{font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.3;margin:.4rem 0 1rem;color:#123c3d}
