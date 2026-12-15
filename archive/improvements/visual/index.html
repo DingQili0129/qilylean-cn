@@ -978,7 +978,7 @@ var audio = document.getElementById('qilyLecAudio');
           card.classList.add('sub-flash');
           setTimeout(function(){ card.classList.remove('sub-flash'); }, 1400);
         }
-        sub.addEventListener('click', jumpToCard);
+        sub.addEventListener('click',function(ev){/*QILY-LOCATE-20261215*/var ch=CHAPTERS[current];if(!ch||!audio.duration){jumpToCard(current);return;}var p=audio.currentTime/audio.duration;var idx=subIndexFor(ch,p);var tg=ev&&ev.target;if(tg&&tg.closest&&tg.closest('#qilyLecSubNext,.s-next')){idx=Math.min(idx+1,ch.sentences.length-1);}var startP=idx<=0?0:(ch.cum[idx-1]||0);followOn=true;followSuspended=false;followLabel();audio.currentTime=Math.max(0,startP*audio.duration+0.01);if(audio.paused){var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){});}try{updateSubtitle();}catch(e){}setTimeout(function(){var span=(typeof lecLastArtSpan!=='undefined')?lecLastArtSpan:null;if(span){span.scrollIntoView({behavior:'smooth',block:'center'});}else{scrollToArticle(current);}},80);});
         sub.addEventListener('keydown', function(e){
           if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); jumpToCard(); }
         });
@@ -999,7 +999,7 @@ var audio = document.getElementById('qilyLecAudio');
         var b = document.getElementById('qilyLecFollowBtn');
         if (!b) return;
         b.setAttribute('aria-pressed', followOn ? 'true' : 'false');
-        b.textContent = followOn ? '跟随原文' : '跟随原文';
+        b.textContent='跟随原文';
       }
       function scrollToArticle(i){
         if (!followOn || followSuspended) return;
