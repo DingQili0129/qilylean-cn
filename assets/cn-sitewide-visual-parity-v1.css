@@ -405,3 +405,20 @@ html body header.site-header #qilyCnPrimaryNavigation>a[href="/methods/"]::befor
 /* VI dark hero white text 20261214 */
 .page-hero,.knowledge-brief-hero{color:#fff!important}
 .page-hero :is(h1,h2,h3,h4,p,li,strong,small,span:not(.hero-eyebrow):not(.eyebrow)),.knowledge-brief-hero :is(h1,h2,h3,h4,p,li,strong,small,span:not(.hero-eyebrow):not(.eyebrow)){color:#fff!important;-webkit-text-fill-color:#fff!important}
+
+/*2026-12-15 white-heading fix*/
+.module-hero h1,.module-hero h2,.article-body h1,.article-body h2,.article-body h3,.section-head h1,.section-head h2,.section-head h3,.content h1,.content h2,.content h3{color:#0f4b5a!important;-webkit-text-fill-color:#0f4b5a!important}
+.module-hero h1 .lec-art-sen:not(.on),.module-hero h2 .lec-art-sen:not(.on),.article-body h1 .lec-art-sen:not(.on),.article-body h2 .lec-art-sen:not(.on),.article-body h3 .lec-art-sen:not(.on),.section-head h2 .lec-art-sen:not(.on),.content h1 .lec-art-sen:not(.on),.content h2 .lec-art-sen:not(.on),.content h3 .lec-art-sen:not(.on){color:#0f4b5a!important;-webkit-text-fill-color:#0f4b5a!important;background:transparent!important}
+.module-eyebrow,.section-head .eyebrow,.content .eyebrow{color:#0f6b74!important;-webkit-text-fill-color:#0f6b74!important}
+.lec-art-sen.on{background:#ffe58a!important;color:#173b45!important;-webkit-text-fill-color:#173b45!important}
+.qily-lecture-chapter,.qily-lecture-chapters button{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.knowledge-brief-hero .module-eyebrow,.module-hero .module-eyebrow,main .module-eyebrow{color:#0f6b74!important;-webkit-text-fill-color:#0f6b74!important}
+.knowledge-brief-hero h1,.knowledge-brief-hero h2,.knowledge-brief-hero h1 .lec-art-sen:not(.on),.knowledge-brief-hero h2 .lec-art-sen:not(.on){color:#0f4b5a!important;-webkit-text-fill-color:#0f4b5a!important}
+.module-hero p,.module-hero .module-meta,.knowledge-brief-hero .module-copy p{color:#35565e!important;-webkit-text-fill-color:#35565e!important}
+.module-hero .module-eyebrow,.knowledge-brief-hero .module-copy .module-eyebrow{color:#0f6b74!important;-webkit-text-fill-color:#0f6b74!important}
+.module-hero .lec-art-sen:not(.on),.article-body .lec-art-sen:not(.on),.content .lec-art-sen:not(.on){color:inherit!important;-webkit-text-fill-color:inherit!important;background:transparent!important}
+.qily-lecture-panel .lec-art-sen:not(.on),.qily-lecture-chapters .lec-art-sen:not(.on){color:#fff!important;-webkit-text-fill-color:#fff!important}
+body main section.module-hero.knowledge-brief-hero .module-inner span.module-eyebrow{color:#0f6b74!important;-webkit-text-fill-color:#0f6b74!important}
+body main section.module-hero.knowledge-brief-hero .module-inner p.module-lead,body main section.module-hero.knowledge-brief-hero .module-inner p.lean-brief-date,body main section.module-hero.knowledge-brief-hero .module-inner p.lean-brief-date time{color:#35565e!important;-webkit-text-fill-color:#35565e!important}
+body main section.module-hero.knowledge-brief-hero .module-inner .lec-art-sen:not(.on){color:inherit!important;-webkit-text-fill-color:inherit!important}
+html:root body main:is(#main#main#main#main#main#main#main#main#main) section.module-hero.knowledge-brief-hero .module-inner span.module-eyebrow,html:root body main:is(#main#main#main#main#main#main#main#main#main) section.module-hero.knowledge-brief-hero .module-inner span.module-eyebrow .lec-art-sen:not(.on){color:#0f6b74!important;-webkit-text-fill-color:#0f6b74!important}
