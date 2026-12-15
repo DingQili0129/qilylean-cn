@@ -1025,13 +1025,7 @@ var audio = document.getElementById('qilyLecAudio');
         var b = document.getElementById('qilyLecFollowBtn');
         if (!b) return;
         followLabel();
-        b.addEventListener('click', function(){
-          followOn = !followOn;
-          try{ localStorage.setItem('qilyLecFollow', followOn ? '1' : '0'); }catch(e){}
-          followLabel();
-          if (!followOn && followTarget) followTarget.classList.remove('lec-follow');
-          if (followOn && !audio.paused){ followSuspended = false; scrollToArticle(current); }
-        });
+        b.addEventListener('click',function(){/*QILY-FOLLOW-20261215*/followOn=true;followSuspended=false;followLabel();try{updateSubtitle();}catch(e){}var span=(typeof lecLastArtSpan!=='undefined')?lecLastArtSpan:null;if(span){span.scrollIntoView({behavior:'smooth',block:'center'});}else{scrollToArticle(current);}});
       })();
 
 
