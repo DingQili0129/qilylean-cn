@@ -540,7 +540,7 @@ html main:where([data-cn-source-content])[data-cn-source-body-class~="daily-sing
 <!-- QILY-CN-LECTURE-MODULE:START -->
 <section id="qily-lecture" class="module-section knowledge-brief-section" aria-labelledby="qilyLectureTitle">
 <div class="module-inner lean-brief-copy"><div class="module-heading"><h2 id="qilyLectureTitle">讲课音频 · 全文重讲版</h2></div>
-<p class="qily-lecture-intro">本篇简报配有全文讲课音频：从核心判断讲起，依次走完想象力、蓝图与工程方案、八步闭环、教学推演、执行证据、九十天路线和管理观点，从头到尾讲一遍全文，抓重点讲，不照着原文念。全文十段，约 11 分钟，3 号声音录制，全程中文讲，英文词按英文读、英文字母按字母读。点任意一段可单独收听，播完自动接下一段；用底部播放器可以控制播放、进度、语速和音调。语速调节不改变音调；调音调时播放速度会随之微变。播放时播放器里会同步显示字幕，当前一句在上、下一句在下，点字幕可以定位到原文段落。播放时原文也会跟着讲课自动滚动到正在讲的那一段，正在讲的那一段会以浅金色底色标出来；点播放器里的“跟随原文”可以开关跟随，你自己滚动页面后，本段不再自动抢，到下一段再跟上。语速、音调、音量默认收起来，点“语速 / 音调 / 音量设置”展开。播放器平时固定在页面底部，点播放器右上角的“收起”可以把它收起来，变成右下角一个小按钮，点“展开”随时弹回来。</p>
+<p class="qily-lecture-intro">本篇简报配有全文讲课音频：从核心判断讲起，依次走完想象力、蓝图与工程方案、八步闭环、教学推演、执行证据、九十天路线和管理观点，从头到尾讲一遍全文，抓重点讲，不照着原文念。全文十段，约 11 分钟，3 号声音录制，全程中文讲，英文词按英文读、英文字母按字母读。点任意一段可单独收听，播完自动接下一段；用底部播放器可以控制播放、进度、语速和音调。语速调节不改变音调；调音调时播放速度会随之微变。播放时播放器里会同步显示字幕，当前一句在上、下一句在下，点字幕任意一句可跳到该句音频位置并定位原文。播放时原文也会跟着讲课自动滚动到正在讲的那一段，正在讲的那一段会以浅金色底色标出来；点播放器里的“跟随原文”可定位到当前正在讲的原文句子，播放时原文也会跟着讲课自动滚动。语速、音调、音量默认收起来，点“语速 / 音调 / 音量设置”展开。播放器平时固定在页面底部，点播放器右上角的“收起”可以把它收起来，变成右下角一个小按钮，点“展开”随时弹回来。</p>
 <div id="qilyLecChapters"></div>
 <div aria-hidden="true" style="height:200px"></div>
 </div>
@@ -556,8 +556,8 @@ html main:where([data-cn-source-content])[data-cn-source-body-class~="daily-sing
 <div class="p-now"><div class="k" id="qilyLecNowStep">讲课音频 · 已就绪</div><div class="t" id="qilyLecNowTitle">从梦想蓝图到改善成果 — 全文重讲版</div></div>
 </div>
 <div class="p-seek"><span id="qilyLecCurTime">0:00</span><input type="range" id="qilyLecSeek" min="0" max="100" step="0.1" value="0" aria-label="播放进度" /><span id="qilyLecDurTime">0:00</span></div>
-<div class="p-sub" id="qilyLecSub" role="button" tabindex="0" aria-label="字幕：点一下定位到原文段落"><div class="s-cur" id="qilyLecSubCur">点播放开始，字幕会跟读同步显示。</div><div class="s-next" id="qilyLecSubNext">点字幕可定位到原文段落</div></div>
-<button class="p-follow" id="qilyLecFollowBtn" aria-pressed="true">跟随原文：开</button>
+<div class="p-sub" id="qilyLecSub" role="button" tabindex="0" aria-label="字幕：点一句跳到该句并定位原文"><div class="s-cur" id="qilyLecSubCur">点播放开始，字幕会跟读同步显示。</div><div class="s-next" id="qilyLecSubNext">点字幕可定位到原文段落</div></div>
+<button class="p-follow" id="qilyLecFollowBtn" aria-pressed="true">跟随原文</button>
 <button class="p-toggle" id="qilyLecCtlToggle" aria-expanded="false">语速 / 音调 / 音量设置</button>
 <div class="p-controls" id="qilyLecControls">
 <div class="ctl"><label>语速 <output id="qilyLecSpeedOut">1.00×</output></label><input type="range" id="qilyLecSpeed" min="0.5" max="2" step="0.05" value="1" aria-label="语速" /></div>
@@ -948,7 +948,7 @@ var audio = document.getElementById('qilyLecAudio');
         var b = document.getElementById('qilyLecFollowBtn');
         if (!b) return;
         b.setAttribute('aria-pressed', followOn ? 'true' : 'false');
-        b.textContent = followOn ? '跟随原文：开' : '跟随原文：关';
+        b.textContent = followOn ? '跟随原文' : '跟随原文';
       }
       function scrollToArticle(i){
         if (!followOn || followSuspended) return;

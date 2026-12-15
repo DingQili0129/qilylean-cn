@@ -419,8 +419,8 @@ html main:where([data-cn-source-content])[data-cn-source-body-class~="daily-sing
 <div class="p-now"><div class="k" id="qilyLecNowStep">讲课音频 · 已就绪</div><div class="t" id="qilyLecNowTitle">改革自上而下，改善自下而上 — 全文重讲版</div></div>
 </div>
 <div class="p-seek"><span id="qilyLecCurTime">0:00</span><input type="range" id="qilyLecSeek" min="0" max="100" step="0.1" value="0" aria-label="播放进度" /><span id="qilyLecDurTime">0:00</span></div>
-<div class="p-sub" id="qilyLecSub" role="button" tabindex="0" aria-label="字幕：点一下定位到原文段落"><div class="s-cur" id="qilyLecSubCur">点播放开始，字幕会跟读同步显示。</div><div class="s-next" id="qilyLecSubNext">点字幕可定位到原文段落</div></div>
-<button class="p-follow" id="qilyLecFollowBtn" aria-pressed="true">跟随原文：开</button>
+<div class="p-sub" id="qilyLecSub" role="button" tabindex="0" aria-label="字幕：点一句跳到该句并定位原文"><div class="s-cur" id="qilyLecSubCur">点播放开始，字幕会跟读同步显示。</div><div class="s-next" id="qilyLecSubNext">点字幕可定位到原文段落</div></div>
+<button class="p-follow" id="qilyLecFollowBtn" aria-pressed="true">跟随原文</button>
 <button class="p-toggle" id="qilyLecCtlToggle" aria-expanded="false">语速 / 音调 / 音量设置</button>
 <div class="p-controls" id="qilyLecControls">
 <div class="ctl"><label>语速 <output id="qilyLecSpeedOut">1.00×</output></label><input type="range" id="qilyLecSpeed" min="0.5" max="2" step="0.05" value="1" aria-label="语速" /></div>
@@ -777,7 +777,7 @@ var audio = document.getElementById('qilyLecAudio');
         var b = document.getElementById('qilyLecFollowBtn');
         if (!b) return;
         b.setAttribute('aria-pressed', followOn ? 'true' : 'false');
-        b.textContent = followOn ? '跟随原文：开' : '跟随原文：关';
+        b.textContent = followOn ? '跟随原文' : '跟随原文';
       }
       function scrollToArticle(i){
         if (!followOn || followSuspended) return;
