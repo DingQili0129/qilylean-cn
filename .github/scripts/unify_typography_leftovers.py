@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Leftovers: every HTML file (incl. duplicate URL mappings), download CN CSS missing in repo.
+# Leftovers: every HTML file (incl. duplicate URL mappings and 404), download CN CSS missing in repo.
 import importlib.util, re
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -18,7 +18,6 @@ def main():
     with ThreadPoolExecutor(max_workers=16) as ex:
         cn = {x.replace('https://qilylean.cn', ''): (st, body)
               for x, st, body in ex.map(u.fetch, ['https://qilylean.cn' + x for x in urls])}
-    # download CN-referenced CSS missing in repo
     missing = set()
     for st, body in cn.values():
         if st == 200:
@@ -34,6 +33,8 @@ def main():
     st = Counter(); skipped = []
     for p in htmls:
         url = url_of(p); status, body = cn.get(url, (0, ''))
+        if status != 200 and p.name == '404.html':
+            status, body = cn.get('/', (0, ''))  # 404 uses CN homepage style stack
         if status != 200:
             st['skipped'] += 1; skipped.append(p.relative_to(ROOT).as_posix()); continue
         s = p.read_text(encoding='utf-8', errors='replace')
