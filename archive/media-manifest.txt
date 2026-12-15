@@ -24,7 +24,7 @@ NF2%23-3F_01.png
 QilyLean_CN_Home_v1.0.0_API36_INSTALL.apk
 Times26001_v1.1.15_API36_website_release.apk
 Times26001_v1.1.15_API36_website_release.sha256.txt
-assets/aircraft/aircraft-international-20261019-2736.webp
+/%E5%9B%BD%E9%99%85%E7%AB%99%E9%A3%9E%E6%9C%BA%E6%A8%A1%E5%9E%8B.png?v=20261215-plane4
 assets/brand/qilylean-logo.svg
 assets/knowledge/production-operations-organization/sheets/sheet-01.webp
 assets/knowledge/production-operations-organization/sheets/sheet-02.webp
