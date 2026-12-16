@@ -1,0 +1,132 @@
+name: sync51-20261216
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/sync51-20261216.yml']
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: sync brief 51 from cn to intl
+        run: |
+          python3 - <<'PY'
+          import urllib.request,re,json,pathlib,os
+          DATE='2026-12-16'; PREV='2026-12-08'; TITLE='责任心、认知力与创造力'
+          def get(u,binary=False):
+              req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+              d=urllib.request.urlopen(req,timeout=40).read()
+              return d if binary else d.decode('utf-8','replace')
+          def sub(label,s,pat,repl):
+              s2,n=re.subn(pat,repl,s)
+              print(label,'subs',n)
+              return s2
+          cn=get(f'https://qilylean.cn/briefs/archive/{DATE}/')
+          assert TITLE in cn and '00.svg' in cn, 'cn brief missing title/hero'
+          print('CN len',len(cn),'AI场景示意',cn.count('（AI 场景示意）'),'imgs',re.findall(r'<img[^>]+src="([^"]+)"',cn))
+          svg=get(f'https://qilylean.cn/briefs/archive/{DATE}/00.svg')
+          print('hero svg len',len(svg),'light f7f3e8',('f7f3e8' in svg.lower()))
+          assert 'f7f3e8' in svg.lower(), 'hero not light VI'
+          h=cn
+          h=h.replace('（AI 场景示意）','')
+          h=h.replace('00.webp','00.svg')
+          h=h.replace('https://qilylean.cn','https://qilylean.com')
+          h=h.replace('daily-knowledge-enhancement.js?v=20261216"','daily-knowledge-enhancement.js?v=20261216b"')
+          cross=f'<span class="footer-cross-site"><a href="https://qilylean.cn/briefs/archive/{DATE}/">中国站入口</a></span>'
+          h,n=re.subn(r'<span class="footer-records.*?</a></span>',cross,h,flags=re.S)
+          print('footer-records replaced',n)
+          if n==0 and '中国站入口' not in h:
+              h=h.replace('</footer>',cross+'</footer>',1); print('cross inserted before /footer')
+          assert 'ICP备' not in h and '公网安备' not in h and '（AI 场景示意）' not in h
+          assert '中国站入口' in h and 'qilylean.cn/briefs/archive/2026-12-16' in h
+          assert f'href="/briefs/archive/{PREV}/"' in h, 'prev link missing'
+          rel=len(re.findall(r'knowledge-chain-card|related-knowledge-card',h))
+          print('related card markers',rel)
+          js=pathlib.Path('assets/source-content/daily-knowledge-enhancement.js')
+          if js.exists():
+              t=js.read_text(errors='replace')
+              print('cards JS len',len(t),'data-count',t.count('data-count'),'repeat3',t.count('repeat(3'),'repeat2',t.count('repeat(2'))
+          out=pathlib.Path(f'briefs/archive/{DATE}'); out.mkdir(parents=True,exist_ok=True)
+          (out/'index.html').write_text(h)
+          for fn in ['00.svg','01.webp','02.webp','03.webp']:
+              d=get(f'https://qilylean.cn/briefs/archive/{DATE}/{fn}',binary=True)
+              (out/fn).write_bytes(d); print(fn,len(d))
+          # site-data
+          cnsd=json.loads(get('https://qilylean.cn/qilylean/site-data.json'))
+          sd=json.load(open('qilylean/site-data.json'))
+          print('counts old',sd.get('briefings'),'cn',cnsd.get('briefings'),'search old',sd.get('searchIndex'),'cn',cnsd.get('searchIndex'))
+          oldcount=sd['briefings']['count']; newcount=cnsd['briefings']['count']
+          assert newcount==oldcount+1 or newcount==oldcount
+          sd['briefings']=cnsd['briefings']; sd['version']=cnsd.get('version',DATE)
+          if 'searchIndex' in cnsd: sd['searchIndex']=cnsd['searchIndex']
+          pathlib.Path('qilylean/site-data.json').write_text(json.dumps(sd,ensure_ascii=False,indent=2)+'\n')
+          # card + home anchor from CN
+          cnbriefs=get('https://qilylean.cn/briefs/')
+          m=re.search(r'<article class="brief-index-card" data-date="2026-12-16".*?</article>',cnbriefs,re.S)
+          assert m,'cn card not found'; card=m.group(0); print('card',card[:300])
+          cnhome=get('https://qilylean.cn/')
+          mh=re.search(r'<a class="qily-home-brief1208".*?</a>',cnhome,re.S)
+          print('cn home anchor',bool(mh))
+          def fallback(f,s):
+              s=sub(f+' countattr',s,r'(data-site-count="briefings"[^>]*>)393(<)',r'\g<1>394\g<2>')
+              s=sub(f+' counttext',s,r'(?<![0-9])393(?=\s*篇)','394')
+              s=sub(f+' latestdate',s,r'(data-latest-brief-date[^>]*>)2026-12-08',r'\g<1>2026-12-16')
+              s=sub(f+' latestlink1',s,r'(data-latest-brief-link[^>]*href=")/briefs/archive/2026-12-08/',r'\g<1>/briefs/archive/2026-12-16/')
+              s=sub(f+' latestlink2',s,r'href="/briefs/archive/2026-12-08/"([^>]*data-latest-brief-link)',r'href="/briefs/archive/2026-12-16/"\g<1>')
+              return s
+          for f in ['index.html','briefs/index.html','knowledge/index.html','trust/index.html','briefs/archive/year/2026/index.html']:
+              p=pathlib.Path(f)
+              if not p.exists(): print('missing',f); continue
+              s=p.read_text(errors='replace'); orig=s
+              if f=='index.html' and mh:
+                  s,n=re.subn(r'<a class="qily-home-brief1208".*?</a>',lambda _:mh.group(0),s,count=1,flags=re.S); print('home anchor replaced',n)
+              if f in ('briefs/index.html','briefs/archive/year/2026/index.html') and f'data-date="{DATE}"' not in s:
+                  idx=s.find(f'<article class="brief-index-card" data-date="{PREV}"')
+                  assert idx>=0,f'prev card not in {f}'
+                  s=s[:idx]+card+s[idx:]; print(f,'card inserted')
+              s=fallback(f,s)
+              if f=='knowledge/index.html':
+                  s=s.replace('最新精选更新至 2026-12-08','最新精选更新至 2026-12-16')
+                  s=s.replace('最新精选：2026-12-08｜企业经营管理：让体系回归经营，让组织创造价值','最新精选：2026-12-16｜责任心、认知力与创造力')
+                  s=s.replace('>企业经营管理：让体系回归经营，让组织创造价值<','>责任心、认知力与创造力<')
+                  s=s.replace('以ISO 9001与ISO 14001双体系管理评审为切入点，探讨组织架构、岗位职责、契约精神、卓越执行、精益协同、5M2E与数字化经营管理。','责任心决定一个人愿不愿意把事情做好，认知能力决定一个人知不知道怎样把事情做好，而创造能力决定一个人能不能把事情做得更好。')
+                  s=sub(f+' latestlink3',s,r'href="/briefs/archive/2026-12-08/"','href="/briefs/archive/2026-12-16/"')
+              if f=='trust/index.html':
+                  s=s.replace('2026-12-08','2026-12-16')
+                  s=sub(f+' searchcount',s,r'(data-site-count="searchIndex"[^>]*>)760(<)',r'\g<1>761\g<2>')
+                  s=s.replace('>760<','>761<')
+              if f=='briefs/archive/year/2026/index.html':
+                  s=sub(f+' yearcount',s,r'2026年\s*54\s*篇','2026年 55 篇')
+                  s=sub(f+' yearcount2',s,r'(?<![0-9])54(?=\s*篇)','55')
+              if s!=orig: p.write_text(s); print(f,'updated')
+          # prev page next link
+          pf=pathlib.Path(f'briefs/archive/{PREV}/index.html'); s=pf.read_text(errors='replace')
+          if f'href="/briefs/archive/{DATE}/"' not in s:
+              link=f'<a class="brief-pager-next qily-route-action" href="/briefs/archive/{DATE}/" data-qily-interaction="route">下一期 →</a>'
+              s,n=re.subn(r'<span[^>]*>已是最新一期</span>',link,s); print('prev next subs',n)
+              assert n>=1
+              pf.write_text(s)
+          # sitemap
+          sm=pathlib.Path('sitemap.xml'); s=sm.read_text(errors='replace')
+          if f'https://qilylean.com/briefs/archive/{DATE}/' not in s:
+              s=s.replace('</urlset>',f'<url><loc>https://qilylean.com/briefs/archive/{DATE}/</loc><lastmod>{DATE}</lastmod></url></urlset>')
+              print('sitemap added')
+          for loc in ['https://qilylean.com/','https://qilylean.com/briefs/','https://qilylean.com/knowledge/','https://qilylean.com/trust/']:
+              s=re.sub(r'(<loc>'+re.escape(loc)+r'</loc><lastmod>)[^<]+',r'\g<1>'+DATE,s)
+          sm.write_text(s)
+          print('SYNC_DONE')
+          PY
+          echo '--- fallback gate ---'
+          bash check-fallbacks.sh
+          echo '--- diff stat ---'
+          git status --short
+          git diff --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -f --ignore-unmatch .github/workflows/probe51-20261216.yml
+          git add -A
+          git diff --cached --stat
+          git commit -m 'sync brief51 2026-12-16 cn to intl' || echo 'nothing to commit'
+          git push
