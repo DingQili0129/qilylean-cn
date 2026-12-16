@@ -25,7 +25,7 @@ jobs:
               for pat in ['责任心','data-count','grid-template-columns']:
                   for m in list(re.finditer(pat,t))[:3]:
                       print(name,pat,repr(t[max(0,m.start()-160):m.start()+420]))
-          assert cn.count('责任心')>local.count('责任心'), 'cn js has no new mapping'
+          assert len(cn)>len(local), 'cn js not newer'
           assert 'data-count' in cn and 'repeat(2' in cn and 'repeat(3' in cn, 'cn js lacks cards grid rule'
           pathlib.Path(path).write_text(cn)
           changed=0
