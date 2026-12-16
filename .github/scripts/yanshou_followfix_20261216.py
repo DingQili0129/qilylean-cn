@@ -41,18 +41,27 @@ def fetch(url):
  last=None
  for i in range(3):
   try:
-   req=urllib.request.Request(url,headers={"User-Agent":"qilylean-deploy/20261216"})
+   headers={"User-Agent":"qilylean-deploy/20261216"}
+   token=os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+   if token and "github" in url:headers["Authorization"]="Bearer "+token
+   req=urllib.request.Request(url,headers=headers)
    with urllib.request.urlopen(req,timeout=60) as r:return r.read()
   except Exception as e:last=e;time.sleep(2)
  raise RuntimeError("fetch failed %s: %s"%(url,last))
 def get_audio():
  out={}
+ bases=[Path(os.environ.get("RELAY_DIR",".relay/relay-20261216")),Path("relay-20261216"),Path("/tmp/relay-20261216")]
  for name,(parts,expected) in AUDIO.items():
-  try:
-   data=b"".join(fetch(RELAY+p) for p in parts);src="relay"
-  except Exception as e:
-   print("relay failed fallback intl",name,e)
-   data=fetch("https://qilylean.com/%s/%s.mp3.b64?v=%s"%(AUDIO_DIR,name,expected));src="intl-asset"
+  data=None;src=""
+  for base in bases:
+   if all((base/p).is_file() for p in parts):
+    data=b"".join((base/p).read_bytes() for p in parts);src="local:"+str(base);break
+  if data is None:
+   try:
+    data=b"".join(fetch(RELAY+p) for p in parts);src="relay"
+   except Exception as e:
+    print("relay failed fallback intl",name,e)
+    data=fetch("https://qilylean.com/%s/%s.mp3.b64?v=%s"%(AUDIO_DIR,name,expected));src="intl-asset"
   sb=hashlib.sha256(data).hexdigest();sm=hashlib.sha256(base64.b64decode(data)).hexdigest()
   print(name,src,"bytes",len(data),"sha_b64",sb[:12],"sha_mp3",sm[:12],"expected",expected)
   assert expected in (sb[:12],sm[:12]),"sha mismatch "+name
@@ -69,7 +78,7 @@ def patch_root(root):
  for name,data in audio.items():write(root/AUDIO_DIR/(name+".mp3.b64"),data)
  lecture=[]
  for p in sorted(root.rglob("*.html")):
-  if ".github" in p.parts:continue
+  if ".github" in p.parts or ".relay" in p.parts:continue
   try:t=p.read_text(encoding="utf-8")
   except Exception:continue
   if "qilyLecFollow" not in t:continue
