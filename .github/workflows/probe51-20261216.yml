@@ -10,30 +10,55 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: probe
+      - name: probe2
         run: |
           python3 - <<'PY'
-          import urllib.request,re,json,pathlib
+          import urllib.request,re,json,pathlib,os
           def get(u):
               req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
               return urllib.request.urlopen(req,timeout=30).read().decode('utf-8','replace')
-          def snip(label,s,pat,n=4,w=700):
+          def snip(label,s,pat,n=3,w=800):
               print('###',label,pat,'count',len(re.findall(pat,s)))
               for m in list(re.finditer(pat,s))[:n]:
-                  print(repr(s[max(0,m.start()-250):m.start()+w]))
+                  print(repr(s[max(0,m.start()-200):m.start()+w]))
           cn=get('https://qilylean.cn/briefs/archive/2026-12-16/')
-          print('CN brief len',len(cn))
-          print('imgs',re.findall(r'<img[^>]+src="([^"]+)"',cn))
-          print('srcsets',re.findall(r'srcset="([^"]+)"',cn)[:10])
-          print('css/js',re.findall(r'(?:href|src)="([^"]+\.(?:css|js)[^"]*)"',cn))
-          for pat in ['canonical','og:image','ICP','备案','qilylean\\.com','国际站','AI 场景','daily-knowledge','上一篇','下一篇','上一期','下一期','knowledge-chain','related','<footer']:
-              snip('CNbrief',cn,pat,3,500)
-          for name,url in [('CNbriefs','https://qilylean.cn/briefs/'),('CNhome','https://qilylean.cn/'),('CNsitemap','https://qilylean.cn/sitemap.xml'),('CNsearch','https://qilylean.cn/assets/site-search-index.json')]:
-              s=get(url); print(name,'len',len(s)); snip(name,s,'2026-12-16',3,900)
-          for f in ['index.html','briefs/index.html','knowledge/index.html','trust/index.html','sitemap.xml','assets/site-search-index.json','briefs/archive/2026-12-08/index.html']:
-              s=pathlib.Path(f).read_text(errors='replace'); print('FILE',f,'len',len(s))
-              for pat in ['2026-12-08','data-stat','data-latest','data-brief','data-count','data-date','下一篇','下一期','qily-cross-site','ICP']:
-                  snip(f,s,pat,2,700)
-          print('site-data briefings',json.load(open('qilylean/site-data.json'))['briefings'])
+          prev=pathlib.Path('briefs/archive/2026-12-08/index.html').read_text(errors='replace')
+          def assets(s): return set(re.findall(r'(?:href|src)="([^"]+\.(?:css|js)[^"]*)"',s))
+          print('CN-only assets',sorted(assets(cn)-assets(prev)))
+          print('INTLprev-only assets',sorted(assets(prev)-assets(cn)))
+          for pat in ['ICP','备案','qilylean\\.cn','qilylean\\.com','中国站','国际站','cross-site','上一期','下一期','knowledge-chain','data-count','daily-knowledge']:
+              snip('INTLprev',prev,pat,2,600)
+              snip('CNnew',cn,pat,2,600)
+          # files containing 2026-12-08 in site (skip .github)
+          hits=[]
+          for root,dirs,files in os.walk('.'):
+              if '/.git' in root or root.startswith('./.github'): continue
+              dirs[:]=[d for d in dirs if d not in ('.git','.github')]
+              for fn in files:
+                  if fn.endswith(('.html','.xml','.json','.js','.txt')):
+                      p=os.path.join(root,fn)
+                      try:
+                          if '2026-12-08' in open(p,errors='replace').read(): hits.append(p)
+                      except: pass
+          print('FILES_WITH_1208',hits)
+          for f in ['index.html','briefs/index.html','knowledge/index.html','trust/index.html','sitemap.xml','assets/site-search-index.json','briefs/archive/year/2026/index.html','briefs/archive/index.html']:
+              if not pathlib.Path(f).exists(): print('MISSING',f); continue
+              s=pathlib.Path(f).read_text(errors='replace'); print('FILE',f,'len',len(s),'cards',s.count('brief-index-card'))
+              for pat in ['data-site-count="briefings"','data-latest-brief','2026-12-08','qily-home-brief']:
+                  snip(f,s,pat,2,800)
+          cnhome=get('https://qilylean.cn/')
+          m=re.search(r'<a class="qily-home-brief1208".*?</a>',cnhome,re.S)
+          print('CN home anchor',repr(m.group(0)[:2000]) if m else None)
+          home=pathlib.Path('index.html').read_text(errors='replace')
+          m=re.search(r'<a class="qily-home-brief1208".*?</a>',home,re.S)
+          print('INTL home anchor',repr(m.group(0)[:2000]) if m else None)
+          cnbriefs=get('https://qilylean.cn/briefs/')
+          m=re.search(r'<article class="brief-index-card" data-date="2026-12-16".*?</article>',cnbriefs,re.S)
+          print('CN card',repr(m.group(0)) if m else None)
+          print('CN briefs cards',cnbriefs.count('brief-index-card'))
+          # search index structure
+          si=json.load(open('assets/site-search-index.json'))
+          print('search type',type(si), list(si)[:5] if isinstance(si,dict) else len(si))
+          txt=open('assets/site-search-index.json').read(); snip('search',txt,'2026-12-08',2,600)
           PY
           bash check-fallbacks.sh; echo FALLBACK_EXIT:$?
