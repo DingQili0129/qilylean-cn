@@ -1,0 +1,39 @@
+name: probe51-20261216
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/probe51-20261216.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe
+        run: |
+          python3 - <<'PY'
+          import urllib.request,re,json,pathlib
+          def get(u):
+              req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+              return urllib.request.urlopen(req,timeout=30).read().decode('utf-8','replace')
+          def snip(label,s,pat,n=4,w=700):
+              print('###',label,pat,'count',len(re.findall(pat,s)))
+              for m in list(re.finditer(pat,s))[:n]:
+                  print(repr(s[max(0,m.start()-250):m.start()+w]))
+          cn=get('https://qilylean.cn/briefs/archive/2026-12-16/')
+          print('CN brief len',len(cn))
+          print('imgs',re.findall(r'<img[^>]+src="([^"]+)"',cn))
+          print('srcsets',re.findall(r'srcset="([^"]+)"',cn)[:10])
+          print('css/js',re.findall(r'(?:href|src)="([^"]+\.(?:css|js)[^"]*)"',cn))
+          for pat in ['canonical','og:image','ICP','备案','qilylean\\.com','国际站','AI 场景','daily-knowledge','上一篇','下一篇','上一期','下一期','knowledge-chain','related','<footer']:
+              snip('CNbrief',cn,pat,3,500)
+          for name,url in [('CNbriefs','https://qilylean.cn/briefs/'),('CNhome','https://qilylean.cn/'),('CNsitemap','https://qilylean.cn/sitemap.xml'),('CNsearch','https://qilylean.cn/assets/site-search-index.json')]:
+              s=get(url); print(name,'len',len(s)); snip(name,s,'2026-12-16',3,900)
+          for f in ['index.html','briefs/index.html','knowledge/index.html','trust/index.html','sitemap.xml','assets/site-search-index.json','briefs/archive/2026-12-08/index.html']:
+              s=pathlib.Path(f).read_text(errors='replace'); print('FILE',f,'len',len(s))
+              for pat in ['2026-12-08','data-stat','data-latest','data-brief','data-count','data-date','下一篇','下一期','qily-cross-site','ICP']:
+                  snip(f,s,pat,2,700)
+          print('site-data briefings',json.load(open('qilylean/site-data.json'))['briefings'])
+          PY
+          bash check-fallbacks.sh; echo FALLBACK_EXIT:$?
