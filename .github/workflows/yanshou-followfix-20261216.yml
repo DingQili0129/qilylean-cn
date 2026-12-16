@@ -14,8 +14,27 @@ jobs:
           path: .relay
       - name: Run deploy v2 intl
         run: |
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('.github/scripts/deploy_v2_20261216.py');t=p.read_text()
+          reps=[
+           ("m=re.search(r'(/assets/[^\"\\' ]*?/'+re.escape(seg)+r'\\.mp3\\.b64)\\?v=[0-9A-Za-z]+',t)","m=re.search(r'((?:/assets/|assets/)[^\"\\' ]*?/'+re.escape(seg)+r'\\.mp3\\.b64)(?:\\?v=[0-9A-Za-z]+)?',t)"),
+           ("data=audio_data(relay_dir,prefix,page,seg,sha)","data=audio_data(relay_dir,prefix,page,seg,sha,m.group(1))"),
+           ("def audio_data(relay_dir,prefix,page,seg,sha):","def audio_data(relay_dir,prefix,page,seg,sha,srcpath=None):"),
+           ("write(root/m.group(1).lstrip('/'),data)","write((root/m.group(1).lstrip('/')) if m.group(1).startswith('/') else (p.parent/m.group(1)),data)"),
+           ("t,n=re.subn(re.escape(seg)+r'\\.mp3\\.b64\\?v=[0-9A-Za-z]+',seg+'.mp3.b64?v='+sha,t)","t,n=re.subn(re.escape(seg)+r'\\.mp3\\.b64(?:\\?v=[0-9A-Za-z]+)?',seg+'.mp3.b64?v='+sha,t)"),
+          ]
+          for a,b in reps:
+           assert a in t,a
+           t=t.replace(a,b)
+          old=""" m=re.search(r'(2026-\\d\\d-\\d\\d)',page);date=m.group(1)
+           url='https://qilylean.com/assets/public-media/qilylean/daily/assets/audio/%s/%s.mp3.b64?v=%s'%(date,seg,sha)"""
+          new=""" rel=srcpath.lstrip('/') if srcpath and srcpath.startswith('/') else (page.rsplit('/',1)[0]+'/'+srcpath if srcpath else '')
+           url='https://qilylean.com/'+rel+'?v='+sha"""
+          assert old in t,'fallback old'
+          t=t.replace(old,new);p.write_text(t);print('patched')
+          PY
           export RELAY_DIR="$PWD/.relay/relay-dfmea-20261216"
-          ls -la "$RELAY_DIR"
           python3 .github/scripts/deploy_v2_20261216.py intl
           mkdir -p assets
           cp .github/scripts/deploy_v2_20261216.py assets/deploy-20261216.txt
