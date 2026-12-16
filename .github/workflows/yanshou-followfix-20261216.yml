@@ -1,0 +1,20 @@
+name: yanshou-followfix-20261216
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run yanshou followfix
+        run: python3 .github/scripts/yanshou_followfix_20261216.py intl
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "deploy: 1129 yanshou audio + lecture followfix 20261216"
+          git push
