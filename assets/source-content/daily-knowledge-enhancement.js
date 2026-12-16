@@ -62,7 +62,7 @@ function ensureStyles(){
     '.qily-knowledge-chain a{display:block;padding:13px 14px;border:1px solid #d3e4df;border-radius:13px;background:#fff;color:#0f5965!important;text-decoration:none;font-weight:850;line-height:1.45}',
     '.qily-knowledge-chain a small{display:block;margin-top:4px;color:#617977!important;font-weight:650}',
     '.qily-knowledge-chain a:hover{border-color:#8dbdb5;box-shadow:0 7px 18px rgba(15,75,90,.09)}',
-    '@media(max-width:760px){.qily-knowledge-chain-grid{grid-template-columns:1fr}.qily-application-case{padding:13px}}'
+    '@media(max-width:760px){.qily-knowledge-chain-grid,.qily-knowledge-chain-grid[data-count="2"],.qily-knowledge-chain-grid[data-count="4"]{grid-template-columns:1fr}.qily-application-case{padding:13px}}'
   ].join('');
   document.head.appendChild(style);
 }
@@ -121,7 +121,7 @@ function ensureKnowledgeChain(){
   });
   links.push('<a href="/notes/">代表项目<small>从方法进入项目证据与交付结果</small></a>');
   links.push('<a href="/archive/profile/tools/">改善工具<small>查看精益、IE与工程改善方法体系</small></a>');
-  panel.innerHTML='<h3>关联知识链｜从理解到应用</h3><p>本期涉及的工具不孤立使用：先统一定义与数据口径，再结合现场案例选择方法，最后用项目证据验证并固化。</p><div class="qily-knowledge-chain-grid">'+links.join('')+'</div>';
+  panel.innerHTML='<h3>关联知识链｜从理解到应用</h3><p>本期涉及的工具不孤立使用：先统一定义与数据口径，再结合现场案例选择方法，最后用项目证据验证并固化。</p><div class="qily-knowledge-chain-grid" data-count="'+links.length+'">'+links.join('')+'</div>';
   var checklists=Array.prototype.slice.call(article.querySelectorAll('.checklist')).filter(function(el){
     return !el.classList.contains('brief-terminology-audit');
   });
