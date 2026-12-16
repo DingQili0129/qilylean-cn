@@ -4,7 +4,7 @@
  * 目的：不改变历史精选简报模板，在既有页面上补足“工具应用场景→案例→指标→关联知识”的工程闭环。
  * 原则：可视化遵循QilyLean VI；案例统一标注为教学推演，避免与职业项目／客户项目证据混淆。
  */
-var VERSION='20261126-knowledge-asset-2-0-v2';
+var VERSION='20261127-knowledge-asset-2-0-v3';
 var article=document.querySelector('article.post');
 if(!article||article.getAttribute('data-qily-knowledge-asset')===VERSION)return;
 article.setAttribute('data-qily-knowledge-asset',VERSION);
@@ -26,7 +26,17 @@ var TOOL_CASES=[
   {keys:['POKA-YOKE','POKAYOKE','防错'],code:'Poka-Yoke',caseText:'某相似连接器偶发错插，单纯培训仍有再发。团队在治具与接口上增加方向/型号互锁，并把防错有效性纳入开线点检；连续生产验证无误装后再固化到PFMEA与Control Plan。',metrics:['错装率','FPY','再发率']},
   {keys:['GANTT','甘特'],code:'Gantt',caseText:'某自动化项目任务很多但节点失控。团队把“跟进设备”拆成设计冻结、FAT、到厂、SAT、Pilot、验收等里程碑，为每个节点绑定责任人、前置条件和证据，周会只处理偏差和风险。',metrics:['里程碑达成率','延期天数','关闭率']},
   {keys:['RACI'],code:'RACI',caseText:'某跨部门试运行项目曾出现“大家都参与、没人最终拍板”。重新按交付包设置唯一A、明确R/C/I，并把安全、节拍、质量、文件等放行证据绑定到里程碑后，异常升级和验收责任变得可追溯。',metrics:['里程碑','责任闭环','验收证据']},
-  {keys:['PILOT','试点','试运行'],code:'Pilot',caseText:'某线体改善方案先在一个班次、一个产品族运行，预设CT、FPY、WIP和安全红线；连续达到目标且无副作用后才扩大范围，未达标则回退并修正方案，避免一次性全线铺开。',metrics:['CT','FPY','WIP']}
+  {keys:['PILOT','试点','试运行'],code:'Pilot',caseText:'某线体改善方案先在一个班次、一个产品族运行，预设CT、FPY、WIP和安全红线；连续达到目标且无副作用后才扩大范围，未达标则回退并修正方案，避免一次性全线铺开。',metrics:['CT','FPY','WIP']},
+  {keys:['DFMA'],code:'DFMA',caseText:'某家电产品在设计评审中用 DFMA 发现：外壳用 4 颗不同规格螺钉固定，装配需换 3 次工具；改为 2 颗同规格卡扣加 1 颗螺钉后，装配时间缩短 40%，零件种类减少，售后拆装也更方便。',metrics:['零件数','装配时间','制造成本']},
+  {keys:['价值分析','VALUE ANALYSIS'],code:'VA',caseText:'某开关产品价值分析发现：装饰性金属圈占成本 12%，但用户并不看重；改用注塑件并保留功能后，单件成本下降约 10%，外观与手感验收通过。',metrics:['功能成本','必要功能','单件成本']},
+  {keys:['价值工程','VALUE ENGINEERING'],code:'VE',caseText:'某新产品开发中用价值工程设定目标成本：团队把功能分解到零件级，发现某结构件可用标准件替代定制件，功能不变，模具费省去，开发周期缩短两周。',metrics:['目标成本','功能','开发周期']},
+  {keys:['BOM优化','BOM OPTIMIZATION'],code:'BOM-OPT',caseText:'某产品 BOM 优化发现：同类螺钉有 7 种规格，实际可统一为 2 种；合并后采购批量增大、单价下降，线边备料与错装风险同步降低。',metrics:['零件种类','采购批量','错装风险']},
+  {keys:['零部件标准化','PARTS STANDARDIZATION'],code:'PART-STD',caseText:'某企业推行零部件标准化：把常用连接器从 23 种收敛到 6 种标准件，新产品设计直接选用，采购周期缩短，备件库存下降约三成。',metrics:['标准件占比','采购周期','备件库存']},
+  {keys:['工装夹具','FIXTURE'],code:'FIXTURE',caseText:'某装配线新夹具把定位时间从每件 30 秒降到 8 秒：定位销与防错槽一次到位，操作员不再凭手感调整，首件合格率明显提升。',metrics:['定位时间','首件合格率','调试返工']},
+  {keys:['自动化','AUTOMATION'],code:'AUTOMATION',caseText:'某工序上自动化前先做标准化：来料公差与定位方式统一后，自动上下料一次成功率从 70% 提升到 98%，再无频繁停机调机。',metrics:['一次成功率','停机','投入产出']},
+  {keys:['可靠性验证','RELIABILITY'],code:'RELIABILITY',caseText:'某开关做可靠性验证：高温高湿试验中发现触点氧化导致接触不良，团队改进触点材料并再验证通过，避免批量客诉。',metrics:['失效模式','再验证','放行证据']},
+  {keys:['设计反馈','DESIGN FEEDBACK'],code:'DESIGN-FEEDBACK',caseText:'某产品售后反馈装配干涉频发：问题定位到某支架尺寸链，设计更改后干涉消失，该尺寸链检查项纳入新品评审清单。',metrics:['复发率','设计更改','检查清单']},
+  {keys:['数智化','DIGITALIZATION'],code:'DIGITALIZATION',caseText:'某工厂数智化贯通：生产、质量与设备数据实时上屏，异常自动推送责任人，问题从发现到闭环平均缩短一半，改善有数据可查。',metrics:['闭环周期','异常推送','数据可查']}
 ];
 
 function findToolCase(text){
@@ -58,7 +68,7 @@ function ensureStyles(){
     '.qily-knowledge-chain{box-sizing:border-box;width:100%;max-width:var(--qily-brief-content-axis,1180px);margin:30px auto 22px;padding:22px;border:1px solid #c9ded9;border-radius:20px;background:linear-gradient(180deg,#fff,#f3f9f7);box-shadow:0 8px 24px rgba(15,75,90,.06)}',
     '.qily-knowledge-chain h3{margin:0 0 7px;color:#0f4b5a!important;font-size:22px}',
     '.qily-knowledge-chain>p{margin:0 0 15px;color:#55706d!important;line-height:1.7}',
-    '.qily-knowledge-chain-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.qily-knowledge-chain-grid[data-count="2"],.qily-knowledge-chain-grid[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}',
+    '.qily-knowledge-chain-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.qily-knowledge-chain-grid[data-count="2"],.qily-knowledge-chain-grid[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}.qily-knowledge-chain-grid{}',
     '.qily-knowledge-chain a{display:block;padding:13px 14px;border:1px solid #d3e4df;border-radius:13px;background:#fff;color:#0f5965!important;text-decoration:none;font-weight:850;line-height:1.45}',
     '.qily-knowledge-chain a small{display:block;margin-top:4px;color:#617977!important;font-weight:650}',
     '.qily-knowledge-chain a:hover{border-color:#8dbdb5;box-shadow:0 7px 18px rgba(15,75,90,.09)}',
