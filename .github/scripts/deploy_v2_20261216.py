@@ -65,7 +65,7 @@ def write(p,data):
  else:p.write_text(data,encoding='utf-8')
  try:os.chmod(p,0o644)
  except Exception:pass
-def audio_data(relay_dir,prefix,page,seg,sha):
+def audio_data(relay_dir,prefix,page,seg,sha,srcpath=None):
  if prefix and relay_dir:
   parts=sorted(Path(relay_dir).glob(prefix+'.part*'))
   if parts:
@@ -73,8 +73,8 @@ def audio_data(relay_dir,prefix,page,seg,sha):
    sb=hashlib.sha256(data).hexdigest()[:12]
    print(seg,src,'sha_b64',sb,'expected',sha,flush=True);assert sb==sha,seg;return data
  # fallback: intl live asset, path derived from page date dir
- m=re.search(r'(2026-\d\d-\d\d)',page);date=m.group(1)
- url='https://qilylean.com/assets/public-media/qilylean/daily/assets/audio/%s/%s.mp3.b64?v=%s'%(date,seg,sha)
+ rel=srcpath.lstrip('/') if srcpath and srcpath.startswith('/') else (page.rsplit('/',1)[0]+'/'+srcpath if srcpath else '')
+ url='https://qilylean.com/'+rel+'?v='+sha
  data=fetch(url);sb=hashlib.sha256(data).hexdigest()[:12]
  print(seg,'intl-asset',url,'sha_b64',sb,'expected',sha,flush=True);assert sb==sha,seg;return data
 def patch_root(root,relay_dir=None):
@@ -82,11 +82,11 @@ def patch_root(root,relay_dir=None):
  # audio segments: derive target path from existing src in page
  for page,seg,sha,prefix in SEG:
   p=root/page;t=p.read_text(encoding='utf-8')
-  m=re.search(r'(/assets/[^"\' ]*?/'+re.escape(seg)+r'\.mp3\.b64)\?v=[0-9A-Za-z]+',t)
+  m=re.search(r'((?:/assets/|assets/)[^"\' ]*?/'+re.escape(seg)+r'\.mp3\.b64)(?:\?v=[0-9A-Za-z]+)?',t)
   assert m,(page,seg)
-  data=audio_data(relay_dir,prefix,page,seg,sha)
-  write(root/m.group(1).lstrip('/'),data)
-  t,n=re.subn(re.escape(seg)+r'\.mp3\.b64\?v=[0-9A-Za-z]+',seg+'.mp3.b64?v='+sha,t)
+  data=audio_data(relay_dir,prefix,page,seg,sha,m.group(1))
+  write((root/m.group(1).lstrip('/')) if m.group(1).startswith('/') else (p.parent/m.group(1)),data)
+  t,n=re.subn(re.escape(seg)+r'\.mp3\.b64(?:\?v=[0-9A-Za-z]+)?',seg+'.mp3.b64?v='+sha,t)
   print('SRC',page,seg,'replaced',n,'v='+sha,flush=True);assert n>=1
   write(p,t)
  # 1129 segment rename step fields only

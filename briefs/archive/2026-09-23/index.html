@@ -669,10 +669,10 @@ var CHAPTERS = [
         { step:"六、现场决策", title:"现场只能有一套决策原则", src:"assets/audio/full07.mp3.b64",
           text:"第六部分，现场只能有一套决策原则：安全大于品质，品质大于交付，交付大于效率，效率大于成本。铁三脚最怕出现三个声音：生产要求继续，品质要求停线，工程要求再观察。现场必须预先定义升级原则，而不是靠谁声音大。具体怎么分三类。安全、法规、重大客户风险，立即停止并升级，不以产量理由带病运行。一般品质异常，先隔离、定义边界、建立加严控制，再判断是否允许受控生产。设备或者工艺异常，工程提出恢复条件，品质确认产品风险，生产确认执行与交付安排。这套原则不是让某一部门压过另一部门，而是把现场争论变成按风险等级和证据做决策。",
           deliverable:"安全大于品质大于交付大于效率大于成本；三类异常各有处置路径，决策按风险等级和证据，不靠声音大小。" },
-        { step:"七、闭环固化", title:"机器能跑了不是关闭", src:"assets/audio/full08.mp3.b64",
+        { step:"七、闭环固化", title:"机器能跑了不是关闭", src:"assets/audio/full08.mp3.b64?v=3eacf46fc31f",
           text:"第七部分，机器能跑了不是关闭：异常必须进入永久改善和标准固化。从应急到标准固化，一共七步。第一步，异常，发现、分级、升级。第二步，遏制，现场与风险受控。第三步，5M2E，系统展开潜在要因。第四步，验证根因，事实、数据、对照、复现。第五步，永久改善，消除问题发生的机制。第六步是效果确认。复验一遍，观察一段时间，确认效果稳定了，才算过关。第七步是标准固化。把做法写进SOP，更新CP和PFMEA，点检标准也同步改过来。这里有一条硬规则：重复异常出现，原关闭证据失效，重新开启根因分析。永久措施验证有效之后，要反向更新标准。先改文件类的标准：SOP和SWI、检验标准和检验作业指导书、PFMEA和Control Plan。再改现场类的标准：工艺参数、设备点检、TPM、防错、培训材料和异常反应计划。一次异常如果没有留下版本和标准，它就只是一次救火经历，还没有变成组织能力。",
           deliverable:"七步闭环从发现到标准固化；重复异常让原关闭证据失效；永久措施要反向更新标准，否则只是救火经历。" },
-        { step:"八、落地检查", title:"十项检查，一条关闭路径", src:"assets/audio/full09.mp3.b64",
+        { step:"八、落地检查", title:"十项检查，一条关闭路径", src:"assets/audio/full09.mp3.b64?v=232db8f8d282",
           text:"第八部分，铁三脚机制落地：现场至少检查这十项。第一，哪些异常等级必须启动生产加工程加品质联合响应？第二，异常发生后，谁负责现场第一时间拉群、触发Andon、做升级？第三，生产是否明确停线、欠产、人员、在制和交付影响？第四，品质是否能快速给出异常起止、批次、数量与流向边界？第五，PE是否按5M2E留下变化点和验证证据，而不是经验判断？第六，临时对策是否有明确适用范围、验证条件和退出条件？第七，恢复生产前是否同时满足工程条件、品质条件和现场执行条件？第八，重复异常是否自动升级，而不是继续复制原临时措施？第九，永久措施是否更新PFMEA、Control Plan、SOP和SWI、检验标准或点检标准？第十，每天是否追踪未关闭异常、重复异常、停线时长与关闭有效性？最后回到QilyLean的观点。铁三脚真正的价值，不是三部门一起看问题，而是让异常只有一条关闭路径。生产守现场和交付，品质守风险和边界，工程用5M2E与验证方法追到根因。当三只脚围绕同一事实、同一优先级、同一关闭标准协同时，现场异常才会从有人处理升级为有证据关闭。最终的目标也不是让救火越来越快，而是让需要救火的问题越来越少。最后，我留一个作业给大家：请你对照刚才这十项，检查自己的现场，写下最弱的三项，再写出下周就能做的第一步。讲到这里，大家有什么要提问的？启动条件怎么定、5M2E怎么扫、临时对策怎么验证，都可以提出来，我们一起讨论。",
           deliverable:"十项逐条自查，最弱三项下周就动手；铁三脚的价值是让异常只有一条关闭路径。" },
       ];
@@ -1202,34 +1202,52 @@ var audio = document.getElementById('qilyLecAudio');
 
 </script>
 
-<!-- QILY-LOCATE-20261216 v20261216-followfix1 -->
+
+<!-- QILY-LOCATE-20261216 v20261216-followfix2 -->
+<style id="qily-lec-v2-css">
+#qilyLecSub{height:auto!important;max-height:none!important;overflow:visible!important}
+#qilyLecSub .s-prev,#qilyLecSub .s-cur,#qilyLecSub .s-next{display:block!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;word-break:break-word;line-height:1.55;max-height:none!important;height:auto!important}
+#qilyLecSub .s-prev{opacity:.55;font-size:13px}
+.lec-art-sen.qily-v2-on{background:linear-gradient(transparent 55%,rgba(255,233,168,.95) 55%)!important;outline:1px solid rgba(201,162,39,.45)}
+</style>
 <script>
-(function(){if(window.__qilyLocate20261216)return;window.__qilyLocate20261216='20261216-followfix1';
-document.documentElement.setAttribute('data-qily-lec-version','20261216-followfix1');
-function vis(el){return !!(el&&el.getClientRects&&el.getClientRects().length);}
-function norm(s){return (s||'').replace(/[\s|｜:：、，。·\-—()（）]/g,'');}
-function headingFallback(){
- var heads=[].slice.call(document.querySelectorAll('article h1,article h2,main h1,main h2,h1,h2')).filter(function(h){return vis(h)&&h.textContent.trim();});
- var titleEl=document.querySelector('#qilyLecTitle,#qilyLecChapter,#qilyLecMeta,.qily-lec-title');
- var player=document.querySelector('#qilyLecFollow');var ptext='';
- if(titleEl)ptext=titleEl.textContent||'';
- if(!ptext&&player){var box=player.closest('section')||player.parentElement;if(box)ptext=box.textContent||'';}
- var m=ptext.match(/[（(]\s*(\d+)\s*\/\s*\d+\s*[）)]/);
- if(m&&m[1]==='1'&&heads.length)return heads[0];
- var pn=norm(ptext),best=null,bestLen=0;
- heads.forEach(function(h){var hn=norm(h.textContent);if(hn.length>=4&&pn.indexOf(hn)>=0&&hn.length>bestLen){best=h;bestLen=hn.length;}});
- if(best)return best;
+(function(){if(window.__qilyLocateV2)return;window.__qilyLocateV2='20261216-followfix2';
+document.documentElement.setAttribute('data-qily-lec-version','20261216-followfix2');
+function $(id){return document.getElementById(id)}
+function norm(s){return (s||'').replace(/[^一-龥a-zA-Z0-9]/g,'')}
+function ensurePrev(){var cur=$('qilyLecSubCur');if(!cur||$('qilyLecSubPrev'))return;var d=document.createElement('div');d.className='s-prev';d.id='qilyLecSubPrev';d.setAttribute('role','button');cur.parentNode.insertBefore(d,cur);}
+function chapter(){try{return (window.CHAPTERS||[])[window.current||0]}catch(e){return null}}
+function sentIdx(){try{return window.lastSubIdx||0}catch(e){return 0}}
+function syncPrev(){ensurePrev();var ch=chapter(),i=sentIdx(),p=$('qilyLecSubPrev');if(p&&ch&&ch.sentences)p.textContent=i>0?ch.sentences[i-1]:'';}
+function bestSpan(){
+ var on=document.querySelector('.lec-art-sen.on');if(on)return on;
+ var ch=chapter(),i=sentIdx();if(!ch||!ch.sentences||!ch.sentences[i])return null;
+ var key=norm(ch.sentences[i]);if(key.length<4)return null;
+ var spans=[].slice.call(document.querySelectorAll('.lec-art-sen'));var best=null,bs=0;
+ spans.forEach(function(sp){var t=norm(sp.textContent);var s=0;for(var n=Math.min(14,key.length);n>=4;n--){if(t.indexOf(key.slice(0,n))>=0){s=n;break}}if(s>bs){bs=s;best=sp}});
+ return bs>=4?best:null;}
+function headingFallback(){var ch=chapter();var heads=[].slice.call(document.querySelectorAll('article h1,article h2,main h1,main h2,h1,h2')).filter(function(h){return h.getClientRects().length&&h.textContent.trim()});
+ if(ch&&ch.anchor){var a=document.getElementById(ch.anchor);if(a)return a}
+ if(ch&&ch.title){var tn=norm(ch.title);for(var i=0;i<heads.length;i++){if(tn.indexOf(norm(heads[i].textContent))>=0)return heads[i]}}
  return heads[0]||document.querySelector('article,main');}
 function locate(){
- var on=document.querySelector('.qily-lec-art.on,[data-lec-art].on');
- var t=vis(on)?on:headingFallback();if(!t)return;
- try{t.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){t.scrollIntoView();}
- var old=t.style.outline;t.style.outline='3px solid #c9a227';
- setTimeout(function(){t.style.outline=old;},1600);}
+ syncPrev();var t=bestSpan();
+ document.querySelectorAll('.lec-art-sen.qily-v2-on').forEach(function(x){if(x!==t)x.classList.remove('qily-v2-on')});
+ if(t)t.classList.add('qily-v2-on');else t=headingFallback();
+ if(!t)return;
+ var r=t.getBoundingClientRect();
+ if(r.top<90||r.bottom>window.innerHeight-300){try{t.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){t.scrollIntoView()}}
+}
+function followOn(){var b=$('qilyLecFollowBtn');return !b||b.getAttribute('aria-pressed')!=='false'}
+var lastKey='';
+setInterval(function(){var a=$('qilyLecAudio');syncPrev();
+ var key=(window.current||0)+':'+sentIdx();
+ if(a&&!a.paused&&followOn()&&key!==lastKey){lastKey=key;setTimeout(locate,80)}},500);
 document.addEventListener('click',function(e){
  if(!e.target.closest)return;
- if(e.target.closest('#qilyLecFollow')){setTimeout(locate,60);setTimeout(locate,650);}
- else if(e.target.closest('#qilyLecSub')){setTimeout(locate,400);setTimeout(locate,1300);}
-},true);})();
+ if(e.target.closest('#qilyLecFollowBtn')){setTimeout(locate,80);setTimeout(locate,700)}
+ else if(e.target.closest('#qilyLecSub')){setTimeout(locate,450);setTimeout(locate,1400)}
+},true);
+ensurePrev();syncPrev();})();
 </script>
 </body></html>
