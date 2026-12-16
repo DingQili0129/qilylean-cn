@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: run
-        run: python3 .github/scripts/deploy_cards51_20261216.py both .
+        run: mkdir -p briefs/archive/2026-12-16 && touch briefs/archive/2026-12-16/index.html && python3 .github/scripts/deploy_cards51_20261216.py both .; rm -rf briefs/archive/2026-12-16
       - name: commit
         run: |
           git config user.name github-actions[bot]
