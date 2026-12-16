@@ -216,7 +216,7 @@ jobs:
             open(wf,'w',encoding='utf-8').write(t)
           subprocess.run(['git','config','user.name','qilylean-sync52'],check=True)
           subprocess.run(['git','config','user.email','sync52@qilylean.com'],check=True)
-          subprocess.run(['git','add','-A'],check=True)
+          subprocess.run(['git','add','-A'],check=True);subprocess.run(['git','reset','--','.github/workflows'],check=True)
           st=subprocess.run(['git','status','--porcelain'],capture_output=True,text=True)
           print(st.stdout[:4000])
           if not st.stdout.strip():
