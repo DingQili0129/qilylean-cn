@@ -13,7 +13,13 @@ jobs:
           ref: deploy-relay-20261211
           path: .relay
       - name: Run yanshou followfix
-        run: python3 .github/scripts/yanshou_followfix_20261216.py intl
+        run: |
+          ls -la .relay
+          find .relay -name 'full18*' -print
+          export RELAY_DIR="$(dirname "$(find .relay -name 'full18.mp3.b64.part00' | head -1)")"
+          echo "RELAY_DIR=$RELAY_DIR"
+          ls -la "$RELAY_DIR"
+          python3 .github/scripts/yanshou_followfix_20261216.py intl
       - name: Commit changes
         run: |
           rm -rf .relay
