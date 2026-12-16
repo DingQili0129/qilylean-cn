@@ -139,9 +139,9 @@ jobs:
               if k<0: k=idx.find('</main>')
               idx=idx[:k]+bandhtml+idx[k:]
               print('AUD-BAND inserted at',k,flush=True)
-          idx=idx.replace('hreflang="zh-CN" href="'+COM+'/"','hreflang="zh-CN" href="'+CN+'/"')
+          print('COREDEBUG compact',('core-delivery-compact' in idx),'corehead',idx.find('CORE DELIVERY'),'notesdetail',open('notes/index.html',encoding='utf-8').read().count('core-delivery-detail'));idx=idx.replace('hreflang="zh-CN" href="'+COM+'/"','hreflang="zh-CN" href="'+CN+'/"')
           if 'hreflang="zh"' not in idx:
-            idx=idx.replace('hreflang="zh-CN" href="'+CN+'/">','hreflang="zh-CN" href="'+CN+'/">'+'<link rel="alternate" hreflang="zh" href="'+COM+'/">',1)
+            print('COREDEBUG compact',('core-delivery-compact' in idx),'corehead',idx.find('CORE DELIVERY'),'notesdetail',open('notes/index.html',encoding='utf-8').read().count('core-delivery-detail'));idx=idx.replace('hreflang="zh-CN" href="'+CN+'/">','hreflang="zh-CN" href="'+CN+'/">'+'<link rel="alternate" hreflang="zh" href="'+COM+'/">',1)
           if 'footer-records' in idx and '中国站</a>' not in idx:
             idx=re.sub(r'(<span class="footer-records[^>]*>).*?(</span>)',lambda mm:mm.group(1)+'<a href="'+CN+'/" rel="noopener">中国站</a>'+mm.group(2),idx,count=1,flags=re.S)
           open('index.html','w',encoding='utf-8').write(idx)
