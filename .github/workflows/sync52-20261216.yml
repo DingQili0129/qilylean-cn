@@ -132,7 +132,7 @@ jobs:
             else:
               idx=idx.replace('</head>',contrast.group(0)+'</head>',1)
           if band:
-            if 'aud-band' in idx:
+            if 'class=aud-band' in idx or 'class="aud-band"' in idx:
               idx=re.sub(r'<section[^>]*class="?aud-band.*?</section>',lambda mm:bandhtml,idx,count=1,flags=re.S)
             else:
               j=idx.find('知识地图');k=idx.rfind('<section',0,j) if j>0 else -1
