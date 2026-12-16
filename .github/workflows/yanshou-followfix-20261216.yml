@@ -8,10 +8,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: deploy-relay-20261211
+          path: .relay
       - name: Run yanshou followfix
         run: python3 .github/scripts/yanshou_followfix_20261216.py intl
       - name: Commit changes
         run: |
+          rm -rf .relay
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
