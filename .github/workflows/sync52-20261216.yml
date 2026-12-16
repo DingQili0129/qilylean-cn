@@ -144,8 +144,8 @@ jobs:
               j=idx.find('知识地图');k=idx.rfind('<section',0,j) if j>0 else -1
               if k<0: k=idx.find('</main>')
               idx=idx[:k]+bandhtml+idx[k:]
-          core_i=home.find('交付重点')
-          core_s=home.rfind('<section',0,core_i);core_e=home.find('</section>',core_i)+10
+          core_i=home.find('三类项目')
+          core_s=home.rfind('<section',0,core_i);core_e=home.find('</section>',home.find('查看代表案例',core_i))+10
           core_sec=home[core_s:core_e] if core_i>0 else ''
           compact='<section class=core-delivery-compact style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:20px 5vw;background:transparent;color:#07332f"><strong>CORE DELIVERY｜三大核心交付</strong><span style="background:#fff8e6;border:1px solid #e5d9b8;border-radius:999px;padding:8px 14px">新工厂／新产线规划</span><span style="background:#fff8e6;border:1px solid #e5d9b8;border-radius:999px;padding:8px 14px">精益改善项目交付</span><span style="background:#fff8e6;border:1px solid #e5d9b8;border-radius:999px;padding:8px 14px">目视化设计与交付</span><a href=/notes/ style="background:#ffe39b;color:#07332f;border-radius:999px;padding:10px 18px;font-weight:700;text-decoration:none">查看代表案例</a></section>'
           if 'core-delivery-compact' in idx:
