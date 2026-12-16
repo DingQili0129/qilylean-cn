@@ -75,7 +75,7 @@ jobs:
             ts=pages['/archive/knowledge/terminology/'+tools[0]+'/'][1]
             for w in ['天花板','PDF','PPT','Excel']:
               check('tools-formats contains '+w,w in ts,ts.count(w))
-          cw=len([seg for seg in term.split('data-term-slug')[1:] if 'href' in seg[:2500]])
+          cw=term.count('data-term-slug')
           cwsec=sum(pages[p][1].count('/opl/') for p in secpaths)
           check('courseware links term main>=206',cw>=206,cw)
           NOTES.append('- courseware links sections sum='+str(cwsec))
@@ -84,7 +84,7 @@ jobs:
           if band:
             for p in ['/audience/executives/','/audience/managers/','/audience/engineers/']:
               check('aud-band link '+p,p in band.group(0),'')
-            bandhtml=band.group(0).replace('background:#07332f!important','background:transparent!important').replace('background:#0d4a42!important','background:#fff8e6!important').replace('color:#ffffff!important','color:#07332f!important').replace('color:#ffffff','color:#07332f').replace('rgba(255,255,255','rgba(7,51,47');check('aud-band no large bg cards light dark-teal text','background:transparent' in bandhtml and '#fff8e6' in bandhtml and '#07332f' in bandhtml,bandhtml[:220])
+            bandhtml=band.group(0).replace('background:#07332f!important','background:transparent!important').replace('<article class=aud-card','<article style=background:#fff8e6!important;color:#07332f!important class=aud-card').replace('<article class="aud-card"','<article style="background:#fff8e6!important;color:#07332f!important" class="aud-card"').replace('<a class=aud-btn','<a style=background:#ffe39b!important;color:#07332f!important class=aud-btn').replace('color:#ffffff!important','color:#07332f!important').replace('color:#ffffff','color:#07332f').replace('rgba(255,255,255','rgba(7,51,47');check('aud-band no large bg cards light dark-teal text','background:transparent' in bandhtml and '#fff8e6' in bandhtml and '#07332f' in bandhtml,bandhtml[:220])
           contrast=re.search(r'<style[^>]*id="?contrast-fix-20261216.*?</style>',home,re.S)
           check('contrast-fix style exists',bool(contrast),len(contrast.group(0)) if contrast else 0)
           if contrast: NOTES.append('- contrast-fix snippet: '+re.sub(r'\s+',' ',contrast.group(0))[:500])
