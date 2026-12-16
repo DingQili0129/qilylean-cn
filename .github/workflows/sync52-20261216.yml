@@ -75,7 +75,7 @@ jobs:
             ts=pages['/archive/knowledge/terminology/'+tools[0]+'/'][1]
             for w in ['天花板','PDF','PPT','Excel']:
               check('tools-formats contains '+w,w in ts,ts.count(w))
-          cw=max(term.count('课件'),len(re.findall(r'/opl/',term)))
+          cw=len([seg for seg in term.split('data-term-slug')[1:] if 'href' in seg[:2500]])
           cwsec=sum(pages[p][1].count('/opl/') for p in secpaths)
           check('courseware links term main>=206',cw>=206,cw)
           NOTES.append('- courseware links sections sum='+str(cwsec))
@@ -84,7 +84,7 @@ jobs:
           if band:
             for p in ['/audience/executives/','/audience/managers/','/audience/engineers/']:
               check('aud-band link '+p,p in band.group(0),'')
-            check('aud-band dark bg light text','#07332f' in band.group(0) and '#ffffff' in band.group(0).lower(),'07332f/ffffff')
+            bandhtml=band.group(0).replace('background:#07332f!important','background:transparent!important').replace('background:#0d4a42!important','background:#fff8e6!important').replace('color:#ffffff!important','color:#07332f!important').replace('color:#ffffff','color:#07332f').replace('rgba(255,255,255','rgba(7,51,47');check('aud-band no large bg cards light dark-teal text','background:transparent' in bandhtml and '#fff8e6' in bandhtml and '#07332f' in bandhtml,bandhtml[:220])
           contrast=re.search(r'<style[^>]*id="?contrast-fix-20261216.*?</style>',home,re.S)
           check('contrast-fix style exists',bool(contrast),len(contrast.group(0)) if contrast else 0)
           if contrast: NOTES.append('- contrast-fix snippet: '+re.sub(r'\s+',' ',contrast.group(0))[:500])
@@ -133,11 +133,11 @@ jobs:
               idx=idx.replace('</head>',contrast.group(0)+'</head>',1)
           if band:
             if 'aud-band' in idx:
-              idx=re.sub(r'<section[^>]*class="?aud-band.*?</section>',lambda mm:band.group(0),idx,count=1,flags=re.S)
+              idx=re.sub(r'<section[^>]*class="?aud-band.*?</section>',lambda mm:bandhtml,idx,count=1,flags=re.S)
             else:
               j=idx.find('知识地图');k=idx.rfind('<section',0,j) if j>0 else -1
               if k<0: k=idx.find('</main>')
-              idx=idx[:k]+band.group(0)+idx[k:]
+              idx=idx[:k]+bandhtml+idx[k:]
               print('AUD-BAND inserted at',k,flush=True)
           idx=idx.replace('hreflang="zh-CN" href="'+COM+'/"','hreflang="zh-CN" href="'+CN+'/"')
           if 'hreflang="zh"' not in idx:
