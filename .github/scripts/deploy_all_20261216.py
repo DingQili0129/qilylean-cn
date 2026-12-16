@@ -90,14 +90,14 @@ def extra_fixes(root):
   c=t.count('培训讲师')
   if not c:continue
   rel=str(p.relative_to(root));total+=c;print('TEACHER_FOUND',rel,c,flush=True)
-  if rel.startswith('archive/reference/training/2026-08-08/') or rel=='assets/public-media/qilylean/daily/assets/images/training-2026-08-08.svg':
+  if rel.startswith('archive/reference/training/2026-08-08/') or rel.endswith('training-2026-08-08.svg'):
    lines=t.splitlines(True);kept=[ln for ln in lines if '培训讲师' not in ln];deleted+=c
    if len(kept)==len(lines):write(p,re.sub(r'<[^>]*>[^<]*培训讲师[^<]*</[^>]*>','',t))
    else:write(p,''.join(kept))
    print('TEACHER_DELETED',rel,c,flush=True)
   else:other.append((rel,c))
  print('TEACHER_TOTAL',total,'DELETED',deleted,'OTHER',other,flush=True)
- svg=root/'assets/public-media/qilylean/daily/assets/images/training-2026-08-08.svg'
+ svg=root/'assets/public-media/qilylean/assets/training-2026-08-08.svg'
  page=root/'archive/reference/training/2026-08-08/index.html'
  if svg.is_file() and page.is_file():
   ver=hashlib.sha256(svg.read_bytes()).hexdigest()[:16];t=page.read_text(encoding='utf-8')
