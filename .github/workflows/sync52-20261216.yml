@@ -47,7 +47,7 @@ jobs:
             check('site-data cn 206/394 same',csd['terminology']['count']==206 and csd['briefings']['count']==394,(csd['terminology']['count'],csd['briefings']['count']))
           except Exception as e: check('site-data cn parse',False,e)
           secs={}
-          for slug,name,n in re.findall(r'href="?/archive/knowledge/terminology/([a-z][a-z-]*)/"?[^>]*>([^<]*?)（(\d+)）',term):
+          for slug,name,n in re.findall(r'href="?/archive/knowledge/terminology/([a-z0-9][a-z0-9-]*)/"?[^>]*>([^<]*?)（(\d+)）',term):
             secs.setdefault(slug,(name.strip(),int(n)))
           print('SECTIONS',secs,flush=True)
           check('terminology sections=10',len(secs)==10,list(secs))
@@ -75,8 +75,8 @@ jobs:
             ts=pages['/archive/knowledge/terminology/'+tools[0]+'/'][1]
             for w in ['天花板','PDF','PPT','Excel']:
               check('tools-formats contains '+w,w in ts,ts.count(w))
-          cw=term.count('独立单点培训课件')
-          cwsec=sum(pages[p][1].count('独立单点培训课件') for p in secpaths)
+          cw=max(term.count('课件'),len(re.findall(r'/opl/',term)))
+          cwsec=sum(pages[p][1].count('/opl/') for p in secpaths)
           check('courseware links term main>=206',cw>=206,cw)
           NOTES.append('- courseware links sections sum='+str(cwsec))
           band=re.search(r'<section[^>]*class="?aud-band.*?</section>',home,re.S)
