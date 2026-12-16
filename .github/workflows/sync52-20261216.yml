@@ -86,7 +86,7 @@ jobs:
               check('aud-band link '+p,p in band.group(0),'')
             bandhtml=band.group(0).replace('background:#07332f!important','background:transparent!important').replace('<article class=aud-card','<article style=background:#fff8e6!important;color:#07332f!important class=aud-card').replace('<article class="aud-card"','<article style="background:#fff8e6!important;color:#07332f!important" class="aud-card"').replace('<a class=aud-btn','<a style=background:#ffe39b!important;color:#07332f!important class=aud-btn').replace('color:#ffffff!important','color:#07332f!important').replace('color:#ffffff','color:#07332f').replace('rgba(255,255,255','rgba(7,51,47');check('aud-band no large bg cards light dark-teal text','background:transparent' in bandhtml and '#fff8e6' in bandhtml and '#07332f' in bandhtml,bandhtml[:220])
           contrast=re.search(r'<style[^>]*id="?contrast-fix-20261216.*?</style>',home,re.S)
-          check('contrast-fix style exists',bool(contrast),len(contrast.group(0)) if contrast else 0)
+          check('contrast-fix style exists',bool(contrast),len(contrast.group(0)) if contrast else 0);ALIGN='<style id="card-btn-bottom-20261216">.aud-band{background:transparent!important;color:#07332f!important;padding:48px 5vw!important}.aud-band h2,.aud-band h3{color:#07332f!important}.aud-band p{color:#17302c!important}.aud-band .aud-grid,.aud-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important;gap:18px!important;align-items:stretch!important}.aud-band article,.aud-card{display:flex!important;flex-direction:column!important;height:100%!important;background:#fff8e6!important;color:#07332f!important;border-radius:16px!important;padding:22px!important;box-sizing:border-box}.aud-band .aud-btn,.aud-card .aud-btn,.aud-card>a:last-child{margin-top:auto!important;align-self:flex-start;background:#ffe39b!important;color:#07332f!important;padding:10px 18px!important;border-radius:999px!important;text-decoration:none!important;font-weight:700}</style>'
           if contrast: NOTES.append('- contrast-fix snippet: '+re.sub(r'\s+',' ',contrast.group(0))[:500])
           check('decision cards=10',ex.count('aud-card')>=10,ex.count('aud-card'))
           for lab in ['决策问题','看什么数·口径与来源','判断信号','行动选项','验证与固化']:
@@ -117,7 +117,7 @@ jobs:
             elif '</footer>' in s:
               s=s.replace('</footer>','<p>'+cross+'</p></footer>',1)
             if contrast and 'contrast-fix-20261216' not in s:
-              s=s.replace('</head>',contrast.group(0)+'</head>',1)
+              s=s.replace('</head>',contrast.group(0)+ALIGN+'</head>',1)
             return s
           cloned=['/audience/executives/','/audience/managers/','/audience/engineers/','/archive/knowledge/terminology/']+secpaths
           for p in cloned:
@@ -128,9 +128,9 @@ jobs:
           idx=open('index.html',encoding='utf-8').read()
           if contrast:
             if 'contrast-fix-20261216' in idx:
-              idx=re.sub(r'<style[^>]*id="?contrast-fix-20261216.*?</style>',lambda mm:contrast.group(0),idx,count=1,flags=re.S)
+              idx=re.sub(r'<style[^>]*id="?contrast-fix-20261216.*?</style>',lambda mm:contrast.group(0)+ALIGN,idx,count=1,flags=re.S)
             else:
-              idx=idx.replace('</head>',contrast.group(0)+'</head>',1)
+              idx=idx.replace('</head>',contrast.group(0)+ALIGN+'</head>',1)
           if band:
             if 'class=aud-band' in idx or 'class="aud-band"' in idx:
               idx=re.sub(r'<section[^>]*class="?aud-band.*?</section>',lambda mm:bandhtml,idx,count=1,flags=re.S)
