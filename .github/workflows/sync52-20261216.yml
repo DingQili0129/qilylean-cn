@@ -84,7 +84,7 @@ jobs:
             for p in ['/audience/executives/','/audience/managers/','/audience/engineers/']:
               check('aud-band link '+p,p in band.group(0),'')
             bandhtml=band.group(0).replace('background:#07332f!important','background:transparent!important')
-            bandhtml=bandhtml.replace('<div class=aud-card','<div style=background:#fff8e6!important;color:#17302c!important class=aud-card')
+            bandhtml=bandhtml.replace('<article class=','<article style=background:#fff8e6!important;color:#17302c!important class=').replace('<div class=aud-card','<div style=background:#fff8e6!important;color:#17302c!important class=aud-card')
             bandhtml=bandhtml.replace('<a class=aud-btn','<a style=background:#ffe39b!important;color:#17302c!important class=aud-btn')
             bandhtml=re.sub(r'color:#[0-9a-fA-F]{6}','color:#17302c',bandhtml)
             check('aud-band no large bg cards light dark text','background:transparent' in bandhtml and '#fff8e6' in bandhtml and '#17302c' in bandhtml,bandhtml[:220])
