@@ -1,32 +1,37 @@
-
-
-
-
 import re,sys,os,json,pathlib,collections,urllib.request
 def write(p,s):
  t=p.with_suffix(p.suffix+'.tmp1616');t.write_text(s);os.replace(t,p)
 def patch(root):
  root=pathlib.Path(root)
- j=root/'assets/source-content/daily-knowledge-enhancement.js';s=j.read_text()
- if 'data-count' not in s:
-  s=s.replace('.qily-knowledge-chain-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;','.qily-knowledge-chain-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.qily-knowledge-chain-grid[data-count="2"],.qily-knowledge-chain-grid[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}.qily-knowledge-chain-grid{')
+ j=root/'assets/source-content/daily-knowledge-enhancement.js';s=j.read_text();orig=s
+ if 'repeat(2,minmax(0,1fr))}' not in s:
+  s=s.replace('.qily-knowledge-chain-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}','.qily-knowledge-chain-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.qily-knowledge-chain-grid[data-count="2"],.qily-knowledge-chain-grid[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}',1)
+  s=s.replace('.qily-knowledge-chain-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;','.qily-knowledge-chain-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.qily-knowledge-chain-grid[data-count="2"],.qily-knowledge-chain-grid[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}.qily-knowledge-chain-grid{',1)
+ if '@media(max-width:760px){.qily-knowledge-chain-grid,.qily' not in s:
   s=s.replace('@media(max-width:760px){.qily-knowledge-chain-grid{grid-template-columns:1fr}','@media(max-width:760px){.qily-knowledge-chain-grid,.qily-knowledge-chain-grid[data-count="2"],.qily-knowledge-chain-grid[data-count="4"]{grid-template-columns:1fr}')
-  old='<div class="qily-knowledge-chain-grid">'
-  new='<div class="qily-knowledge-chain-grid" data-count="'+"'+links.length+'"+'">'
-  assert old in s;s=s.replace(old,new);write(j,s);print('CARDS_JS_PATCHED')
+ old='<div class="qily-knowledge-chain-grid">'
+ if old in s:
+  new='<div class="qily-knowledge-chain-grid" data-count="'+"'+links.length+'"+'">';s=s.replace(old,new)
+ assert 'repeat(2,minmax(0,1fr))}' in s
+ if s!=orig:
+  write(j,s);print('CARDS_JS_PATCHED')
  else:
   print('CARDS_JS_ALREADY')
- p=root/'briefs/archive/2026-12-16/index.html';h=p.read_text();img=p.parent/'00.svg'
- if not img.exists():
-  svg=urllib.request.urlopen('https://qilylean.cn/briefs/archive/2026-12-16/00.svg',timeout=60).read().decode()
-  assert 'f7f3e8' in svg;write(img,svg)
- n=h.count('（AI 场景示意）');h=h.replace('（AI 场景示意）','').replace('00.webp','00.svg')
- write(p,h);print('51_AI_REMOVED',n,'HERO_SVG',h.count('00.svg'))
+ p=root/'briefs/archive/2026-12-16/index.html'
+ if p.exists() and p.stat().st_size>0:
+  h=p.read_text();img=p.parent/'00.svg'
+  if not img.exists():
+   svg=urllib.request.urlopen('https://qilylean.cn/briefs/archive/2026-12-16/00.svg',timeout=60).read().decode()
+   assert 'f7f3e8' in svg;write(img,svg)
+  n=h.count('（AI 场景示意）');h=h.replace('（AI 场景示意）','').replace('00.webp','00.svg')
+  write(p,h);print('51_AI_REMOVED',n,'HERO_SVG',h.count('00.svg'))
+ else:
+  print('51_BRIEF_NOT_ON_THIS_SITE_SKIP')
  n=0
  for q in root.rglob('*.html'):
   hh=q.read_text(errors='ignore')
-  if 'daily-knowledge-enhancement.js' in hh and 'daily-knowledge-enhancement.js?v=20261216' not in hh:
-   hh=re.sub(r'daily-knowledge-enhancement\.js(\?v=[^"]*)?','daily-knowledge-enhancement.js?v=20261216',hh);write(q,hh);n+=1
+  if 'daily-knowledge-enhancement.js' in hh and 'daily-knowledge-enhancement.js?v=20261216b' not in hh:
+   hh=re.sub(r'daily-knowledge-enhancement\.js(\?v=[^"]*)?','daily-knowledge-enhancement.js?v=20261216b',hh);write(q,hh);n+=1
  print('JS_VER_BUMPED',n)
  pub=root/'assets/deploy-20261216.txt'
  if pub.exists():
