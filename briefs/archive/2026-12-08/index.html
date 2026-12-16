@@ -1046,4 +1046,35 @@ var audio = document.getElementById('qilyLecAudio');
          load (in parallel with chapter 0), so the first "next" tap finds it
          ready instead of starting a cold fetch. */
       preloadChapter(1);
-</script></body></html>
+</script>
+<!-- QILY-LOCATE-20261216 v20261216-followfix1 -->
+<script>
+(function(){if(window.__qilyLocate20261216)return;window.__qilyLocate20261216='20261216-followfix1';
+document.documentElement.setAttribute('data-qily-lec-version','20261216-followfix1');
+function vis(el){return !!(el&&el.getClientRects&&el.getClientRects().length);}
+function norm(s){return (s||'').replace(/[\s|｜:：、，。·\-—()（）]/g,'');}
+function headingFallback(){
+ var heads=[].slice.call(document.querySelectorAll('article h1,article h2,main h1,main h2,h1,h2')).filter(function(h){return vis(h)&&h.textContent.trim();});
+ var titleEl=document.querySelector('#qilyLecTitle,#qilyLecChapter,#qilyLecMeta,.qily-lec-title');
+ var player=document.querySelector('#qilyLecFollow');var ptext='';
+ if(titleEl)ptext=titleEl.textContent||'';
+ if(!ptext&&player){var box=player.closest('section')||player.parentElement;if(box)ptext=box.textContent||'';}
+ var m=ptext.match(/[（(]\s*(\d+)\s*\/\s*\d+\s*[）)]/);
+ if(m&&m[1]==='1'&&heads.length)return heads[0];
+ var pn=norm(ptext),best=null,bestLen=0;
+ heads.forEach(function(h){var hn=norm(h.textContent);if(hn.length>=4&&pn.indexOf(hn)>=0&&hn.length>bestLen){best=h;bestLen=hn.length;}});
+ if(best)return best;
+ return heads[0]||document.querySelector('article,main');}
+function locate(){
+ var on=document.querySelector('.qily-lec-art.on,[data-lec-art].on');
+ var t=vis(on)?on:headingFallback();if(!t)return;
+ try{t.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){t.scrollIntoView();}
+ var old=t.style.outline;t.style.outline='3px solid #c9a227';
+ setTimeout(function(){t.style.outline=old;},1600);}
+document.addEventListener('click',function(e){
+ if(!e.target.closest)return;
+ if(e.target.closest('#qilyLecFollow')){setTimeout(locate,60);setTimeout(locate,650);}
+ else if(e.target.closest('#qilyLecSub')){setTimeout(locate,400);setTimeout(locate,1300);}
+},true);})();
+</script>
+</body></html>

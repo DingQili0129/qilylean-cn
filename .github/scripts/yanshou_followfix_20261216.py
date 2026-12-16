@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import base64, datetime, hashlib, os, re, shutil, sys, time, urllib.request
 from pathlib import Path
-AUDIO={"full18":(["full18.mp3.b64.part00","full18.mp3.b64.part01"],"de13d0f39051"),"full23":(["full23.mp3.b64.part00"],"585712a3a9d3"),"full27":(["full27.mp3.b64.part00"],"897833224235")}
+AUDIO={"full18":(["full18.part00","full18.part01"],"de13d0f39051"),"full23":(["full23.part00"],"585712a3a9d3"),"full27":(["full27.part00"],"897833224235")}
 RELAY="https://raw.githubusercontent.com/DingQili0129/qilylean-cn/deploy-relay-20261211/relay-20261216/"
 AUDIO_DIR="assets/public-media/qilylean/daily/assets/audio/2026-11-29"
 MARKER="QILY-LOCATE-20261216"
@@ -109,7 +109,7 @@ def main():
   verify_text(Path("briefs/archive/2026-11-29/index.html").read_text(encoding="utf-8"),"intl")
   print("INTL_OK")
  elif mode=="cn":
-  base=Path("/var/www/qilylean.cn");current=Path(os.path.realpath(str(base/"current")))
+  base=Path("/var/www/qilylean-cn");current=Path(os.path.realpath(str(base/"current")))
   stamp=datetime.datetime.now().strftime("%H%M%S")
   release_name="QL-CN-20261216-yanshou-followfix-"+stamp;release=base/"releases"/release_name
   assert current.is_dir(),current;assert not release.exists(),release
