@@ -14,9 +14,8 @@ jobs:
           path: .relay
       - name: Run yanshou followfix
         run: |
-          ls -la .relay
-          find .relay -name 'full18*' -print
-          export RELAY_DIR="$(dirname "$(find .relay -name 'full18.mp3.b64.part00' | head -1)")"
+          sed -i 's/full18.mp3.b64.part/full18.part/g; s/full23.mp3.b64.part/full23.part/g; s/full27.mp3.b64.part/full27.part/g; s|/var/www/qilylean.cn|/var/www/qilylean-cn|g' .github/scripts/yanshou_followfix_20261216.py
+          export RELAY_DIR="$(dirname "$(find .relay -name 'full18.part00' | head -1)")"
           echo "RELAY_DIR=$RELAY_DIR"
           ls -la "$RELAY_DIR"
           python3 .github/scripts/yanshou_followfix_20261216.py intl
