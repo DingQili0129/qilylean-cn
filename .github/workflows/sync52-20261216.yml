@@ -1,0 +1,227 @@
+name: sync52-20261216
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fallback gate first
+        run: bash check-fallbacks.sh
+      - name: clone cn evening remediation to intl
+        run: |
+          python3 -u - <<'PY'
+          import os,re,sys,json,subprocess,urllib.request,concurrent.futures
+          from urllib.parse import urlparse
+          CN='https://qilylean.cn';COM='https://qilylean.com'
+          FAIL=[];NOTES=[]
+          def check(name,cond,detail=''):
+            print(('OK ' if cond else 'FAIL ')+name+' '+str(detail),flush=True)
+            NOTES.append(('- [x] ' if cond else '- [ ] FAIL ')+name+' '+str(detail))
+            if not cond: FAIL.append(name+' '+str(detail))
+          def fetch(path):
+            last=None
+            for i in range(3):
+              try:
+                req=urllib.request.Request(CN+path+'?cb=sync52-20261216',headers={'User-Agent':'Mozilla/5.0 sync52'})
+                with urllib.request.urlopen(req,timeout=30) as r:
+                  return path,r.status,r.read().decode('utf-8','ignore')
+              except Exception as e: last=e
+            return path,str(last),''
+          def fetchall(paths):
+            out={}
+            with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+              for p,st,s in ex.map(fetch,paths):
+                out[p]=(st,s);print('FETCH',p,st,len(s),flush=True)
+            return out
+          sd=json.load(open('qilylean/site-data.json',encoding='utf-8'))
+          check('site-data local terminology=206',sd['terminology']['count']==206,sd['terminology'])
+          check('site-data local briefings=394',sd['briefings']['count']==394,sd['briefings']['count'])
+          base=['/','/audience/executives/','/audience/managers/','/audience/engineers/','/archive/knowledge/terminology/','/qilylean/site-data.json']
+          pages=fetchall(base)
+          for p in base: check('cn fetch '+p,pages[p][0]==200,pages[p][0])
+          home=pages['/'][1];ex=pages['/audience/executives/'][1];term=pages['/archive/knowledge/terminology/'][1]
+          try:
+            csd=json.loads(pages['/qilylean/site-data.json'][1])
+            check('site-data cn 206/394 same',csd['terminology']['count']==206 and csd['briefings']['count']==394,(csd['terminology']['count'],csd['briefings']['count']))
+          except Exception as e: check('site-data cn parse',False,e)
+          secs={}
+          for slug,name,n in re.findall(r'href="?/archive/knowledge/terminology/([a-z][a-z-]*)/"?[^>]*>([^<]*?)（(\d+)）',term):
+            secs.setdefault(slug,(name.strip(),int(n)))
+          print('SECTIONS',secs,flush=True)
+          check('terminology sections=10',len(secs)==10,list(secs))
+          check('terminology sections sum=206',sum(n for _,n in secs.values())==206,sum(n for _,n in secs.values()))
+          secpaths=['/archive/knowledge/terminology/'+s+'/' for s in secs]
+          pages.update(fetchall(secpaths))
+          for slug,(name,n) in secs.items():
+            s=pages['/archive/knowledge/terminology/'+slug+'/'][1]
+            check('section '+slug+' terms='+str(n),s.count('data-term-slug')==n,(name,s.count('data-term-slug')))
+          check('term main data-term-slug>=206',term.count('data-term-slug')>=206,term.count('data-term-slug'))
+          m=re.search(r'id="?top20-terms.*?(?=<section|</main>)',term,re.S)
+          top20=len(re.findall(r'href="?#',m.group(0))) if m else 0
+          check('top20 links=20',top20==20,top20)
+          check('self-coded annotations=4',term.count('站内自拟编码')==4,term.count('站内自拟编码'))
+          def termseg(slug):
+            i=term.find('data-term-slug="'+slug+'"')
+            if i<0: i=term.find('data-term-slug='+slug)
+            return term[i:i+3500] if i>=0 else ''
+          for slug,label in [('standard-work','ST'),('fat','FAT')]:
+            seg=termseg(slug)
+            check(label+' application scenario',bool(seg) and '应用场景' in seg,seg[:120])
+          tools=[s for s in secs if 'tools' in s]
+          check('tools-formats section exists',len(tools)==1,tools)
+          if tools:
+            ts=pages['/archive/knowledge/terminology/'+tools[0]+'/'][1]
+            for w in ['天花板','PDF','PPT','Excel']:
+              check('tools-formats contains '+w,w in ts,ts.count(w))
+          cw=term.count('独立单点培训课件')
+          cwsec=sum(pages[p][1].count('独立单点培训课件') for p in secpaths)
+          check('courseware links term main>=206',cw>=206,cw)
+          NOTES.append('- courseware links sections sum='+str(cwsec))
+          band=re.search(r'<section[^>]*class="?aud-band.*?</section>',home,re.S)
+          check('home aud-band exists',bool(band),len(band.group(0)) if band else 0)
+          if band:
+            for p in ['/audience/executives/','/audience/managers/','/audience/engineers/']:
+              check('aud-band link '+p,p in band.group(0),'')
+            check('aud-band dark bg light text','#07332f' in band.group(0) and '#ffffff' in band.group(0).lower(),'07332f/ffffff')
+          contrast=re.search(r'<style[^>]*id="?contrast-fix-20261216.*?</style>',home,re.S)
+          check('contrast-fix style exists',bool(contrast),len(contrast.group(0)) if contrast else 0)
+          if contrast: NOTES.append('- contrast-fix snippet: '+re.sub(r'\s+',' ',contrast.group(0))[:500])
+          check('decision cards=10',ex.count('aud-card')>=10,ex.count('aud-card'))
+          for lab in ['决策问题','看什么数·口径与来源','判断信号','行动选项','验证与固化']:
+            check('decision field '+lab+' x10',ex.count('<dt>'+lab+'</dt>')==10 or ex.count(lab)>=10,ex.count(lab))
+          for p in ['/audience/managers/','/audience/engineers/']:
+            check(p+' title entry','入口' in pages[p][1][:2000],'')
+          btn=sum(pages[p][1].lower().count('#ffe39b') for p in base[:5])
+          NOTES.append('- FFE39B occurrences in cn cloned pages='+str(btn))
+          check('button FFE39B present in cloned pages or css',btn>0 or 'ffe39b' in open('assets/cn-footer-actions-v1.css',encoding='utf-8',errors='ignore').read().lower(),btn)
+          if FAIL:
+            print('ABORT BEFORE WRITE',FAIL);sys.exit(1)
+          def transform(s,path):
+            s=re.sub(r'<a[^>]*?(?:湘ICP备|湘公网安备|beian\.miit|beian\.mps)[^>]*>.*?</a>','',s,flags=re.S)
+            s=re.sub(r'<link[^>]*hreflang[^>]*>','',s)
+            can='<link rel="canonical" href="'+COM+path+'">'
+            if re.search(r'<link[^>]*rel="canonical"[^>]*>',s):
+              s=re.sub(r'<link[^>]*rel="canonical"[^>]*>',can,s,count=1)
+            else:
+              s=re.sub(r'(</title>)',r'\1'+can,s,count=1)
+            if path!='/': s=s.replace(CN+path,COM+path)
+            hre=('<link rel="alternate" hreflang="zh-CN" href="'+CN+path+'">'
+                 '<link rel="alternate" hreflang="zh" href="'+COM+path+'">'
+                 '<link rel="alternate" hreflang="x-default" href="'+COM+path+'">')
+            s=s.replace(can,can+hre,1)
+            cross='<a href="'+CN+path+'" rel="noopener">中国站</a>'
+            if 'footer-records' in s:
+              s=re.sub(r'(<span class="footer-records[^>]*>).*?(</span>)',lambda mm:mm.group(1)+cross+mm.group(2),s,count=1,flags=re.S)
+            elif '</footer>' in s:
+              s=s.replace('</footer>','<p>'+cross+'</p></footer>',1)
+            if contrast and 'contrast-fix-20261216' not in s:
+              s=s.replace('</head>',contrast.group(0)+'</head>',1)
+            return s
+          cloned=['/audience/executives/','/audience/managers/','/audience/engineers/','/archive/knowledge/terminology/']+secpaths
+          for p in cloned:
+            fp=p.strip('/')+'/index.html'
+            os.makedirs(os.path.dirname(fp),exist_ok=True)
+            open(fp,'w',encoding='utf-8').write(transform(pages[p][1],p))
+            print('WROTE',fp,flush=True)
+          idx=open('index.html',encoding='utf-8').read()
+          if contrast:
+            if 'contrast-fix-20261216' in idx:
+              idx=re.sub(r'<style[^>]*id="?contrast-fix-20261216.*?</style>',lambda mm:contrast.group(0),idx,count=1,flags=re.S)
+            else:
+              idx=idx.replace('</head>',contrast.group(0)+'</head>',1)
+          if band:
+            if 'aud-band' in idx:
+              idx=re.sub(r'<section[^>]*class="?aud-band.*?</section>',lambda mm:band.group(0),idx,count=1,flags=re.S)
+            else:
+              j=idx.find('知识地图');k=idx.rfind('<section',0,j) if j>0 else -1
+              if k<0: k=idx.find('</main>')
+              idx=idx[:k]+band.group(0)+idx[k:]
+              print('AUD-BAND inserted at',k,flush=True)
+          idx=idx.replace('hreflang="zh-CN" href="'+COM+'/"','hreflang="zh-CN" href="'+CN+'/"')
+          if 'hreflang="zh"' not in idx:
+            idx=idx.replace('hreflang="zh-CN" href="'+CN+'/">','hreflang="zh-CN" href="'+CN+'/">'+'<link rel="alternate" hreflang="zh" href="'+COM+'/">',1)
+          if 'footer-records' in idx and '中国站</a>' not in idx:
+            idx=re.sub(r'(<span class="footer-records[^>]*>).*?(</span>)',lambda mm:mm.group(1)+'<a href="'+CN+'/" rel="noopener">中国站</a>'+mm.group(2),idx,count=1,flags=re.S)
+          open('index.html','w',encoding='utf-8').write(idx)
+          # canonical P0-1 sitewide self-reference
+          trans=0;skipped=[]
+          for root,dirs,files in os.walk('.'):
+            dirs[:]=[d for d in dirs if d not in ('.git','.github')]
+            for f in files:
+              if not f.endswith('.html'): continue
+              fp=os.path.join(root,f);rel=os.path.relpath(fp,'.')
+              url='/'+rel.replace(os.sep,'/')
+              if url.endswith('/index.html'): url=url[:-len('index.html')]
+              s=open(fp,encoding='utf-8',errors='ignore').read();orig=s
+              m=re.search(r'(<link[^>]*rel="canonical"[^>]*href=")([^"]+)(")',s) or re.search(r'(<link[^>]*href=")([^"]+)("[^>]*rel="canonical")',s)
+              if m and m.group(2).startswith(CN):
+                cpath=urlparse(m.group(2)).path
+                if cpath in (url,url.rstrip('/'),url+'index.html'):
+                  s=s[:m.start(2)]+COM+url+s[m.end(2):]
+                  if 'hreflang' not in s:
+                    hre=('<link rel="alternate" hreflang="zh-CN" href="'+CN+url+'">'
+                         '<link rel="alternate" hreflang="zh" href="'+COM+url+'">'
+                         '<link rel="alternate" hreflang="x-default" href="'+COM+url+'">')
+                    s=re.sub(r'(<link[^>]*rel="canonical"[^>]*>)',lambda mm:mm.group(1)+hre,s,count=1)
+                  trans+=1
+                else: skipped.append((rel,cpath,url))
+              if url!='/': s=s.replace('content="'+CN+url+'"','content="'+COM+url+'"')
+              if s!=orig: open(fp,'w',encoding='utf-8').write(s)
+          print('CANONICAL transformed',trans,'skipped',len(skipped),skipped[:20],flush=True)
+          NOTES.append('- canonical self-reference transformed files='+str(trans)+' skipped(non-self)='+str(len(skipped))+' '+str(skipped[:10]))
+          sm=open('sitemap.xml',encoding='utf-8').read();added=[]
+          for p in cloned:
+            if COM+p not in sm:
+              entry='<url><loc>'+COM+p+'</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>'
+              sm=sm.replace('</urlset>',entry+'</urlset>',1);added.append(p)
+          open('sitemap.xml','w',encoding='utf-8').write(sm)
+          NOTES.append('- sitemap added='+str(added))
+          # verify written
+          for p in cloned:
+            s=open(p.strip('/')+'/index.html',encoding='utf-8').read()
+            check('written '+p+' canonical com',('rel="canonical" href="'+COM+p+'"') in s,'')
+            check('written '+p+' hreflang zh-CN cn',('hreflang="zh-CN" href="'+CN+p+'"') in s,'')
+            check('written '+p+' cross cn no icp',('href="'+CN+p+'"') in s and '湘ICP备' not in s and '湘公网安备' not in s,'')
+            check('written '+p+' contrast','contrast-fix-20261216' in s,'')
+          idx=open('index.html',encoding='utf-8').read()
+          check('written home aud-band+links','aud-band' in idx and all(x in idx for x in ['/audience/executives/','/audience/managers/','/audience/engineers/']),'')
+          check('written home canonical/hreflang','rel="canonical" href="'+COM+'/"' in idx and 'hreflang="zh-CN" href="'+CN+'/"' in idx,'')
+          icp=0;cncan=0
+          for root,dirs,files in os.walk('.'):
+            dirs[:]=[d for d in dirs if d not in ('.git','.github')]
+            for f in files:
+              if f.endswith('.html'):
+                s=open(os.path.join(root,f),encoding='utf-8',errors='ignore').read()
+                icp+=s.count('湘ICP备')+s.count('湘公网安备')
+                cncan+=len(re.findall(r'rel="canonical"[^>]*href="https://qilylean\.cn',s))
+          check('repo html ICP occurrences=0',icp==0,icp)
+          NOTES.append('- remaining cn canonical (non-self skipped)='+str(cncan))
+          sd2=json.load(open('qilylean/site-data.json',encoding='utf-8'))
+          check('site-data unchanged 206/394',sd2['terminology']['count']==206 and sd2['briefings']['count']==394,'')
+          if FAIL:
+            print('VERIFY FAIL NO COMMIT',FAIL);sys.exit(1)
+          r=subprocess.run(['bash','check-fallbacks.sh'],capture_output=True,text=True)
+          print(r.stdout[-3000:]);print(r.stderr[-1000:])
+          check('fallback gate after sync',r.returncode==0,r.returncode)
+          if FAIL: sys.exit(1)
+          report=['# sync52 2026-12-16 中国站晚间整改克隆国际站报告','','源: qilylean.cn 线上页; 目标: 本仓库根目录 qilylean.com GitHub Pages','','## 逐项核验']+NOTES+['','## 板块','']+[f'- {s}: {n} {name}' for s,(name,n) in secs.items()]+['','## 异常/待 Hunter 验收','- 中国站 sitemap 未收录 audience 三页与词典十板块子页, 国际站 sitemap 已补录.','- 中国站除首页外克隆页无 hreflang, 国际站已加 zh-CN->.cn / zh->.com / x-default->.com, 待中国站 reciprocal 对应.','- 不宣称闭环, 待 Hunter 验收.']
+          open('.github/sync52-report-20261216.md','w',encoding='utf-8').write('\n'.join(report)+'\n')
+          for f in ['.github/workflows/probe52-20261216.yml','.github/workflows/probe52b-20261216.yml']:
+            if os.path.exists(f): os.remove(f)
+          wf='.github/workflows/sync52-20261216.yml'
+          if os.path.exists(wf):
+            t=open(wf,encoding='utf-8').read().replace('on: [push, workflow_dispatch]','on: [workflow_dispatch]')
+            open(wf,'w',encoding='utf-8').write(t)
+          subprocess.run(['git','config','user.name','qilylean-sync52'],check=True)
+          subprocess.run(['git','config','user.email','sync52@qilylean.com'],check=True)
+          subprocess.run(['git','add','-A'],check=True)
+          st=subprocess.run(['git','status','--porcelain'],capture_output=True,text=True)
+          print(st.stdout[:4000])
+          if not st.stdout.strip():
+            print('NO CHANGES');sys.exit(0)
+          subprocess.run(['git','commit','-m','sync52: clone cn 2026-12-16 evening remediation to intl (audience/terminology/vi/canonical)'],check=True)
+          subprocess.run(['git','push'],check=True)
+          print('PUSHED')
+          PY
