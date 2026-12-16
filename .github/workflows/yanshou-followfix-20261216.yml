@@ -8,17 +8,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run deploy all intl extra
+      - uses: actions/checkout@v4
+        with:
+          ref: deploy-relay-20261211
+          path: .relay
+      - name: Run deploy v2 intl
         run: |
-          sed -i "s|rel=='assets/public-media/qilylean/daily/assets/images/training-2026-08-08.svg'|rel.endswith('training-2026-08-08.svg')|; s|assets/public-media/qilylean/daily/assets/images/training-2026-08-08.svg|assets/public-media/qilylean/assets/training-2026-08-08.svg|" .github/scripts/deploy_all_20261216.py
-          python3 .github/scripts/deploy_all_20261216.py intl
+          export RELAY_DIR="$PWD/.relay/relay-dfmea-20261216"
+          ls -la "$RELAY_DIR"
+          python3 .github/scripts/deploy_v2_20261216.py intl
           mkdir -p assets
-          cp .github/scripts/deploy_all_20261216.py assets/deploy-20261216.txt
+          cp .github/scripts/deploy_v2_20261216.py assets/deploy-20261216.txt
       - name: Commit changes
         run: |
+          rm -rf .relay
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
-          git commit -m "deploy: teacher line delete + script fix 20261216"
+          git commit -m "deploy: player v2 + dfmea 7 segs + liangchan rename 20261216"
           git push
