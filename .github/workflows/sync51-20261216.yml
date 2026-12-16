@@ -75,7 +75,7 @@ jobs:
                   s,n=re.subn(r'<strong data-site-count="(?:briefings|terminology)"[^>]*>(206项|394篇)</strong>',r'<strong>\g<1></strong>',s); print('home strong',n)
               if f=='briefs/index.html':
                   print('briefs 393 contexts',[s[max(0,x.start()-90):x.start()+90] for x in re.finditer('393',s)])
-                  s,n=re.subn(r'(?<![0-9])393(?![0-9])','394',s); print('briefs 393->394',n); s=re.sub(r'当前\s*(?:<[^>]+>\s*)?394\s*(?:</[^>]+>\s*)?篇精选','当前 394 篇精选',s); print('status contexts',[s[max(0,x.start()-60):x.start()+80] for x in re.finditer('当前',s)][:3])
+                  s,n=re.subn(r'(?<![0-9])393(?![0-9])','394',s); print('briefs 393->394',n); s=re.sub(r'<p id="briefFilterStatus">.*?</p>','<p id="briefFilterStatus">当前 394 篇精选</p>',s); print('status contexts',[s[max(0,x.start()-60):x.start()+80] for x in re.finditer('当前',s)][:3])
               if f=='knowledge/index.html':
                   s=s.replace('最新精选更新至 2026-12-08','最新精选更新至 2026-12-16')
                   s=s.replace('最新精选：2026-12-08｜企业经营管理：让体系回归经营，让组织创造价值','最新精选：2026-12-16｜责任心、认知力与创造力')
