@@ -90,7 +90,7 @@ jobs:
             check('aud-band no large bg cards light dark text','background:transparent' in bandhtml and '#fff8e6' in bandhtml and '#17302c' in bandhtml,bandhtml[:220])
           contrast=re.search(r'<style[^>]*id="?contrast-fix-20261216.*?</style>',home,re.S)
           check('contrast-fix style exists',bool(contrast),len(contrast.group(0)) if contrast else 0)
-          ALIGN='<style id="card-btn-bottom2-20261216">.aud-band,.aud-band h2,.aud-band h3,.aud-band p,.aud-band span,.aud-band div,.aud-band article{color:#0b3b36!important}.aud-band a{color:#17302c!important}.aud-band{background:transparent!important;color:#07332f!important;padding:48px 5vw!important}.aud-band h2,.aud-band h3{color:#07332f!important}.aud-band p{color:#17302c!important}.aud-band .aud-grid,.aud-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important;gap:18px!important;align-items:stretch!important}.aud-band article,.aud-card,.aud-grid>*{display:flex!important;flex-direction:column!important;height:100%!important;background:#fff8e6!important;color:#07332f!important;border-radius:16px!important;padding:22px!important;box-sizing:border-box}article:has(>a:last-child){display:flex!important;flex-direction:column!important;height:100%!important}article>a:last-child,.aud-grid>*>a:last-child{margin-top:auto!important}.aud-band .aud-btn,.aud-card .aud-btn,.aud-card>a:last-child{margin-top:auto!important;align-self:flex-start;background:#ffe39b!important;color:#07332f!important;padding:10px 18px!important;border-radius:999px!important;text-decoration:none!important;font-weight:700}</style>'
+          ALIGN='<style id="card-btn-bottom3-20261216">main article{display:flex!important;flex-direction:column!important}main article>a:last-child{margin-top:auto!important}body .aud-band.aud-band,body .aud-band.aud-band h2,body .aud-band.aud-band h3,body .aud-band.aud-band p,body .aud-band.aud-band span,body .aud-band.aud-band div,body .aud-band.aud-band article{color:#0b3b36!important}body .aud-band.aud-band a{color:#17302c!important}.aud-band{background:transparent!important;color:#07332f!important;padding:48px 5vw!important}.aud-band h2,.aud-band h3{color:#07332f!important}.aud-band p{color:#17302c!important}.aud-band .aud-grid,.aud-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important;gap:18px!important;align-items:stretch!important}.aud-band article,.aud-card,.aud-grid>*{display:flex!important;flex-direction:column!important;height:100%!important;background:#fff8e6!important;color:#07332f!important;border-radius:16px!important;padding:22px!important;box-sizing:border-box}article:has(>a:last-child){display:flex!important;flex-direction:column!important;height:100%!important}article>a:last-child,.aud-grid>*>a:last-child{margin-top:auto!important}.aud-band .aud-btn,.aud-card .aud-btn,.aud-card>a:last-child{margin-top:auto!important;align-self:flex-start;background:#ffe39b!important;color:#07332f!important;padding:10px 18px!important;border-radius:999px!important;text-decoration:none!important;font-weight:700}</style>'
           check('decision cards=10',ex.count('aud-card')>=10,ex.count('aud-card'))
           for lab in ['决策问题','看什么数·口径与来源','判断信号','行动选项','验证与固化']:
             check('decision field '+lab+' x10',ex.count(lab)>=10,ex.count(lab))
@@ -121,7 +121,7 @@ jobs:
               s=s.replace('</footer>','<p>'+cross+'</p></footer>',1)
             if contrast and 'contrast-fix-20261216' not in s:
               s=s.replace('</head>',contrast.group(0)+ALIGN+'</head>',1)
-            elif 'card-btn-bottom2-20261216' not in s:
+            elif 'card-btn-bottom3-20261216' not in s:
               s=s.replace('</head>',ALIGN+'</head>',1)
             return s
           cloned=['/audience/executives/','/audience/managers/','/audience/engineers/','/archive/knowledge/terminology/']+secpaths
@@ -131,7 +131,7 @@ jobs:
             open(fp,'w',encoding='utf-8').write(transform(pages[p][1],p))
             print('WROTE',fp,flush=True)
           idx=open('index.html',encoding='utf-8').read()
-          idx=re.sub(r'<style id="card-btn-bottom2-20261216">.aud-band,.aud-band h2,.aud-band h3,.aud-band p,.aud-band span,.aud-band div,.aud-band article{color:#0b3b36!important}.aud-band a{color:#17302c!important}.*?</style>','',idx,flags=re.S)
+          idx=re.sub(r'<style id="card-btn-bottom3-20261216">main article{display:flex!important;flex-direction:column!important}main article>a:last-child{margin-top:auto!important}body .aud-band.aud-band,body .aud-band.aud-band h2,body .aud-band.aud-band h3,body .aud-band.aud-band p,body .aud-band.aud-band span,body .aud-band.aud-band div,body .aud-band.aud-band article{color:#0b3b36!important}body .aud-band.aud-band a{color:#17302c!important}.*?</style>','',idx,flags=re.S)
           if contrast:
             if 'contrast-fix-20261216' in idx:
               idx=re.sub(r'<style[^>]*id="?contrast-fix-20261216.*?</style>',lambda mm:contrast.group(0)+ALIGN,idx,count=1,flags=re.S)
@@ -160,7 +160,7 @@ jobs:
             notes=notes.replace('</main>',detail+'</main>',1)
           else:
             notes=notes.replace('</body>',detail+'</body>',1)
-          notes=re.sub(r'<style id="card-btn-bottom2-20261216">.aud-band,.aud-band h2,.aud-band h3,.aud-band p,.aud-band span,.aud-band div,.aud-band article{color:#0b3b36!important}.aud-band a{color:#17302c!important}.*?</style>','',notes,flags=re.S)
+          notes=re.sub(r'<style id="card-btn-bottom3-20261216">main article{display:flex!important;flex-direction:column!important}main article>a:last-child{margin-top:auto!important}body .aud-band.aud-band,body .aud-band.aud-band h2,body .aud-band.aud-band h3,body .aud-band.aud-band p,body .aud-band.aud-band span,body .aud-band.aud-band div,body .aud-band.aud-band article{color:#0b3b36!important}body .aud-band.aud-band a{color:#17302c!important}.*?</style>','',notes,flags=re.S)
           notes=notes.replace('</head>',ALIGN+'</head>',1)
           open('notes/index.html','w',encoding='utf-8').write(notes)
           idx=idx.replace('hreflang="zh-CN" href="'+COM+'/"','hreflang="zh-CN" href="'+CN+'/"')
@@ -206,10 +206,10 @@ jobs:
             check('written '+p+' canonical com',('rel="canonical" href="'+COM+p+'"') in s,'')
             check('written '+p+' hreflang zh-CN cn',('hreflang="zh-CN" href="'+CN+p+'"') in s,'')
             check('written '+p+' cross cn no icp',('href="'+CN+p+'"') in s and '湘ICP备' not in s and '湘公网安备' not in s,'')
-            check('written '+p+' contrast+align','contrast-fix-20261216' in s and 'card-btn-bottom2-20261216' in s,'')
+            check('written '+p+' contrast+align','contrast-fix-20261216' in s and 'card-btn-bottom3-20261216' in s,'')
           idx=open('index.html',encoding='utf-8').read()
           check('written home aud-band+core-compact','aud-band' in idx and 'core-delivery-compact' in idx and '查看代表案例' in idx and all(x in idx for x in ['/audience/executives/','/audience/managers/','/audience/engineers/']),'')
-          check('written home align','card-btn-bottom2-20261216' in idx,'')
+          check('written home align','card-btn-bottom3-20261216' in idx,'')
           check('written home canonical/hreflang','rel="canonical" href="'+COM+'/"' in idx and 'hreflang="zh-CN" href="'+CN+'/"' in idx,'')
           notes2=open('notes/index.html',encoding='utf-8').read()
           check('written notes core detail','core-delivery-detail' in notes2 and '交付重点' in notes2,'')
