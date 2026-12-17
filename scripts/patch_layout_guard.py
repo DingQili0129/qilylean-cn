@@ -154,9 +154,25 @@ def patch_wording():
             print('wording 你->您:', p)
     print('wording files changed:', n)
 
+def patch_homepage_dedup():
+    # Hunter 2026-12-17: Hero already shows the three core-delivery
+    # tags + 查看代表案例 button; the CORE DELIVERY row below repeats
+    # them verbatim. Remove that row from the homepage only.
+    home = ROOT / 'index.html'
+    if not home.exists():
+        return
+    ht = home.read_text(encoding='utf-8')
+    ht2 = re.sub(r'<section class="?core-delivery-compact"?[^>]*>.*?</section>', '', ht, flags=re.S)
+    if ht2 != ht:
+        home.write_text(ht2, encoding='utf-8')
+        print('homepage CORE DELIVERY duplicate row removed')
+    else:
+        print('homepage dedup: row already absent')
+
 if __name__ == '__main__':
     patch_pdca()
     patch_axis()
     patch_wording()
+    patch_homepage_dedup()
     bump_versions()
     print('LAYOUT-GUARD PATCH OK')
