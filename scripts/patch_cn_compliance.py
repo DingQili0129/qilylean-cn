@@ -41,7 +41,7 @@ if home.exists():
 
 # Visualization best (Hunter 2026-12-17): enabler cards padding +
 # hero button gap equals image grid gap.
-STYLE = """<style id="qily-visual-best-20261217v5">
+STYLE = """<style id="qily-visual-best-20261217v6">
 #qily-digital-enablers .qily-ia-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important}
 #qily-digital-enablers .qily-ia-card{box-sizing:border-box!important;padding:30px 28px!important;margin:0!important;overflow:visible!important;height:100%!important}
 #qily-digital-enablers .qily-ia-card small{display:block!important;margin:0 0 14px!important}
@@ -59,7 +59,7 @@ for rel in ['index.html', 'archive/profile/capabilities/index.html','archive/kno
     f = ROOT / rel
     if f.exists():
         ft = f.read_text(encoding='utf-8')
-        if 'qily-visual-best-20261217v5' not in ft and '</head>' in ft:
+        if 'qily-visual-best-20261217v6' not in ft and '</head>' in ft:
             f.write_text(ft.replace('</head>', STYLE + '</head>', 1), encoding='utf-8')
             print('visual-best style:', rel)
 
