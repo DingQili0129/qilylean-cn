@@ -169,10 +169,37 @@ def patch_homepage_dedup():
     else:
         print('homepage dedup: row already absent')
 
+def patch_move_enablers():
+    # Hunter 2026-12-17: derivative business 04/05/06 moves from
+    # homepage to capabilities page, content unchanged.
+    home = ROOT / 'index.html'
+    cap = ROOT / 'archive/profile/capabilities/index.html'
+    if not home.exists() or not cap.exists():
+        return
+    ht = home.read_text(encoding='utf-8')
+    ct = cap.read_text(encoding='utf-8')
+    m = re.search(r'<section[^>]*id="qily-digital-enablers"[^>]*>.*?</section>', ht, flags=re.S)
+    if m and 'id="qily-digital-enablers"' not in ct:
+        section = m.group(0)
+        anchor = re.search(r'<section[^>]*id="lecture-directory"', ct)
+        if anchor:
+            ct = ct[:anchor.start()] + section + ct[anchor.start():]
+        else:
+            ct = ct.replace('</main>', section + '</main>', 1)
+        cap.write_text(ct, encoding='utf-8')
+        print('enablers 04/05/06 moved to capabilities')
+    if m:
+        home.write_text(ht.replace(m.group(0), '', 1), encoding='utf-8')
+        print('enablers section removed from homepage')
+    else:
+        print('enablers: homepage already clean')
+
+
 if __name__ == '__main__':
     patch_pdca()
     patch_axis()
     patch_wording()
     patch_homepage_dedup()
+    patch_move_enablers()
     bump_versions()
     print('LAYOUT-GUARD PATCH OK')
