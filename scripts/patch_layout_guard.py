@@ -202,4 +202,6 @@ if __name__ == '__main__':
     patch_homepage_dedup()
     patch_move_enablers()
     bump_versions()
+    import subprocess,sys
+    subprocess.run([sys.executable,'scripts/patch_cn_compliance.py',str(ROOT)],check=True)
     print('LAYOUT-GUARD PATCH OK')
