@@ -41,7 +41,7 @@ if home.exists():
 
 # Visualization best (Hunter 2026-12-17): enabler cards padding +
 # hero button gap equals image grid gap.
-STYLE = """<style id="qily-visual-best-20261217v8">
+STYLE = """<style id="qily-visual-best-20261217v9">
 #qily-digital-enablers .qily-ia-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important}
 #qily-digital-enablers .qily-ia-card{box-sizing:border-box!important;padding:30px 28px!important;margin:0!important;overflow:visible!important;height:100%!important}
 #qily-digital-enablers .qily-ia-card small{display:block!important;margin:0 0 14px!important}
@@ -52,16 +52,16 @@ html body .top20 .top20-in h2{color:#ffffff!important;-webkit-text-fill-color:#f
 .chat .composer textarea,.chat textarea{background:#fffdf4!important;border:2px solid #caa15f!important;border-radius:16px!important;box-shadow:inset 0 2px 8px rgba(202,161,95,.18),0 6px 18px rgba(7,60,71,.08)!important;padding:16px 18px!important}
 .chat .composer textarea:focus,.chat textarea:focus{outline:3px solid rgba(255,227,155,.9)!important;border-color:#b88b45!important}
 .aud-band{padding-bottom:56px!important}
-html body .aud-btn.aud-btn{background:#ffffff!important;color:#073c47!important;border:1px solid #caa15f!important}
+html body .aud-btn.aud-btn{background:#ffffff!important;background-image:none!important;color:#073c47!important;border:1px solid #caa15f!important}
 html body .aud-btn.aud-btn:hover,html body .aud-btn.aud-btn:active{background:#ffe39b!important;color:#073c47!important;border-color:#caa15f!important}
 @media(max-width:900px){#qily-digital-enablers .qily-ia-grid{grid-template-columns:1fr!important}}
-@media(min-width:901px){html:root:root:root:root:root:root body[data-qily-site] main .qily-home-conversion-actions a.primary{top:328px!important}}
+@media(min-width:901px){html:root:root:root:root:root:root body[data-qily-site] main .qily-home-conversion-actions a.primary{top:205px!important}}
 </style>"""
 for rel in ['index.html', 'archive/profile/capabilities/index.html','archive/knowledge/terminology/index.html','archive/profile/ai/index.html']:
     f = ROOT / rel
     if f.exists():
         ft = f.read_text(encoding='utf-8')
-        if 'qily-visual-best-20261217v8' not in ft and '</body>' in ft:
+        if 'qily-visual-best-20261217v9' not in ft and '</body>' in ft:
             f.write_text(ft.replace('</body>', STYLE + '</body>', 1), encoding='utf-8')
             print('visual-best style:', rel)
 
