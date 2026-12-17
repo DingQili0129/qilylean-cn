@@ -65,7 +65,7 @@ html body .top20 .top20-in h2{color:#ffffff!important;-webkit-text-fill-color:#f
 html body .aud-btn.aud-btn{background:#ffffff!important;background-image:none!important;color:#073c47!important;border:1px solid #caa15f!important}
 html body .aud-btn.aud-btn:hover,html body .aud-btn.aud-btn:active{background:#ffe39b!important;color:#073c47!important;border-color:#caa15f!important}
 @media(max-width:900px){#qily-digital-enablers .qily-ia-grid{grid-template-columns:1fr!important}}
-@media(min-width:901px){html:root:root:root:root:root:root body[data-qily-site] main .qily-home-conversion-actions a.primary{top:205px!important}}
+@media(min-width:901px){html:root:root:root:root:root:root body[data-qily-site] main .qily-home-conversion-actions a.primary{top:228px!important}}
 </style>"""
 for rel in ['index.html', 'archive/profile/capabilities/index.html','archive/knowledge/terminology/index.html','archive/profile/ai/index.html']:
     f = ROOT / rel
