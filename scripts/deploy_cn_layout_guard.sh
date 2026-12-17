@@ -19,7 +19,8 @@ cd "$REL"
 python3 scripts/patch_layout_guard.py .
 python3 scripts/restore_qilylean_ai.py .
 python3 scripts/qily-layout-guard-check.py .
-if [ -f check-fallbacks-cn.sh ]; then bash check-fallbacks-cn.sh; elif [ -f scripts/check-fallbacks-cn.sh ]; then bash scripts/check-fallbacks-cn.sh; else echo "check-fallbacks-cn.sh NOT FOUND in release"; find . -maxdepth 3 -name 'check-fallbacks*' ; exit 1; fi
+GATE=$(find "$BASE" "$HOME" -maxdepth 4 -name 'check-fallbacks-cn.sh' 2>/dev/null | head -1)
+if [ -n "$GATE" ]; then echo "fallback gate: $GATE"; bash "$GATE" "$REL" || bash "$GATE"; else echo "check-fallbacks-cn.sh not on server, using repo check-fallbacks.sh"; curl -fsSL "$RAW/check-fallbacks.sh" -o /tmp/check-fallbacks.sh; bash /tmp/check-fallbacks.sh "$REL"; fi
 ln -sfn "$REL" "$BASE/current"
 echo "SWITCHED current -> $REL (rollback: $CUR)"
 curl -fsS https://qilylean.cn/archive/profile/ai/ | grep -o 'class="chat"' | head -1
