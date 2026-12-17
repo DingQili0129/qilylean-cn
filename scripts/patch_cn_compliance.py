@@ -38,13 +38,13 @@ if home.exists():
 
 # Visualization best (Hunter 2026-12-17): enabler cards padding +
 # hero button gap equals image grid gap.
-STYLE = """<style id="qily-visual-best-20261217">
+STYLE = """<style id="qily-visual-best-20261217v2">
 #qily-digital-enablers .qily-ia-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important}
 #qily-digital-enablers .qily-ia-card{box-sizing:border-box!important;padding:30px 28px!important;margin:0!important;overflow:visible!important;height:100%!important}
 #qily-digital-enablers .qily-ia-card small{display:block!important;margin:0 0 14px!important}
 #qily-digital-enablers .qily-ia-card h3{margin:0 0 14px!important}
 #qily-digital-enablers .qily-ia-result{margin-top:20px!important}
-.top20 h2{color:#ffffff!important}.top20 p{color:rgba(255,255,255,.9)!important}.top20-in>div:first-child{color:#ffe39b!important}
+html body .top20 .top20-in h2{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}.top20 p{color:rgba(255,255,255,.9)!important}.top20-in>div:first-child{color:#ffe39b!important}
 .chat .messages>*:first-child{background:linear-gradient(135deg,#fff7e0,#ffeec2)!important;border:1px solid #caa15f!important;border-left:6px solid #caa15f!important;border-radius:16px!important;padding:22px 26px!important;box-shadow:0 10px 28px rgba(202,161,95,.25)!important;color:#173f3a!important}
 .chat .composer textarea,.chat textarea{background:#fffdf4!important;border:2px solid #caa15f!important;border-radius:16px!important;box-shadow:inset 0 2px 8px rgba(202,161,95,.18),0 6px 18px rgba(7,60,71,.08)!important;padding:16px 18px!important}
 .chat .composer textarea:focus,.chat textarea:focus{outline:3px solid rgba(255,227,155,.9)!important;border-color:#b88b45!important}
@@ -56,7 +56,7 @@ for rel in ['index.html', 'archive/profile/capabilities/index.html','archive/kno
     f = ROOT / rel
     if f.exists():
         ft = f.read_text(encoding='utf-8')
-        if 'qily-visual-best-20261217' not in ft and '</head>' in ft:
+        if 'qily-visual-best-20261217v2' not in ft and '</head>' in ft:
             f.write_text(ft.replace('</head>', STYLE + '</head>', 1), encoding='utf-8')
             print('visual-best style:', rel)
 
