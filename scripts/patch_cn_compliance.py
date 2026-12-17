@@ -44,10 +44,11 @@ STYLE = """<style id="qily-visual-best-20261217">
 #qily-digital-enablers .qily-ia-card small{display:block!important;margin:0 0 14px!important}
 #qily-digital-enablers .qily-ia-card h3{margin:0 0 14px!important}
 #qily-digital-enablers .qily-ia-result{margin-top:20px!important}
+.top20 h2{color:#ffffff!important}.top20 p{color:rgba(255,255,255,.9)!important}.top20-in>div:first-child{color:#ffe39b!important}
 @media(max-width:900px){#qily-digital-enablers .qily-ia-grid{grid-template-columns:1fr!important}}
 @media(min-width:901px){html body main .qily-home-conversion-actions a.primary{top:222px!important}}
 </style>"""
-for rel in ['index.html', 'archive/profile/capabilities/index.html']:
+for rel in ['index.html', 'archive/profile/capabilities/index.html','archive/knowledge/terminology/index.html']:
     f = ROOT / rel
     if f.exists():
         ft = f.read_text(encoding='utf-8')
