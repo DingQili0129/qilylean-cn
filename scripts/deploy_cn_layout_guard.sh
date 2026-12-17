@@ -20,7 +20,7 @@ cd "$REL"
 python3 scripts/patch_layout_guard.py .
 python3 scripts/restore_qilylean_ai.py .
 python3 scripts/patch_cn_compliance.py .
-python3 scripts/qily-layout-guard-check.py scripts/patch_cn_compliance.py .
+python3 scripts/qily-layout-guard-check.py .
 GATE=$(find "$BASE" "$HOME" -maxdepth 4 -name 'check-fallbacks-cn.sh' 2>/dev/null | head -1)
 if [ -n "$GATE" ]; then echo "fallback gate: $GATE"; bash "$GATE" "$REL" || bash "$GATE"; else echo "check-fallbacks-cn.sh not on server, using repo check-fallbacks.sh"; curl -fsSL "$RAW/check-fallbacks.sh" -o /tmp/check-fallbacks.sh; bash /tmp/check-fallbacks.sh "$REL"; fi
 ln -sfn "$REL" "$BASE/current"
