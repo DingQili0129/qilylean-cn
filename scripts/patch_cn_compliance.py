@@ -59,4 +59,23 @@ for rel in ['index.html', 'archive/profile/capabilities/index.html','archive/kno
             f.write_text(ft.replace('</head>', STYLE + '</head>', 1), encoding='utf-8')
             print('visual-best style:', rel)
 
+
+# Bottom dock QilyLean AI entry (Hunter 2026-12-17 screenshot)
+AI_BTN = '<a class="qily-float-btn qily-ai-entry" href="/archive/profile/ai/" aria-label="QilyLean AI" title="QilyLean AI" style="color:#ffe39b!important;border:1px solid #caa15f!important;border-radius:8px!important;padding:6px 14px!important;font-weight:700!important;text-decoration:none!important">QilyLean AI</a>'
+ai_n = 0
+for pth in ROOT.rglob('*.html'):
+    if '.git' in pth.parts or 'QL-CN-' in str(pth):
+        continue
+    try:
+        ft = pth.read_text(encoding='utf-8')
+    except (UnicodeDecodeError, OSError):
+        continue
+    if 'qily-ai-entry' not in ft and 'data-qily-footer-action="current"' in ft:
+        i = ft.find('data-qily-footer-action="current"')
+        j = ft.find('</button>', i)
+        if j > 0:
+            ft = ft[:j+9] + AI_BTN + ft[j+9:]
+            pth.write_text(ft, encoding='utf-8'); ai_n += 1
+print('ai dock entry files:', ai_n)
+
 print('CN COMPLIANCE PATCH OK')
