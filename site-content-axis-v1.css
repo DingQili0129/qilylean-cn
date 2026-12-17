@@ -737,3 +737,55 @@ html:root:root:root:root:root body main :is(
     .career-full-grid,.service-grid,.resource-grid,.knowledge-grid,.trust-grid,.qily-ia-grid
   ):has(> :nth-child(2):last-child){grid-template-columns:minmax(0,1fr)!important}
 }
+
+/* QILY-LAYOUT-GUARD-20261217 | institutional guard, do not remove.
+ * Rule: every content module lives inside the 1180px content axis.
+ * New modules must reuse an axis inner class or register their inner
+ * class here; padding in vw (e.g. 48px 5vw) is NOT a content frame.
+ * Audience band / core-delivery were added 2026-12-16 outside the axis
+ * and exceeded the frame on qilylean.com; this block pins them in. */
+html body section.aud-band,
+html main:where([data-cn-source-content]) section.aud-band{
+  padding-left:var(--qily-content-axis-gutter,clamp(18px,2.2vw,56px))!important;
+  padding-right:var(--qily-content-axis-gutter,clamp(18px,2.2vw,56px))!important;
+  box-sizing:border-box!important;
+}
+html body .aud-in,html body .aud-main,
+html main:where([data-cn-source-content]) :is(.aud-in,.aud-main){
+  width:min(var(--qily-content-axis,1180px),100%)!important;
+  max-width:var(--qily-content-axis,1180px)!important;
+  min-width:0!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  box-sizing:border-box!important;
+}
+/* English labels in new modules use the existing eyebrow standard
+ * (INDUSTRY SCENES model): 21px, #b88b45 on light, #ffe39b on dark,
+ * weight 400, letter-spacing .035em. Never invent a smaller label. */
+html body .aud-k,
+html main:where([data-cn-source-content]) .aud-k{
+  font-size:21px!important;
+  color:#b88b45!important;
+  -webkit-text-fill-color:#b88b45!important;
+  font-weight:400!important;
+  letter-spacing:.035em!important;
+  line-height:1.45!important;
+}
+html body .aud-hero .aud-k,
+html main:where([data-cn-source-content]) .aud-hero .aud-k{
+  color:#ffe39b!important;
+  -webkit-text-fill-color:#ffe39b!important;
+}
+html body section.core-delivery-compact,
+html body main section:has(>.aud-grid),
+html main:where([data-cn-source-content]) section.core-delivery-compact,
+html main:where([data-cn-source-content]) section:has(>.aud-grid){
+  width:min(var(--qily-content-axis,1180px),calc(100% - (var(--qily-content-axis-gutter,clamp(18px,2.2vw,56px)) * 2)))!important;
+  max-width:var(--qily-content-axis,1180px)!important;
+  min-width:0!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  padding-left:0!important;
+  padding-right:0!important;
+  box-sizing:border-box!important;
+}
