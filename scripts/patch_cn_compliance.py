@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""CN compliance wording (Hunter 2026-12-17): content never deleted,
+categorize/integrate entries, optimize wording. Personal archive +
+future entrepreneurship window; compliance first, visualization first."""
+import pathlib, sys
+ROOT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
+REPL = [
+ ('专家／供应商协同', '专业资源协同'),
+ ('证据与交易边界', '证据与核验边界'),
+ ('交易边界', '核验边界'),
+ ('先看交付逻辑', '先看项目逻辑'),
+ ('可核验的合作基础', '可核验的信誉基础'),
+ ('资源协同', '行业资源导航'),
+]
+n = 0
+for p in ROOT.rglob('*.html'):
+    if '.git' in p.parts or 'QL-CN-' in str(p):
+        continue
+    try:
+        t = p.read_text(encoding='utf-8')
+    except (UnicodeDecodeError, OSError):
+        continue
+    orig = t
+    for a, b in REPL:
+        t = t.replace(a, b)
+    if t != orig:
+        p.write_text(t, encoding='utf-8'); n += 1
+print('compliance wording files:', n)
+# Homepage: hero tags drop 交付, add positioning line after hero lead if absent
+home = ROOT / 'index.html'
+if home.exists():
+    t = home.read_text(encoding='utf-8')
+    t = t.replace('精益改善项目交付', '精益改善项目').replace('目视化设计与交付', '目视化设计')
+    if '个人专业档案与知识分享' not in t:
+        t = t.replace('</h1>', '</h1><p class="qily-positioning">20年制造工程与精益改善实践档案：可核验的项目、方法与知识。本站为个人专业档案与知识分享，不提供商业撮合，不收取任何费用。</p>', 1)
+    home.write_text(t, encoding='utf-8')
+    print('homepage positioning + hero tags done')
+print('CN COMPLIANCE PATCH OK')
