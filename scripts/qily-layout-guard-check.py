@@ -45,6 +45,14 @@ for p in ROOT.rglob('*.html'):
     if stale.search(t):
         errors.append(f'{p}: stale pre-guard CSS version reference')
 
+# QilyLean AI chat window must exist (lost once, restored 2026-12-17)
+ai_page = ROOT / 'archive/profile/ai/index.html'
+if not ai_page.exists() or 'class="chat"' not in ai_page.read_text(encoding='utf-8', errors='replace'):
+    errors.append('AI chat window missing on archive/profile/ai')
+for n in ['qilylean-ai.js','qilylean-ai-paste.js','qilylean-ai-speech.js','qilylean-ai-export.js','ai.html']:
+    if not (ROOT / n).exists():
+        errors.append(f'AI restore file missing: {n}')
+
 if errors:
     print('LAYOUT GUARD CHECK FAILED:')
     for e in errors[:50]:
