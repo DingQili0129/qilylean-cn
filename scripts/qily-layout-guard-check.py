@@ -53,6 +53,11 @@ for n in ['qilylean-ai.js','qilylean-ai-paste.js','qilylean-ai-speech.js','qilyl
     if not (ROOT / n).exists():
         errors.append(f'AI restore file missing: {n}')
 
+# Homepage must not repeat Hero core-delivery tags/button (2026-12-17)
+home = ROOT / 'index.html'
+if home.exists() and 'core-delivery-compact' in home.read_text(encoding='utf-8', errors='replace'):
+    errors.append('homepage duplicate CORE DELIVERY row present')
+
 if errors:
     print('LAYOUT GUARD CHECK FAILED:')
     for e in errors[:50]:
