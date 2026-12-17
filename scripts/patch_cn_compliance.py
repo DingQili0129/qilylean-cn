@@ -35,4 +35,24 @@ if home.exists():
         t = t.replace('</h1>', '</h1><p class="qily-positioning">20年制造工程与精益改善实践档案：可核验的项目、方法与知识。本站为个人专业档案与知识分享，不提供商业撮合，不收取任何费用。</p>', 1)
     home.write_text(t, encoding='utf-8')
     print('homepage positioning + hero tags done')
+
+# Visualization best (Hunter 2026-12-17): enabler cards padding +
+# hero button gap equals image grid gap.
+STYLE = """<style id="qily-visual-best-20261217">
+#qily-digital-enablers .qily-ia-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important}
+#qily-digital-enablers .qily-ia-card{box-sizing:border-box!important;padding:30px 28px!important;margin:0!important;overflow:visible!important;height:100%!important}
+#qily-digital-enablers .qily-ia-card small{display:block!important;margin:0 0 14px!important}
+#qily-digital-enablers .qily-ia-card h3{margin:0 0 14px!important}
+#qily-digital-enablers .qily-ia-result{margin-top:20px!important}
+@media(max-width:900px){#qily-digital-enablers .qily-ia-grid{grid-template-columns:1fr!important}}
+@media(min-width:901px){html body main .qily-home-conversion-actions a.primary{top:222px!important}}
+</style>"""
+for rel in ['index.html', 'archive/profile/capabilities/index.html']:
+    f = ROOT / rel
+    if f.exists():
+        ft = f.read_text(encoding='utf-8')
+        if 'qily-visual-best-20261217' not in ft and '</head>' in ft:
+            f.write_text(ft.replace('</head>', STYLE + '</head>', 1), encoding='utf-8')
+            print('visual-best style:', rel)
+
 print('CN COMPLIANCE PATCH OK')
