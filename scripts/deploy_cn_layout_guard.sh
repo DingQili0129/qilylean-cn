@@ -4,6 +4,7 @@ BASE=/var/www/qilylean-cn
 CUR=$(readlink -f "$BASE/current")
 echo "CURRENT=$CUR"
 REL="$BASE/releases/QL-CN-20261217-pdca-axis-guard"
+if [ "$CUR" = "$REL" ]; then REL="$BASE/releases/QL-CN-20261217-pdca-axis-guard-$(date +%H%M%S)"; echo "current already target, new release $REL"; fi
 if [ -e "$REL" ]; then echo "release exists, removing incomplete copy"; rm -rf "$REL"; fi
 cp -a "$CUR" "$REL"
 echo "COPIED to $REL"
