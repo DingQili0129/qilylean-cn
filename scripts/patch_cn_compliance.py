@@ -78,4 +78,15 @@ for pth in ROOT.rglob('*.html'):
             pth.write_text(ft, encoding='utf-8'); ai_n += 1
 print('ai dock entry files:', ai_n)
 
+
+# APS into most-used (Hunter 2026-12-17): 20 -> 21
+term_page = ROOT / 'archive/knowledge/terminology/index.html'
+if term_page.exists():
+    ft = term_page.read_text(encoding='utf-8')
+    if '#term-aps' not in ft.split('按板块浏览')[0]:
+        ft = ft.replace('<a href=#term-mes>MES</a>', '<a href=#term-mes>MES</a><a href=#term-aps>APS</a>')
+        ft = ft.replace('最常用20项', '最常用21项').replace('先查这20项', '先查这21项')
+        term_page.write_text(ft, encoding='utf-8')
+        print('APS most-used 21 done')
+
 print('CN COMPLIANCE PATCH OK')
