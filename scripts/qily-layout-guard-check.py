@@ -58,6 +58,12 @@ home = ROOT / 'index.html'
 if home.exists() and 'core-delivery-compact' in home.read_text(encoding='utf-8', errors='replace'):
     errors.append('homepage duplicate CORE DELIVERY row present')
 
+cap_page = ROOT / 'archive/profile/capabilities/index.html'
+if home.exists() and 'qily-digital-enablers' in home.read_text(encoding='utf-8', errors='replace'):
+    errors.append('enablers on homepage (must live on capabilities)')
+if not cap_page.exists() or 'qily-digital-enablers' not in cap_page.read_text(encoding='utf-8', errors='replace'):
+    errors.append('enablers 04/05/06 missing on capabilities')
+
 if errors:
     print('LAYOUT GUARD CHECK FAILED:')
     for e in errors[:50]:
