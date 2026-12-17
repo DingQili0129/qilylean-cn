@@ -2,7 +2,7 @@
 """CN compliance wording (Hunter 2026-12-17): content never deleted,
 categorize/integrate entries, optimize wording. Personal archive +
 future entrepreneurship window; compliance first, visualization first."""
-import pathlib, sys
+import pathlib, sys, re
 ROOT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
 REPL = [
  ('专家／供应商协同', '专业资源协同'),
