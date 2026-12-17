@@ -5,6 +5,12 @@ future entrepreneurship window; compliance first, visualization first."""
 import pathlib, sys, re
 ROOT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
 REPL = [
+ ('目视化项目设计与交付','目视化设计'),
+ ('APP软件开发','目视化设计'),
+ ('APP定制开发','目视化设计'),
+ ('官网建设','数字产品开发'),
+ ('国际站飞机模型.png','QilyLean-com-Cinematic.png'),
+
  ('数智化、证据、知识资产与区域服务','数智化、证据与知识资产'),
  ('知识资产与区域服务','知识资产'),
  ('区域服务','专业内容'),
