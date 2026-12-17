@@ -133,8 +133,8 @@ for pth in ROOT.rglob('*.html'):
     if '.git' in pth.parts or 'QL-CN-' in str(pth): continue
     try: ft=pth.read_text(encoding='utf-8')
     except (UnicodeDecodeError,OSError): continue
-    ft2=re.sub(r'class=aud-btn(?! style)', 'class=aud-btn style="background:#ffffff!important;background-image:none!important;color:#073c47!important;border:1px solid #caa15f!important"', ft)
-    ft2=re.sub(r'class="aud-btn"(?! style)', 'class="aud-btn" style="background:#ffffff!important;background-image:none!important;color:#073c47!important;border:1px solid #caa15f!important"', ft2)
+    ft2=re.sub(r'class=aud-btn', 'class=aud-btn style="background:#ffffff!important;background-image:none!important;color:#073c47!important;border:1px solid #caa15f!important"', ft)
+    ft2=re.sub(r'class="aud-btn"', 'class="aud-btn" style="background:#ffffff!important;background-image:none!important;color:#073c47!important;border:1px solid #caa15f!important"', ft2)
     if ft2!=ft: pth.write_text(ft2,encoding='utf-8')
 try:
     import urllib.request
