@@ -41,7 +41,7 @@ if home.exists():
 
 # Visualization best (Hunter 2026-12-17): enabler cards padding +
 # hero button gap equals image grid gap.
-STYLE = """<style id="qily-visual-best-20261217v9">
+STYLE = """<style id="qily-visual-best-20261217v10">
 #qily-digital-enablers .qily-ia-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important}
 #qily-digital-enablers .qily-ia-card{box-sizing:border-box!important;padding:30px 28px!important;margin:0!important;overflow:visible!important;height:100%!important}
 #qily-digital-enablers .qily-ia-card small{display:block!important;margin:0 0 14px!important}
@@ -61,7 +61,7 @@ for rel in ['index.html', 'archive/profile/capabilities/index.html','archive/kno
     f = ROOT / rel
     if f.exists():
         ft = f.read_text(encoding='utf-8')
-        if 'qily-visual-best-20261217v9' not in ft and '</body>' in ft:
+        if 'qily-visual-best-20261217v10' not in ft and '</body>' in ft:
             f.write_text(ft.replace('</body>', STYLE + '</body>', 1), encoding='utf-8')
             print('visual-best style:', rel)
 
@@ -118,4 +118,12 @@ for pth in ROOT.rglob('*.html'):
     if ft2!=ft: pth.write_text(ft2,encoding='utf-8'); hm_n+=1
 print('how much unified files:',hm_n)
 
+# aud-btn inline white (com override hunt 20261217)
+for pth in ROOT.rglob('*.html'):
+    if '.git' in pth.parts or 'QL-CN-' in str(pth): continue
+    try: ft=pth.read_text(encoding='utf-8')
+    except (UnicodeDecodeError,OSError): continue
+    ft2=re.sub(r'class=aud-btn(?! style)', 'class=aud-btn style="background:#ffffff!important;background-image:none!important;color:#073c47!important;border:1px solid #caa15f!important"', ft)
+    ft2=re.sub(r'class="aud-btn"(?! style)', 'class="aud-btn" style="background:#ffffff!important;background-image:none!important;color:#073c47!important;border:1px solid #caa15f!important"', ft2)
+    if ft2!=ft: pth.write_text(ft2,encoding='utf-8')
 print('CN COMPLIANCE PATCH OK')
