@@ -5,6 +5,7 @@ future entrepreneurship window; compliance first, visualization first."""
 import pathlib, sys, re
 ROOT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
 REPL = [
+ ('中国站飞机模型.png','QilyLean-cn-Cinematic.png'),
  ('目视化项目设计与交付','目视化设计'),
  ('APP软件开发','目视化设计'),
  ('APP定制开发','目视化设计'),
@@ -135,4 +136,13 @@ for pth in ROOT.rglob('*.html'):
     ft2=re.sub(r'class=aud-btn(?! style)', 'class=aud-btn style="background:#ffffff!important;background-image:none!important;color:#073c47!important;border:1px solid #caa15f!important"', ft)
     ft2=re.sub(r'class="aud-btn"(?! style)', 'class="aud-btn" style="background:#ffffff!important;background-image:none!important;color:#073c47!important;border:1px solid #caa15f!important"', ft2)
     if ft2!=ft: pth.write_text(ft2,encoding='utf-8')
+try:
+    import urllib.request
+    for _fn in ['QilyLean-cn-Cinematic.png','QilyLean-com-Cinematic.png']:
+        _dst=ROOT/_fn
+        if not _dst.exists():
+            urllib.request.urlretrieve('https://raw.githubusercontent.com/DingQili0129/qilylean-cn/main/'+_fn,_dst)
+            print('airplane fetched',_fn)
+except Exception as e:
+    print('airplane fetch failed',e)
 print('CN COMPLIANCE PATCH OK')
