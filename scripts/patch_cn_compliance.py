@@ -5,6 +5,9 @@ future entrepreneurship window; compliance first, visualization first."""
 import pathlib, sys, re
 ROOT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
 REPL = [
+ ('数智化、证据、知识资产与区域服务','数智化、证据与知识资产'),
+ ('知识资产与区域服务','知识资产'),
+ ('区域服务','专业内容'),
  ('专家／供应商协同', '专业资源协同'),
  ('证据与交易边界', '证据与核验边界'),
  ('交易边界', '核验边界'),
