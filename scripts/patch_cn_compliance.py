@@ -103,4 +103,17 @@ if home2.exists():
     if ft2 != ft:
         home2.write_text(ft2, encoding='utf-8'); print('core-tags row deleted')
 
+
+# How much unified site-wide (Hunter 2026-12-17)
+import re as _re2
+hm_n=0
+for pth in ROOT.rglob('*.html'):
+    if '.git' in pth.parts or 'QL-CN-' in str(pth): continue
+    try: ft=pth.read_text(encoding='utf-8')
+    except (UnicodeDecodeError,OSError): continue
+    ft2=_re2.sub(r'How much(</strong>)?\s*资源/成本(?!/效益)', r'How much\1 资源/成本/效益与回本周期', ft)
+    ft2=_re2.sub(r'How much(</strong>)?\s*多少钱', r'How much\1 资源/成本/效益与回本周期', ft2)
+    if ft2!=ft: pth.write_text(ft2,encoding='utf-8'); hm_n+=1
+print('how much unified files:',hm_n)
+
 print('CN COMPLIANCE PATCH OK')
