@@ -48,6 +48,7 @@ STYLE = """<style id="qily-visual-best-20261217">
 .chat .messages>*:first-child{background:linear-gradient(135deg,#fff7e0,#ffeec2)!important;border:1px solid #caa15f!important;border-left:6px solid #caa15f!important;border-radius:16px!important;padding:22px 26px!important;box-shadow:0 10px 28px rgba(202,161,95,.25)!important;color:#173f3a!important}
 .chat .composer textarea,.chat textarea{background:#fffdf4!important;border:2px solid #caa15f!important;border-radius:16px!important;box-shadow:inset 0 2px 8px rgba(202,161,95,.18),0 6px 18px rgba(7,60,71,.08)!important;padding:16px 18px!important}
 .chat .composer textarea:focus,.chat textarea:focus{outline:3px solid rgba(255,227,155,.9)!important;border-color:#b88b45!important}
+.aud-band{padding-bottom:56px!important}
 @media(max-width:900px){#qily-digital-enablers .qily-ia-grid{grid-template-columns:1fr!important}}
 @media(min-width:901px){html body main .qily-home-conversion-actions a.primary{top:222px!important}}
 </style>"""
@@ -88,5 +89,15 @@ if term_page.exists():
         ft = ft.replace('最常用20项', '最常用21项').replace('先查这20项', '先查这21项')
         term_page.write_text(ft, encoding='utf-8')
         print('APS most-used 21 done')
+
+
+# Delete duplicate core-tags row homepage (Hunter 2026-12-17), adapt spacing
+import re as _re
+home2 = ROOT / 'index.html'
+if home2.exists():
+    ft = home2.read_text(encoding='utf-8')
+    ft2 = _re.sub(r'<section class=core-tags[^>]*>.*?</section>', '', ft, flags=_re.S)
+    if ft2 != ft:
+        home2.write_text(ft2, encoding='utf-8'); print('core-tags row deleted')
 
 print('CN COMPLIANCE PATCH OK')
