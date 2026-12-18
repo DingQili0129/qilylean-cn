@@ -1,0 +1,65 @@
+name: dual-fix-v14-20261218
+on:
+  push:
+    paths: [".github/workflows/dual-fix-v14-20261218.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: outrank audit nav rule and correct selector
+        run: |
+          python3 - <<'PYEOF'
+          import os, re
+          MEGA = 'html' + ':root' * 12 + ' body header nav#qilyCnPrimaryNavigation a, html body header nav a'
+          AUDIT = re.compile(r'html(?::root)+ #qilyCnPrimaryNavigation a\{font-size:17px!important[^}]*\}')
+          CSS_NAMES = {'qily-brand-motion-dual-site-v1.css', 'style.css', 'home.css', 'qily-clean.css'}
+          SKIP = {'.git', 'node_modules', 'archive', 'archives', 'backup', 'backups'}
+          changed = 0
+          audit_removed = 0
+          for dirpath, dirs, files in os.walk('.'):
+              dirs[:] = [d for d in dirs if d not in SKIP]
+              for fn in files:
+                  if fn != 'index.html' and fn not in CSS_NAMES:
+                      continue
+                  p = os.path.join(dirpath, fn)
+                  s = open(p, encoding='utf-8', errors='ignore').read()
+                  orig = s
+                  s, n = AUDIT.subn('', s)
+                  audit_removed += n
+                  s = s.replace('html body header nav.qily-primary-nav a', MEGA)
+                  s = s.replace('html body header nav.qily-primary-nav', 'html body header nav#qilyCnPrimaryNavigation, html body header nav')
+                  if s != orig:
+                      open(p, 'w', encoding='utf-8').write(s)
+                      changed += 1
+          p = 'scripts/fix_nav_v13.py'
+          s = open(p, encoding='utf-8').read()
+          orig = s
+          s = s.replace('html body header nav.qily-primary-nav a', MEGA)
+          s = s.replace('html body header nav.qily-primary-nav', 'html body header nav#qilyCnPrimaryNavigation, html body header nav')
+          s = s.replace('class="[^"]*qily-primary-nav[^"]*"', 'id="qilyCnPrimaryNavigation"')
+          if 'AUDIT_NAV' not in s:
+              anchor = '        s = re.sub(pat, clean, s)'
+              line = "    s = re.sub(r'html(?::root)+ #qilyCnPrimaryNavigation a\\{font-size:17px!important[^}]*\\}', '', s)  # AUDIT_NAV"
+              if anchor in s:
+                  s = s.replace(anchor, anchor + '\n' + line, 1)
+              else:
+                  raise SystemExit('anchor not found in fix script')
+          if s != orig:
+              open(p, 'w', encoding='utf-8').write(s)
+              changed += 1
+          print('v14 files changed:', changed, 'audit nav rules removed:', audit_removed)
+          home = open('index.html', encoding='utf-8').read()
+          assert 'nav.qily-primary-nav a' not in home, 'old selector remains'
+          assert '#qilyCnPrimaryNavigation a{font-size:17px' not in home, 'audit 17px remains'
+          assert ':root:root:root:root:root:root:root:root:root:root:root:root body header nav#qilyCnPrimaryNavigation a' in home, 'mega selector missing'
+          print('v14 home checks ok')
+          PYEOF
+          python3 scripts/fix_nav_v13.py .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "双站修复v14：删除audit导航17px高优先级规则，v13选择器改真实导航ID"; git push; fi
