@@ -1,0 +1,70 @@
+name: mobile-diag-20261218
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/mobile-diag-20261218.yml']
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Playwright Chromium
+        run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium
+      - name: Diagnose 390x844 both sites
+        run: |
+          mkdir -p diag-out
+          cat > diag.py <<'PY'
+          import json, pathlib
+          from playwright.sync_api import sync_playwright
+          JS = r'''
+          () => {
+            const info = el => {
+              if (!el) return null;
+              const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+              const anc = [];
+              let p = el.parentElement;
+              for (let i=0; p && i<7; i++, p=p.parentElement) {
+                const pr = p.getBoundingClientRect(), pcs = getComputedStyle(p);
+                anc.push({tag:p.tagName, cls:String(p.className).slice(0,180), x:pr.x+scrollX, y:pr.y+scrollY, w:pr.width, h:pr.height, pos:pcs.position, disp:pcs.display, overflow:pcs.overflow, margin:pcs.margin, padding:pcs.padding});
+              }
+              return {tag:el.tagName, cls:String(el.className).slice(0,220), text:(el.innerText||el.textContent||'').trim().slice(0,160), href:el.href||'', x:r.x+scrollX, y:r.y+scrollY, w:r.width, h:r.height, right:r.right+scrollX, bottom:r.bottom+scrollY, pos:cs.position, disp:cs.display, inset:[cs.top,cs.right,cs.bottom,cs.left], margin:cs.margin, padding:cs.padding, transform:cs.transform, overflow:cs.overflow, z:cs.zIndex, font:cs.fontSize+'/'+cs.lineHeight, ancestors:anc};
+            };
+            const all = [...document.querySelectorAll('body *')];
+            const byText = (sel, txt) => [...document.querySelectorAll(sel)].filter(e => (e.innerText||'').includes(txt));
+            const briefCands = all.filter(e => (e.innerText||'').includes('精选简报') && e.getBoundingClientRect().height>40 && e.getBoundingClientRect().height<420 && e.getBoundingClientRect().width>200).sort((a,b)=>a.getBoundingClientRect().width*a.getBoundingClientRect().height-b.getBoundingClientRect().width*b.getBoundingClientRect().height);
+            return {
+              url: location.href, inner:[innerWidth, innerHeight], doc:[document.documentElement.scrollWidth, document.documentElement.scrollHeight], bodyCls: document.body.className,
+              h1: info(document.querySelector('h1')),
+              caseButtons: byText('a,button','查看代表案例').map(info),
+              brief: info(briefCands[0]), briefCands: briefCands.slice(0,5).map(info),
+              brandLabels: [...document.querySelectorAll('[class*=brand-motion__label]')].map(info),
+              brandText: all.filter(e => (e.innerText||'').trim().startsWith('BRAND VISION') && e.children.length<4).slice(0,5).map(info)
+            };
+          }
+          '''
+          out = {}
+          with sync_playwright() as pw:
+              b = pw.chromium.launch()
+              for name, url in [('cn','https://qilylean.cn/'), ('com','https://qilylean.com/')]:
+                  page = b.new_page(viewport={'width':390,'height':844}, device_scale_factor=2, is_mobile=True, has_touch=True)
+                  page.goto(url + '?mobile-diag=20261218', wait_until='domcontentloaded', timeout=60000)
+                  page.wait_for_timeout(4000)
+                  out[name] = page.evaluate(JS)
+                  page.screenshot(path=f'diag-out/{name}-top-390x844.png')
+                  page.evaluate("document.querySelector('[class*=brand-motion__label]')?.scrollIntoView({block:'center'})")
+                  page.wait_for_timeout(800)
+                  page.screenshot(path=f'diag-out/{name}-brand-390x844.png')
+                  page.close()
+              b.close()
+          pathlib.Path('diag-out/diag.json').write_text(json.dumps(out, ensure_ascii=False, indent=1))
+          print(json.dumps(out, ensure_ascii=False, indent=1))
+          PY
+          python diag.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mobile-diag-390x844
+          path: diag-out
