@@ -1,0 +1,26 @@
+name: audit-diag-20261218
+on:
+  push:
+    paths:
+      - '.github/workflows/audit-diag-20261218.yml'
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect homepage case button context
+        run: |
+          python3 - <<'PY'
+          import re, pathlib
+          s=pathlib.Path('index.html').read_text(errors='ignore')
+          i=s.find('查看代表案例')
+          print('IDX',i)
+          print('BEFORE>>>',s[max(0,i-2500):i])
+          print('AFTER>>>',s[i:i+3500])
+          for p in pathlib.Path('assets/source-content/styles').glob('*.css'):
+              t=p.read_text(errors='ignore')
+              if 'case' in t or 'project-media' in t or 'home-media' in t:
+                  print('CSSMATCH',p.name)
+          PY
