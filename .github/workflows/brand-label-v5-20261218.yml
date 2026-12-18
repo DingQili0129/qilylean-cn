@@ -52,7 +52,6 @@ jobs:
           index = (root / 'index.html').read_text(encoding='utf-8')
           assert 'qily-brand-motion-gallery__label' in index
           pat = re.compile(r"(qily-brand-motion-dual-site-v1\.css)\?v=[^\"' ]*")
-          changed = 0
           for html in root.rglob('*.html'):
               if '.git' in html.parts:
                   continue
@@ -60,7 +59,6 @@ jobs:
               new, n = pat.subn(r'\1?v=' + marker, cur)
               if n and new != cur:
                   html.write_text(new, encoding='utf-8')
-                  changed += 1
                   print('version bump', html, n)
           script_path = root / 'scripts/deploy_cn_layout_guard.sh'
           script = script_path.read_text(encoding='utf-8')
@@ -79,11 +77,13 @@ jobs:
               )
               script = script.replace(anchor, block + anchor, 1)
               print('patched deploy script')
-          retry = 'curl -fsSL --retry 10 --retry-delay 3 --retry-all-errors --connect-timeout 15 --max-time 120 '
+          retry = 'curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors --connect-timeout 10 --max-time 60 '
           script2 = script.replace('curl -fsSL "$RAW/', retry + '"$RAW/')
           script2 = script2.replace('curl -fsSL "https://qilylean.cn', retry + '"https://qilylean.cn')
+          script2 = script2.replace('--retry 10 --retry-delay 3 --retry-all-errors --connect-timeout 15 --max-time 120', '--retry 5 --retry-delay 3 --retry-all-errors --connect-timeout 10 --max-time 60')
+          script2 = script2.replace('RAW="https://raw.githubusercontent.com/DingQili0129/qilylean-cn/main"', 'RAW="https://qilylean.com"')
           if script2 != script:
-              print('added curl retry/timeout to deploy script')
+              print('deploy script source/retry updated')
           script_path.write_text(script2, encoding='utf-8')
           PY
       - name: Commit patch
