@@ -31,7 +31,7 @@ def clean(m):
     return new
 PATTERNS = [
     r'<a\b[^>]*\bdata-qily-nav-key\b[^>]*>',
-    r'<a\b[^>]*class="[^"]*\baud-btn\b[^"]*"[^>]*>',
+    r'<a\b[^>]*\baud-btn\b[^>]*>',
     r'<nav\b[^>]*id="qilyCnPrimaryNavigation"[^>]*>',
     r'<div\b[^>]*class="[^"]*qily-cn-nav-shell[^"]*"[^>]*>',
 ]
