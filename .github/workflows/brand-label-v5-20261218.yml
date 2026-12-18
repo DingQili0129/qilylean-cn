@@ -24,12 +24,12 @@ jobs:
           python3 - <<'PY'
           import pathlib, re
           root = pathlib.Path('.')
-          marker = 'brand-label-v6-20261218'
+          marker = 'brand-label-v7-20261218'
           base = '.qily-home-brand-extension .qily-brand-motion-gallery .qily-aircraft-brand-hero figure .qily-brand-motion-gallery__label'
-          decl = '{margin:0!important;padding:0!important;border-top:12px solid #fff!important;border-bottom:12px solid #fff!important;background:#fff!important;color:#0f4b5a!important;-webkit-text-fill-color:#0f4b5a!important;text-align:left!important}'
+          decl = '{margin:0 -1px!important;padding:0!important;border-top:12px solid #fff!important;border-bottom:12px solid #fff!important;border-left:0!important;border-right:0!important;box-shadow:none!important;background:#fff!important;color:#0f4b5a!important;-webkit-text-fill-color:#0f4b5a!important;text-align:left!important}'
           spandecl = '{color:#bd914a!important;-webkit-text-fill-color:#bd914a!important}'
           def rule(sel, span):
-              return ('\n/* ' + marker + ' second brand label identical to first: white bg, gold BRAND VISION, dark-teal Chinese, equal 12px gaps (mobile 9px) */\n'
+              return ('\n/* ' + marker + ' second brand label identical to first: white bg, gold BRAND VISION, dark-teal Chinese, equal 12px gaps (mobile 9px), no left/right border lines */\n'
                       + sel + decl + '\n' + span + spandecl + '\n'
                       + '@media(max-width:768px){' + sel + '{border-top-width:9px!important;border-bottom-width:9px!important}}\n')
           plain = rule(base, base + ' span')
@@ -62,7 +62,7 @@ jobs:
                   print('version bump', html, n)
           script_path = root / 'scripts/deploy_cn_layout_guard.sh'
           script = script_path.read_text(encoding='utf-8')
-          script = script.replace('brand-label-v5-20261218', marker)
+          script = script.replace('brand-label-v5-20261218', marker).replace('brand-label-v6-20261218', marker)
           if marker not in script:
               anchor = 'python3 scripts/qily-layout-guard-check.py .'
               assert anchor in script, 'deploy script anchor missing'
@@ -96,5 +96,5 @@ jobs:
             echo 'No changes to commit'
             exit 0
           fi
-          git commit -m '第二品牌标题去深底与第一标题一致（双站）'
+          git commit -m '第二品牌标题去左右边框线与第一标题一致（双站）'
           git push
