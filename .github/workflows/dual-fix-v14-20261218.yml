@@ -15,7 +15,7 @@ jobs:
           python3 - <<'PYEOF'
           import os, re
           MEGA = 'html' + ':root' * 12 + ' body header nav#qilyCnPrimaryNavigation a, html body header nav a'
-          AUDIT = re.compile(r'html(?::root)+ #qilyCnPrimaryNavigation a\{font-size:17px!important[^}]*\}')
+          AUDIT = re.compile(r'(?:html(?::root)+ )?#qilyCnPrimaryNavigation a\{font-size:17px!important[^}]*\}')
           CSS_NAMES = {'qily-brand-motion-dual-site-v1.css', 'style.css', 'home.css', 'qily-clean.css'}
           SKIP = {'.git', 'node_modules', 'archive', 'archives', 'backup', 'backups'}
           changed = 0
@@ -43,7 +43,7 @@ jobs:
           s = s.replace('class="[^"]*qily-primary-nav[^"]*"', 'id="qilyCnPrimaryNavigation"')
           if 'AUDIT_NAV' not in s:
               anchor = '        s = re.sub(pat, clean, s)'
-              line = "    s = re.sub(r'html(?::root)+ #qilyCnPrimaryNavigation a\\{font-size:17px!important[^}]*\\}', '', s)  # AUDIT_NAV"
+              line = "    s = re.sub(r'(?:html(?::root)+ )?#qilyCnPrimaryNavigation a\\{font-size:17px!important[^}]*\\}', '', s)  # AUDIT_NAV"
               if anchor in s:
                   s = s.replace(anchor, anchor + '\n' + line, 1)
               else:
