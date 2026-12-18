@@ -66,13 +66,13 @@ jobs:
           script_path = root / 'scripts/deploy_cn_layout_guard.sh'
           script = script_path.read_text(encoding='utf-8')
           if marker not in script:
-              anchor = 'python3 "$REL/compliance_patch.py"'
+              anchor = 'python3 scripts/qily-layout-guard-check.py .'
               assert anchor in script, 'deploy script anchor missing'
               block = (
                   '# ' + marker + ' sync corrected dual-site CSS from repo\n'
                   'for f in assets/qily-brand-motion-dual-site-v1.css assets/destination-shell/assets/qily-brand-motion-dual-site-v1.css assets/source-content/styles/qily-brand-motion-dual-site-v1.css; do\n'
                   '  mkdir -p "$REL/$(dirname "$f")"\n'
-                  '  curl -fsSL "https://raw.githubusercontent.com/DingQili0129/qilylean-cn/main/$f" -o "$REL/$f"\n'
+                  '  curl -fsSL "$RAW/$f" -o "$REL/$f"\n'
                   'done\n'
                   "find \"$REL\" -name '*.html' -type f -exec sed -i -E 's#(qily-brand-motion-dual-site-v1\\.css)\\?v=[^\"]*#\\1?v=" + marker + "#g' {} +\n"
                   'grep -q \'' + marker + '\' "$REL/assets/source-content/styles/qily-brand-motion-dual-site-v1.css"\n'
