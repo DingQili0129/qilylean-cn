@@ -11,10 +11,10 @@ echo "COPIED to $REL"
 RAW=https://raw.githubusercontent.com/DingQili0129/qilylean-cn/main
 mkdir -p "$REL/scripts"
 for f in scripts/patch_layout_guard.py scripts/restore_qilylean_ai.py scripts/qily-layout-guard-check.py scripts/patch_cn_compliance.py; do
-  curl -fsSL --retry 10 --retry-delay 3 --retry-all-errors --connect-timeout 15 --max-time 120 "$RAW/$f" -o "$REL/$f"
+  curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors --connect-timeout 10 --max-time 60 "$RAW/$f" -o "$REL/$f"
 done
 for f in qilylean-ai.js qilylean-ai-paste.js qilylean-ai-speech.js qilylean-ai-export.js; do
-  curl -fsSL --retry 10 --retry-delay 3 --retry-all-errors --connect-timeout 15 --max-time 120 "$RAW/$f" -o "$REL/$f"
+  curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors --connect-timeout 10 --max-time 60 "$RAW/$f" -o "$REL/$f"
 done
 cd "$REL"
 python3 scripts/patch_layout_guard.py .
@@ -23,14 +23,14 @@ python3 scripts/patch_cn_compliance.py .
 # brand-label-v5-20261218 sync corrected dual-site CSS from repo
 for f in assets/qily-brand-motion-dual-site-v1.css assets/destination-shell/assets/qily-brand-motion-dual-site-v1.css assets/source-content/styles/qily-brand-motion-dual-site-v1.css; do
   mkdir -p "$REL/$(dirname "$f")"
-  curl -fsSL --retry 10 --retry-delay 3 --retry-all-errors --connect-timeout 15 --max-time 120 "$RAW/$f" -o "$REL/$f"
+  curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors --connect-timeout 10 --max-time 60 "$RAW/$f" -o "$REL/$f"
 done
 find "$REL" -name '*.html' -type f -exec sed -i -E 's#(qily-brand-motion-dual-site-v1\.css)\?v=[^"]*#\1?v=brand-label-v5-20261218#g' {} +
 grep -q 'brand-label-v5-20261218' "$REL/assets/source-content/styles/qily-brand-motion-dual-site-v1.css"
 grep -q 'brand-label-v5-20261218' "$REL/index.html"
 python3 scripts/qily-layout-guard-check.py .
 GATE=$(find "$BASE" "$HOME" -maxdepth 4 -name 'check-fallbacks-cn.sh' 2>/dev/null | head -1)
-if [ -n "$GATE" ]; then echo "fallback gate: $GATE"; bash "$GATE" "$REL" || bash "$GATE"; else echo "check-fallbacks-cn.sh not on server, using repo check-fallbacks.sh"; curl -fsSL --retry 10 --retry-delay 3 --retry-all-errors --connect-timeout 15 --max-time 120 "$RAW/check-fallbacks.sh" -o /tmp/check-fallbacks.sh; bash /tmp/check-fallbacks.sh "$REL"; fi
+if [ -n "$GATE" ]; then echo "fallback gate: $GATE"; bash "$GATE" "$REL" || bash "$GATE"; else echo "check-fallbacks-cn.sh not on server, using repo check-fallbacks.sh"; curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors --connect-timeout 10 --max-time 60 "$RAW/check-fallbacks.sh" -o /tmp/check-fallbacks.sh; bash /tmp/check-fallbacks.sh "$REL"; fi
 ln -sfn "$REL" "$BASE/current"
 echo "SWITCHED current -> $REL (rollback: $CUR)"
 curl -fsS https://qilylean.cn/archive/profile/ai/ | grep -o 'class="chat"' | head -1
