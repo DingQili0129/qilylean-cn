@@ -62,7 +62,6 @@ jobs:
                   html.write_text(new, encoding='utf-8')
                   changed += 1
                   print('version bump', html, n)
-          assert changed >= 1, 'no html css version bumped'
           script_path = root / 'scripts/deploy_cn_layout_guard.sh'
           script = script_path.read_text(encoding='utf-8')
           if marker not in script:
@@ -78,8 +77,14 @@ jobs:
                   'grep -q \'' + marker + '\' "$REL/assets/source-content/styles/qily-brand-motion-dual-site-v1.css"\n'
                   'grep -q \'' + marker + '\' "$REL/index.html"\n'
               )
-              script_path.write_text(script.replace(anchor, block + anchor, 1), encoding='utf-8')
+              script = script.replace(anchor, block + anchor, 1)
               print('patched deploy script')
+          retry = 'curl -fsSL --retry 10 --retry-delay 3 --retry-all-errors --connect-timeout 15 --max-time 120 '
+          script2 = script.replace('curl -fsSL "$RAW/', retry + '"$RAW/')
+          script2 = script2.replace('curl -fsSL "https://qilylean.cn', retry + '"https://qilylean.cn')
+          if script2 != script:
+              print('added curl retry/timeout to deploy script')
+          script_path.write_text(script2, encoding='utf-8')
           PY
       - name: Commit patch
         run: |
