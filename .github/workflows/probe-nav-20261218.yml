@@ -1,0 +1,59 @@
+name: probe-nav-20261218
+on:
+  push:
+    paths: [".github/workflows/probe-nav-20261218.yml"]
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: install playwright
+        run: |
+          pip install -q playwright
+          python3 -m playwright install --with-deps chromium
+      - name: probe computed nav styles
+        run: |
+          cat > /tmp/probe.py <<'PYEOF'
+          import json, sys
+          from playwright.sync_api import sync_playwright
+          JS = r'''
+          () => {
+            const props = ['display','position','flexGrow','flexShrink','flexBasis','width','maxWidth','minWidth','gap','columnGap','justifyContent','alignItems','marginLeft','marginRight','paddingLeft','paddingRight','fontSize','opacity','visibility','color','backgroundColor','transform','overflow','overflowX','left','right','textAlign','whiteSpace'];
+            const info = el => {
+              if (!el) return null;
+              const r = el.getBoundingClientRect();
+              const cs = getComputedStyle(el);
+              const o = {tag: el.tagName, id: el.id, cls: el.className, text: (el.innerText||'').trim().slice(0,40), rect: [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)], inline: el.getAttribute('style')};
+              props.forEach(p => o[p] = cs[p]);
+              return o;
+            };
+            const nav = document.querySelector('#qilyCnPrimaryNavigation');
+            const shell = nav ? nav.parentElement : null;
+            const inner = shell ? shell.parentElement : null;
+            const header = inner ? inner.parentElement : null;
+            return {
+              url: location.href, innerWidth: window.innerWidth,
+              header: info(header), inner: info(inner),
+              innerChildren: inner ? [...inner.children].map(info) : [],
+              shell: info(shell), nav: info(nav),
+              links: nav ? [...nav.querySelectorAll('a')].map(info) : [],
+              aud: [...document.querySelectorAll('a.aud-btn')].map(info)
+            };
+          }
+          '''
+          with sync_playwright() as pw:
+              b = pw.chromium.launch()
+              pg = b.new_page(viewport={'width': 1920, 'height': 1000})
+              for url in sys.argv[1:]:
+                  pg.goto(url, wait_until='networkidle', timeout=60000)
+                  pg.wait_for_timeout(1500)
+                  print('===', url)
+                  print(json.dumps(pg.evaluate(JS), ensure_ascii=False, indent=1))
+                  btn = pg.query_selector('a.aud-btn')
+                  if btn:
+                      btn.hover()
+                      pg.wait_for_timeout(200)
+                      print('AUD HOVER', json.dumps(pg.evaluate("""() => { const el=document.querySelector('a.aud-btn'); const cs=getComputedStyle(el); return {bg: cs.backgroundColor, color: cs.color, animation: cs.animationName + ' ' + cs.animationDuration, transform: cs.transform}; }"""), ensure_ascii=False))
+              b.close()
+          PYEOF
+          python3 /tmp/probe.py "https://qilylean.com/?probe=v15" "https://qilylean.cn/?probe=v15"
