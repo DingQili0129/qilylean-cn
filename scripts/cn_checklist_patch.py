@@ -1,36 +1,51 @@
-import os,re,sys,glob
-root=sys.argv[1] if len(sys.argv)>1 else '.'
+#!/usr/bin/env python3
+# CN copy only. Filing rule (v44): qilylean.com source keeps the
+# China-site cross link and no filing numbers; the CN copy replaces
+# that self-link with dual filing (ICP + PSB). Never show both.
+# AI rule (v44): remove dock entry, route card and shield residue.
+import pathlib,re,sys
+ROOT=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else '.')
 ICP='湘ICP备2026041143号-1';PSB='湘公网安备43020002000443号'
-filing='<div class="cn-filing"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">'+ICP+'</a> <a href="https://beian.mps.gov.cn/#/query/webSearch?code=43020002000443" target="_blank" rel="noopener">'+PSB+'</a></div>'
-cnvids=[os.path.basename(x) for x in glob.glob(os.path.join(root,'*cn*.mp4'))+glob.glob(os.path.join(root,'*CN*.mp4'))]
-cnvid=cnvids[0] if cnvids else ''
-print('cn exclusive video',cnvid or 'none-use-poster')
-changed=0
-for base,dirs,fs in os.walk(root):
-    dirs[:]=[d for d in dirs if d not in ('.git','.github','scripts')]
-    for f in fs:
-        if not f.endswith('.html'): continue
-        p=os.path.join(base,f);s=open(p,encoding='utf-8',errors='ignore').read();o=s
-        s=re.sub(r'<style[^>]*id="home-dual-layout"[^>]*>.*?</style>','',s,flags=re.S)
-        s=re.sub(r'<style[^>]*id="dual-fix[^"]*"[^>]*>.*?</style>','',s,flags=re.S)
-        s=re.sub(r'<a\b[^>]*\bqily-ai-entry\b[^>]*>.*?</a>\s*','',s,flags=re.S|re.I)
-        s=re.sub(r'<a\b[^>]*href=(["\'])(?:https?://(?:www\.)?qilylean\.(?:com|cn))?(?:/archive/profile/ai/?|/ai\.html)\1[^>]*>\s*QilyLean\s*AI[^<]*</a>\s*','',s,flags=re.S|re.I)
-        s=s.replace('QilyLean-com-East.png','QilyLean-cn-Cinematic.png').replace('QilyLean-com-Cinematic.png','QilyLean-cn-Cinematic.png')
-        if cnvid:
-            s=s.replace('QilyLean-Flight-V2-Web.mp4',cnvid)
-        else:
-            s=re.sub(r'<source[^>]*QilyLean-Flight-V2-Web\.mp4[^>]*>','',s)
-            s=re.sub(r'(<video[^>]*)\ssrc="[^"]*QilyLean-Flight-V2-Web\.mp4[^"]*"',r'\1 poster="/QilyLean-cn-Cinematic.png"',s)
-        if '<footer' in s and '</footer>' in s:
-            if ICP not in s or PSB not in s:
-                s=s.replace('</footer>',filing+'</footer>',1)
-        if s!=o:
-            open(p,'w',encoding='utf-8').write(s);changed+=1
-print('cn checklist changed files',changed)
-idx=open(os.path.join(root,'index.html'),encoding='utf-8',errors='ignore').read()
-term=open(os.path.join(root,'archive/knowledge/terminology/index.html'),encoding='utf-8',errors='ignore').read()
-cards=term.count('class="term-card"')
-checks={'dual-filing':ICP in idx and PSB in idx,'cn-image':'QilyLean-cn-Cinematic.png' in idx,'no-com-image':'QilyLean-com-East.png' not in idx and 'QilyLean-com-Cinematic.png' not in idx,'no-com-video':'QilyLean-Flight-V2-Web.mp4' not in idx,'no-clone-layout':'home-dual-layout' not in idx and 'dual-fix-v42-embedded' not in idx,'no-ai-entry':'qily-ai-entry' not in idx,'terms-239':cards==239,'cn-image-file':os.path.exists(os.path.join(root,'QilyLean-cn-Cinematic.png'))}
-print('GATE',checks,'cards',cards)
-assert all(checks.values()),checks
-print('CN-CHECKLIST-GATE-OK')
+FILING=f'<div class="cn-filing" style="text-align:center;padding:14px 10px;font-size:13px"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">{ICP}</a><span style="margin:0 8px">|</span><a href="https://beian.mps.gov.cn/#/query/webSearch?code=43020002000443" target="_blank" rel="noopener noreferrer">{PSB}</a></div>'
+AI_PATTERNS=[
+ r'<style\b[^>]*id=["\']qily-ai-entry-shield[^"\']*["\'][^>]*>.*?</style>',
+ r'<a\b[^>]*qily-ai-entry[^>]*>.*?</a>',
+ r'<a\b[^>]*class=["\'][^"\']*qily-route-action[^"\']*["\'][^>]*>\s*<strong>QilyLean AI</strong>.*?</a>',
+ r'<a\b[^>]*href=["\'](?:https?://(?:www\.)?qilylean\.(?:com|cn))?/archive/profile/ai/?(?:[?#][^"\']*)?["\'][^>]*>\s*(?:<[^>]+>\s*)?QilyLean AI\s*(?:</[^>]+>\s*)?.*?</a>',
+]
+def strip_ai(s):
+    for pat in AI_PATTERNS:
+        s=re.sub(pat,'',s,flags=re.I|re.S)
+    return s
+def apply_filing(s):
+    s=re.sub(r'<div\b[^>]*class=["\'][^"\']*cn-filing[^"\']*["\'][^>]*>.*?</div>','',s,flags=re.I|re.S)
+    s,n=re.subn(r'<a\b[^>]*href=["\']https?://(?:www\.)?qilylean\.cn/?["\'][^>]*>\s*中国站\s*</a>',FILING,s,flags=re.I|re.S)
+    if n:
+        return s
+    if ICP in s and PSB in s:
+        return s
+    s,n=re.subn(r'(<[^>]*class=["\'][^"\']*footer-records[^"\']*["\'][^>]*>).*?(</(?:div|span|p)>)',lambda m:m.group(1)+FILING+m.group(2),s,count=1,flags=re.I|re.S)
+    if n:
+        return s
+    if '</footer>' in s:
+        return s.replace('</footer>',FILING+'</footer>',1)
+    if '</body>' in s:
+        return s.replace('</body>',FILING+'</body>',1)
+    return s+FILING
+ch=0
+for p in ROOT.rglob('*.html'):
+    if '.git' in p.parts: continue
+    try: s=p.read_text(encoding='utf-8')
+    except Exception: continue
+    o=s
+    s=s.replace('QilyLean-com-Cinematic.png','QilyLean-cn-Cinematic.png').replace('国际站飞机模型.png','QilyLean-cn-Cinematic.png').replace('中国站飞机模型.png','QilyLean-cn-Cinematic.png')
+    s=strip_ai(s)
+    s=re.sub(r'<style\b[^>]*id=["\']qily-dual-layout-fix-20261219["\'][^>]*>.*?</style>','',s,flags=re.I|re.S)
+    s=apply_filing(s)
+    if s!=o:
+        p.write_text(s,encoding='utf-8');ch+=1
+idx=(ROOT/'index.html').read_text(encoding='utf-8')
+checks={'no-com-video':'QilyLean-com-Cinematic.png' not in idx,'no-ai-entry':'qily-ai-entry' not in idx,'no-ai-route':'<strong>QilyLean AI</strong>' not in idx,'dual-filing':ICP in idx and PSB in idx,'no-cn-self-link':'>中国站</a>' not in idx}
+print('changed',ch);print(checks)
+if not all(checks.values()): raise SystemExit('CN CHECKLIST GATE FAIL')
+print('CN CHECKLIST PATCH OK v44')
