@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# ai-entry-remove-20261219 cn sync trigger
+# home-dual-layout-20261219-v25 cn sync trigger
 
 BASE=/var/www/qilylean-cn
 CUR=$(readlink -f "$BASE/current")
@@ -11,8 +11,8 @@ if [ -e "$REL" ]; then echo "release exists, removing incomplete copy"; rm -rf "
 cp -a "$CUR" "$REL"
 echo "COPIED to $REL"
 RAW=https://raw.githubusercontent.com/DingQili0129/qilylean-cn/main
-mkdir -p "$REL/scripts"
-for f in scripts/patch_layout_guard.py scripts/restore_qilylean_ai.py scripts/qily-layout-guard-check.py scripts/patch_cn_compliance.py scripts/fix_v20.py scripts/remove_qilylean_ai_entry.py; do
+mkdir -p "$REL/scripts" "$REL/qilylean"
+for f in scripts/patch_layout_guard.py scripts/restore_qilylean_ai.py scripts/qily-layout-guard-check.py scripts/patch_cn_compliance.py scripts/fix_v20.py scripts/remove_qilylean_ai_entry.py scripts/home_dual_layout.py site-content-axis-v1.css qilylean/site-data.json; do
   curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors --connect-timeout 10 --max-time 60 "$RAW/$f" -o "$REL/$f"
 done
 for f in qilylean-ai.js qilylean-ai-paste.js qilylean-ai-speech.js qilylean-ai-export.js; do
@@ -23,6 +23,7 @@ python3 scripts/patch_layout_guard.py .
 python3 scripts/restore_qilylean_ai.py .
 python3 scripts/patch_cn_compliance.py .
 python3 scripts/fix_v20.py .
+python3 scripts/home_dual_layout.py .
 python3 scripts/remove_qilylean_ai_entry.py .
 # dual-fix-20261219v20 sync corrected dual-site CSS from repo
 for f in assets/qily-brand-motion-dual-site-v1.css assets/destination-shell/assets/qily-brand-motion-dual-site-v1.css assets/source-content/styles/qily-brand-motion-dual-site-v1.css; do
@@ -40,4 +41,4 @@ echo "SWITCHED current -> $REL (rollback: $CUR)"
 curl -fsS https://qilylean.cn/archive/profile/ai/ | grep -o 'class="chat"' | head -1
 curl -fsS https://qilylean.cn/ | grep -o '先看与您决策' | head -1
 echo "CN DEPLOY OK"
-# dual-fix-20261219v24 cn sync trigger
+# home-dual-layout-20261219-v25 cn sync trigger
