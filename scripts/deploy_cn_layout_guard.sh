@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# home-dual-layout-20261219-v37 cn sync trigger find-exec-fix
+# home-dual-layout-20261219-v40 cn sync trigger dual-fix-v40
 
 BASE=/var/www/qilylean-cn
 CUR=$(readlink -f "$BASE/current")
@@ -86,4 +86,4 @@ echo "SWITCHED current -> $REL (rollback: $CUR)"
 curl -fsS https://qilylean.cn/archive/profile/ai/ | grep -o 'class="chat"' | head -1
 curl -fsS https://qilylean.cn/ | grep -o '先看与您决策' | head -1
 echo "CN DEPLOY OK"
-# home-dual-layout-20261219-v37 cn sync trigger
+# home-dual-layout-20261219-v40 cn sync trigger dual-fix-v40
