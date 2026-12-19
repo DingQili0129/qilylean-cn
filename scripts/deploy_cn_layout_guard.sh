@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# home-dual-layout-20261219-v40 cn sync trigger dual-fix-v40
+# home-dual-layout-20261219-v41 cn sync trigger dual-fix-v40
 
 BASE=/var/www/qilylean-cn
 CUR=$(readlink -f "$BASE/current")
@@ -21,8 +21,8 @@ for f in qilylean-ai.js qilylean-ai-paste.js qilylean-ai-speech.js qilylean-ai-e
 done
 cd "$REL"
 curl -fsSL "$RAW/%E5%9B%AD%E5%8C%BA.png" -o park.png || true
-curl -fsSL "$RAW/QilyLean-com-East.png?v=dual-fix-v39" -o QilyLean-com-East.png || curl -fsSL "$RAW_FALLBACK/QilyLean-com-East.png" -o QilyLean-com-East.png || true
-curl -fsSL "$RAW/QilyLean-Flight-V2-Web.mp4?v=dual-fix-v39" -o QilyLean-Flight-V2-Web.mp4 || curl -fsSL "$RAW_FALLBACK/QilyLean-Flight-V2-Web.mp4" -o QilyLean-Flight-V2-Web.mp4 || true
+curl -fsSL "$RAW/QilyLean-com-East.png?v=dual-fix-v41" -o QilyLean-com-East.png || curl -fsSL "$RAW_FALLBACK/QilyLean-com-East.png" -o QilyLean-com-East.png || true
+curl -fsSL "$RAW/QilyLean-Flight-V2-Web.mp4?v=dual-fix-v41" -o QilyLean-Flight-V2-Web.mp4 || curl -fsSL "$RAW_FALLBACK/QilyLean-Flight-V2-Web.mp4" -o QilyLean-Flight-V2-Web.mp4 || true
 ls -l QilyLean-com-East.png QilyLean-Flight-V2-Web.mp4 || true
 python3 scripts/patch_layout_guard.py . || echo WARN-script-nonblocking-v35
 python3 scripts/restore_qilylean_ai.py . || echo WARN-script-nonblocking-v35
@@ -39,12 +39,12 @@ grep -q 'dual-fix-20261219v20' "$REL/assets/source-content/styles/qily-brand-mot
 grep -q 'dual-fix-20261219v20' "$REL/index.html" || echo WARN-dual-fix-nonblocking-v35
 python3 scripts/remove_qilylean_ai_entry.py . || true
 grep -q dual-align-v32 site-content-axis-v1.css && echo CN-CSS-V32-OK || echo WARN-CN-CSS-V32
-grep -q dual-fix-v39 "$REL/site-content-axis-v1.css" && echo CN-CSS-V33-OK || echo WARN-CN-CSS-V33
+grep -q dual-fix-v41 "$REL/site-content-axis-v1.css" && echo CN-CSS-V33-OK || echo WARN-CN-CSS-V33
 # find-exec-fix-v37 replace find exec sed with python walker
 REL="$REL" python3 - <<'PYEOF_FINDFIX' || echo WARN-find-exec-fix-v37
 import os,pathlib,re
 rel=pathlib.Path(os.environ['REL'])
-subs=[(re.compile(r'(qily-brand-motion-dual-site-v1\.css)\?v=[^" ]*'),r'\1?v=dual-fix-20261219v20'),(re.compile(r'site-content-axis-v1\.css\?v=[^" ]+'),'site-content-axis-v1.css?v=dual-fix-v39'),(re.compile(r'site-search\.js\?v=[^" ]+'),'site-search.js?v=dual-fix-v39')]
+subs=[(re.compile(r'(qily-brand-motion-dual-site-v1\.css)\?v=[^" ]*'),r'\1?v=dual-fix-20261219v20'),(re.compile(r'site-content-axis-v1\.css\?v=[^" ]+'),'site-content-axis-v1.css?v=dual-fix-v41'),(re.compile(r'site-search\.js\?v=[^" ]+'),'site-search.js?v=dual-fix-v41')]
 changed=0
 for f in rel.rglob('*.html'):
     t=f.read_text(errors='ignore')
@@ -66,8 +66,8 @@ for rel in ['index.html','trust/index.html','knowledge/index.html','briefs/index
     if not p.exists(): continue
     t=p.read_text(encoding='utf-8',errors='ignore')
     t=re.sub(r'<a[^>]*class="[^"]*qily-ai-entry[^"]*"[^>]*>.*?</a>','',t,flags=re.S)
-    if 'dual-fix-v39-embedded' not in t and '</head>' in t:
-        t=t.replace('</head>','<style id="dual-fix-v39-embedded">'+css+'</style></head>',1)
+    if 'dual-fix-v41-embedded' not in t and '</head>' in t:
+        t=t.replace('</head>','<style id="dual-fix-v41-embedded">'+css+'</style></head>',1)
     p.write_text(t,encoding='utf-8')
 js="/* qily-lightbox-v37 */(function(){if(window.__qilyLightboxV37)return;window.__qilyLightboxV37=1;function c(){var o=document.querySelector('.qily-lightbox');if(o)o.remove();}document.addEventListener('click',function(e){var i=e.target.closest?e.target.closest('main img'):null;if(!i||i.closest('.qily-lightbox')||i.clientWidth<80)return;e.preventDefault();e.stopPropagation();c();var o=document.createElement('div');o.className='qily-lightbox';var b=document.createElement('button');b.className='qily-lightbox-close';b.textContent='x';var m=document.createElement('img');m.src=i.currentSrc||i.src;m.alt=i.alt||'';o.appendChild(m);o.appendChild(b);o.addEventListener('click',c);document.body.appendChild(o);document.addEventListener('keydown',function k(e){if(e.key==='Escape'){c();document.removeEventListener('keydown',k);}});},true);})();"
 for rel in ['assets/public-content-interactions.js','site-search.js']:
@@ -86,4 +86,4 @@ echo "SWITCHED current -> $REL (rollback: $CUR)"
 curl -fsS https://qilylean.cn/archive/profile/ai/ | grep -o 'class="chat"' | head -1
 curl -fsS https://qilylean.cn/ | grep -o '先看与您决策' | head -1
 echo "CN DEPLOY OK"
-# home-dual-layout-20261219-v40 cn sync trigger dual-fix-v40
+# home-dual-layout-20261219-v41 cn sync trigger dual-fix-v40
