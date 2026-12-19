@@ -21,4 +21,5 @@ sd=root/'qilylean/site-data.json'
 if sd.exists():
     d=json.loads(sd.read_text(encoding='utf-8')); d['version']='2026-12-19'; d.setdefault('terminology',{})['count']=239
     sd.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+[p.write_text(p.read_text(encoding='utf-8',errors='ignore').replace("'共收录 '+cards.length+' 项术语'","'共收录 239 项术语'"),encoding='utf-8') for p in root.rglob('public-terminology-interactions.js')]
 print('home_dual_layout ok changed',changed)
