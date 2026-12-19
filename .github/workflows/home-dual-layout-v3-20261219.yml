@@ -1,0 +1,37 @@
+name: home-dual-layout-v3-20261219
+on:
+  push:
+    paths: ['.github/workflows/home-dual-layout-v3-20261219.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 全站上下全宽与术语239双站整改v3
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path('.github/workflows/home-dual-layout-20261219.yml').read_text(encoding='utf-8')
+          code=s.split("python3 - <<'PY'\n",1)[1].split('\n          PY',1)[0]
+          code='\n'.join(x[10:] if x.startswith(' '*10) else x for x in code.splitlines())
+          code='\n'.join(x for x in code.splitlines() if 'grep -q' not in x)
+          code=code.replace("r'cn-layout-guard-trigger:[^\\n]*','cn-layout-guard-trigger: home-dual-layout-20261219-v25'", "r'#.*cn sync trigger.*','# home-dual-layout-20261219-v25 cn sync trigger'")
+          code=code.replace("'scripts/ai_remove.py','scripts/ai_remove.py scripts/home_dual_layout.py site-content-axis-v1.css qilylean/site-data.json'", "'scripts/remove_qilylean_ai_entry.py','scripts/remove_qilylean_ai_entry.py scripts/home_dual_layout.py site-content-axis-v1.css qilylean/site-data.json'")
+          code=code.replace('\'python3 "$GITHUB_WORKSPACE/scripts/fix_v20.py"\',\'python3 "$GITHUB_WORKSPACE/scripts/fix_v20.py"\\npython3 "$GITHUB_WORKSPACE/scripts/home_dual_layout.py"\'', "'python3 scripts/fix_v20.py .','python3 scripts/fix_v20.py .\\npython3 scripts/home_dual_layout.py .'")
+          code=code.replace("dep.write_text(t,encoding='utf-8')", "t=t.replace('mkdir -p \"$REL/scripts\"','mkdir -p \"$REL/scripts\" \"$REL/qilylean\"',1); t=t.replace('v24','v25'); dep.write_text(t,encoding='utf-8')",1)
+          exec(compile(code,'home-dual-layout','exec'))
+          PY
+          python3 -m py_compile scripts/fix_v20.py scripts/home_dual_layout.py
+          grep -q "home-dual-layout-20261219" site-content-axis-v1.css
+          grep -q "home_dual_layout.py" scripts/deploy_cn_layout_guard.sh
+          grep -q "site-content-axis-v1.css" scripts/deploy_cn_layout_guard.sh
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --stat
+          git commit -m "全站上下全宽整改按钮同行等距术语239日期同步双站" || echo "no changes"
+          git push
