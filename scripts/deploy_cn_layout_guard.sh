@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# cn-checklist-20261219-v43 cn sync trigger
+# cn-cache-bust-20261219-v45 server pull fresh scripts
 
 BASE=/var/www/qilylean-cn
 CUR=$(readlink -f "$BASE/current")
