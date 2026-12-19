@@ -15,7 +15,7 @@ jobs:
         run: |
           cat > /tmp/terms.py <<'PYEOF'
           import re,collections
-          S1='制造工艺、文件与安全';S2='质量体系、问题解决与统计';S3='生产计划、物料与运营协同';S4='流程、效率与交付指标';S5='工程开发、验证与变更';S6='工程职能与生产协同'
+          S1='制造工艺、文件与安全';S2='质量体系、问题解决';S3='生产计划、物料与运营';S4='流程、效率与交付指标';S5='工程开发、验证与变更';S6='工程职能与生产协同'
           RAW='''三定|Fixed Location, Quantity and Container|三定|现场物品定点、定量、定容，缺失与过量一眼可见。|S1|manufacturing
           六定|Six Fixed Standards|六定|在三定基础上定人、定责、定周期，现场维持责任到人。|S1|manufacturing
           三现主义|Genba, Genbutsu, Genjitsu|三现主义|到现场、看现物、把握现实，用事实而非汇报判断问题。|S1|manufacturing
