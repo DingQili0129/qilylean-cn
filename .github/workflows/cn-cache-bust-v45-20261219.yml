@@ -18,7 +18,7 @@ jobs:
           p = pathlib.Path('scripts/deploy_cn_layout_guard.sh')
           t = p.read_text()
           orig = t
-          t = re.sub(r'^#cn-[^\n]*', '#cn-cache-bust-20261219-v45-server-pull-fresh-scripts', t, count=1, flags=re.M)
+          t = t.replace('#cn-checklist-20261219-v43 cn sync trigger', '#cn-cache-bust-20261219-v45 server pull fresh scripts')
           anchor = 'RAW_FALLBACK="https://raw.githubusercontent.com/DingQili0129/qilylean-cn/main"\n'
           assert anchor in t, 'anchor missing'
           if 'CB="v45-' not in t:
@@ -29,6 +29,7 @@ jobs:
           t = t.replace('curl --connect-timeout', 'curl -H "Cache-Control: no-cache" -H "Pragma: no-cache" --connect-timeout')
           t = t.replace('curl -fsSL "$RAW/', 'curl -fsSL -H "Cache-Control: no-cache" -H "Pragma: no-cache" "$RAW/')
           assert '"$RAW/$f"' not in t and '"$RAW_FALLBACK/$f"' not in t, 'stale url left'
+          assert '#cn-cache-bust-20261219-v45' in t, 'marker missing'
           n = t.count('?cb=$CB')
           print('cb urls', n)
           assert n >= 7, n
@@ -37,14 +38,15 @@ jobs:
           print('patched')
           PY
           bash -n scripts/deploy_cn_layout_guard.sh
-          grep -n 'cn-cache-bust-20261219-v45\|CB=\|cb=$CB' scripts/deploy_cn_layout_guard.sh | head -30
+          head -20 scripts/deploy_cn_layout_guard.sh
+          grep -n 'cb=$CB' scripts/deploy_cn_layout_guard.sh | head -30
       - name: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add scripts/deploy_cn_layout_guard.sh
           git diff --cached --quiet && echo 'no change' && exit 0
-          git commit -m 'cache bust v45 ensure server pulls fresh scripts [skip ci]'
+          git commit -m 'cache bust v45 marker ensure server pulls fresh scripts [skip ci]'
           git push
       - name: purge jsdelivr cache
         run: |
