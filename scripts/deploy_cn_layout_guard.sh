@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# dual-fix-20261219v21 cn sync trigger
 # dual-fix-20261219v23 cn sync trigger
 BASE=/var/www/qilylean-cn
 CUR=$(readlink -f "$BASE/current")
