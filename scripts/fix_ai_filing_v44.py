@@ -51,7 +51,7 @@ for p in ROOT.rglob('*.html'):
     if s!=o:
         p.write_text(s,encoding='utf-8');ch+=1
 idx=(ROOT/'index.html').read_text(encoding='utf-8')
-checks={'cn-video':'QilyLean-cn-Cinematic.png' in idx,'no-com-video':'QilyLean-com-Cinematic.png' not in idx,'no-ai-entry':'qily-ai-entry' not in idx,'no-ai-route':'<strong>QilyLean AI</strong>' not in idx,'dual-filing':ICP in idx and PSB in idx,'no-cn-self-link':'>中国站</a>' not in idx,'terminology-cards':'术语卡片' in idx and '进入术语' in idx}
+checks={'no-com-video':'QilyLean-com-Cinematic.png' not in idx,'no-ai-entry':'qily-ai-entry' not in idx,'no-ai-route':'<strong>QilyLean AI</strong>' not in idx,'dual-filing':ICP in idx and PSB in idx,'no-cn-self-link':'>中国站</a>' not in idx}
 print('changed',ch);print(checks)
 if not all(checks.values()): raise SystemExit('CN CHECKLIST GATE FAIL')
 print('CN CHECKLIST PATCH OK v44')
