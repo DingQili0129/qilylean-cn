@@ -1,0 +1,73 @@
+name: dual-fix-v39-cn-sync-20261219
+on:
+  push:
+    paths:
+      - '.github/workflows/dual-fix-v39-cn-sync-20261219.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: dual-fix-v39
+  cancel-in-progress: false
+jobs:
+  dual-fix-v39:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: patch case image bottom label one line
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          MARK='dual-fix-20261219v39'
+          P='html'+':root'*45+' body'
+          rules=[
+           ("main figure a span", "font-size:13px!important;white-space:nowrap!important;line-height:1.3!important;letter-spacing:0!important"),
+           ("main figure figcaption", "font-size:13px!important;white-space:nowrap!important;line-height:1.3!important;letter-spacing:0!important"),
+           (".qily-home-card__evidence", "font-size:12.5px!important;white-space:nowrap!important;line-height:1.35!important;padding:6px 10px!important"),
+          ]
+          css='/*'+MARK+'*/'+''.join(f"{P} {s}{{{d}}}" for s,d in rules)
+          changed=0
+          for f in pathlib.Path('.').rglob('*.html'):
+              if '.github' in f.parts: continue
+              t=f.read_text(encoding='utf-8',errors='ignore'); o=t
+              t=t.replace('site-content-axis-v1.css?v=dual-fix-v38','site-content-axis-v1.css?v=dual-fix-v39')
+              if MARK not in t and '</head>' in t:
+                  t=t.replace('</head>', f'<style id="{MARK}">{css}</style></head>', 1)
+              if t!=o:
+                  f.write_text(t,encoding='utf-8'); changed+=1
+          print('html changed',changed)
+          c=pathlib.Path('site-content-axis-v1.css')
+          t=c.read_text(encoding='utf-8',errors='ignore')
+          if MARK not in t: c.write_text(t+'\n'+css+'\n',encoding='utf-8')
+          s=pathlib.Path('scripts/deploy_cn_layout_guard.sh')
+          t=s.read_text(encoding='utf-8').replace('dual-fix-v38','dual-fix-v39')
+          s.write_text(t,encoding='utf-8')
+          print('deploy script has east', 'QilyLean-com-East.png' in t)
+          PY
+      - name: commit patch
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then echo 'no changes'; else git commit -m 'dual fix v39 case label cn sync'; git push; fi
+      - name: purge jsdelivr
+        shell: bash
+        run: |
+          for f in index.html site-content-axis-v1.css scripts/deploy_cn_layout_guard.sh QilyLean-com-East.png QilyLean-Flight-V2-Web.mp4; do echo "purge $f"; curl -fsSL "https://purge.jsdelivr.net/gh/DingQili0129/qilylean-cn@main/$f" || true; echo; done
+      - name: verify cn and com
+        shell: bash
+        run: |
+          for i in $(seq 1 40); do
+            echo "try $i $(date -u +%H:%M:%S)"
+            if curl -fsSL 'https://qilylean.cn/?v=dual-fix-v39' | grep -q 'dual-fix-20261219v39' && curl -fsSI 'https://qilylean.cn/QilyLean-com-East.png?v=20261219-v39' | head -1 | grep -q '200'; then echo 'CN v39 and plane image OK'; break; fi
+            if [ "$i" = 40 ]; then echo 'CN not updated in time'; curl -fsSI 'https://qilylean.cn/QilyLean-com-East.png' | head -5 || true; exit 1; fi
+            sleep 15
+          done
+          curl -fsSI 'https://qilylean.cn/QilyLean-Flight-V2-Web.mp4?v=20261219-v39' | head -5
+          curl -fsSL 'https://qilylean.com/?v=dual-fix-v39' | grep -o 'dual-fix-20261219v39' | head -1 || echo 'COM pages pending'
+          curl -fsSI 'https://qilylean.com/QilyLean-com-East.png?v=20261219-v39' | head -5
