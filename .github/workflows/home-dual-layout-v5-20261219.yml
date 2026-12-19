@@ -1,0 +1,32 @@
+name: home-dual-layout-v5-20261219
+on:
+  push:
+    paths: ['.github/workflows/home-dual-layout-v5-20261219.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 主理人三列填满v5
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          p=Path('site-content-axis-v1.css'); s=p.read_text(encoding='utf-8')
+          pre='html'+':root'*30+' body '
+          rule=pre+'#qily-home-collaboration .qily-home-collaboration>div{display:contents!important}\n'
+          if '.qily-home-collaboration>div{display:contents' not in s:
+              s=s.replace('/* home-dual-layout-20261219:end */',rule+'/* home-dual-layout-20261219:end */')
+          p.write_text(s,encoding='utf-8')
+          idx=Path('index.html'); t=idx.read_text(encoding='utf-8'); t=re.sub(r'site-content-axis-v1\.css\?v=[^"\' ]+','site-content-axis-v1.css?v=home-dual-v5-20261219',t); idx.write_text(t,encoding='utf-8')
+          dep=Path('scripts/deploy_cn_layout_guard.sh'); d=dep.read_text(encoding='utf-8'); d=d.replace('v26','v27'); dep.write_text(d,encoding='utf-8')
+          print('owner 3col contents')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site-content-axis-v1.css index.html scripts/deploy_cn_layout_guard.sh
+          git commit -m "主理人照片双卡三列填满按钮同行，CN同步触发v27" || echo "no changes"
+          git push
