@@ -1,0 +1,10 @@
+name: cn-sync-trigger-v30-20261219
+on:
+  push:
+    paths: ['.github/workflows/cn-sync-trigger-v30-20261219.yml']
+  workflow_dispatch:
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "cn sync trigger v30 home-dual-layout terminology239"
