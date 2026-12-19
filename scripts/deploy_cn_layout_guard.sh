@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# home-dual-layout-20261219-v37 cn sync trigger
+# home-dual-layout-20261219-v37 cn sync trigger find-exec-fix
 
 BASE=/var/www/qilylean-cn
 CUR=$(readlink -f "$BASE/current")
@@ -32,13 +32,27 @@ for f in assets/qily-brand-motion-dual-site-v1.css assets/destination-shell/asse
   mkdir -p "$REL/$(dirname "$f")"
   curl --connect-timeout 8 --max-time 25 --retry 2 --retry-delay 1 -fsSL "$RAW/$f" -o "$REL/$f" || curl --connect-timeout 8 --max-time 25 --retry 1 -fsSL "$RAW_FALLBACK/$f" -o "$REL/$f" || echo WARN-download-nonblocking-v37-$f
 done
-find "$REL" -name '*.html' -type f -exec sed -i -E 's#(qily-brand-motion-dual-site-v1\.css)\?v=[^"]*#\1?v=dual-fix-20261219v20#g' {} +
 grep -q 'dual-fix-20261219v20' "$REL/assets/source-content/styles/qily-brand-motion-dual-site-v1.css" || echo WARN-dual-fix-nonblocking-v35
 grep -q 'dual-fix-20261219v20' "$REL/index.html" || echo WARN-dual-fix-nonblocking-v35
 python3 scripts/remove_qilylean_ai_entry.py . || true
 grep -q dual-align-v32 site-content-axis-v1.css && echo CN-CSS-V32-OK || echo WARN-CN-CSS-V32
-find "$REL" -name "*.html" -type f -exec sed -i -E "s#site-content-axis-v1.css\?v=[^" ]+#site-content-axis-v1.css?v=dual-align-v37#g; s#site-search.js\?v=[^" ]+#site-search.js?v=dual-align-v37#g" {} + || true
 grep -q dual-align-v37 "$REL/site-content-axis-v1.css" && echo CN-CSS-V33-OK || echo WARN-CN-CSS-V33
+# find-exec-fix-v37 replace find exec sed with python walker
+REL="$REL" python3 - <<'PYEOF_FINDFIX' || echo WARN-find-exec-fix-v37
+import os,pathlib,re
+rel=pathlib.Path(os.environ['REL'])
+subs=[(re.compile(r'(qily-brand-motion-dual-site-v1\.css)\?v=[^" ]*'),r'\1?v=dual-fix-20261219v20'),(re.compile(r'site-content-axis-v1\.css\?v=[^" ]+'),'site-content-axis-v1.css?v=dual-align-v37'),(re.compile(r'site-search\.js\?v=[^" ]+'),'site-search.js?v=dual-align-v37')]
+changed=0
+for f in rel.rglob('*.html'):
+    t=f.read_text(errors='ignore')
+    n=t
+    for pat,rep in subs:
+        n=pat.sub(rep,n)
+    if n!=t:
+        f.write_text(n)
+        changed+=1
+print('find-exec-fix-v37 changed html files:',changed)
+PYEOF_FINDFIX
 python3 - <<'PYEOF' || echo WARN-embedded-patch-v37
 import re,pathlib
 print('embedded-patch-v37')
