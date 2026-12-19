@@ -18,7 +18,7 @@ jobs:
           p = pathlib.Path('scripts/deploy_cn_layout_guard.sh')
           t = p.read_text()
           orig = t
-          t = t.replace('#cn-checklist-20261219-v43 cn sync trigger', '#cn-cache-bust-20261219-v45 server pull fresh scripts')
+          t = t.replace('# cn-checklist-20261219-v43 cn sync trigger', '# cn-cache-bust-20261219-v45 server pull fresh scripts')
           anchor = 'RAW_FALLBACK="https://raw.githubusercontent.com/DingQili0129/qilylean-cn/main"\n'
           assert anchor in t, 'anchor missing'
           if 'CB="v45-' not in t:
@@ -29,7 +29,7 @@ jobs:
           t = t.replace('curl --connect-timeout', 'curl -H "Cache-Control: no-cache" -H "Pragma: no-cache" --connect-timeout')
           t = t.replace('curl -fsSL "$RAW/', 'curl -fsSL -H "Cache-Control: no-cache" -H "Pragma: no-cache" "$RAW/')
           assert '"$RAW/$f"' not in t and '"$RAW_FALLBACK/$f"' not in t, 'stale url left'
-          assert '#cn-cache-bust-20261219-v45' in t, 'marker missing'
+          assert '# cn-cache-bust-20261219-v45' in t, 'marker missing'
           n = t.count('?cb=$CB')
           print('cb urls', n)
           assert n >= 7, n
@@ -50,7 +50,7 @@ jobs:
           git push
       - name: purge jsdelivr cache
         run: |
-          for f in scripts/deploy_cn_layout_guard.sh scripts/patch_layout_guard.py scripts/restore_qilylean_ai.py scripts/patch_cn_compliance.py scripts/fix_v20.py scripts/remove_qilylean_ai_entry.py scripts/cn_checklist_patch.py qilylean-ai.js qilylean-ai-panel.js qilylean-ai-panel.css index.html; do
+          for f in scripts/deploy_cn_layout_guard.sh scripts/patch_layout_guard.py scripts/restore_qilylean_ai.py scripts/patch_cn_compliance.py scripts/fix_v20.py scripts/remove_qilylean_ai_entry.py scripts/cn_checklist_patch.py qilylean-ai.js qilylean-ai-paste.js qilylean-ai-speech.js qilylean-ai-export.js index.html; do
             echo "purge $f"
             curl -sS -m 20 "https://purge.jsdelivr.net/gh/DingQili0129/qilylean-cn@main/$f" || true
             echo
