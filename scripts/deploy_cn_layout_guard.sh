@@ -26,7 +26,6 @@ python3 scripts/patch_layout_guard.py . || echo WARN-script-nonblocking-v35
 python3 scripts/restore_qilylean_ai.py . || echo WARN-script-nonblocking-v35
 python3 scripts/patch_cn_compliance.py . || echo WARN-script-nonblocking-v35
 python3 scripts/fix_v20.py . || echo WARN-script-nonblocking-v35
-python3 scripts/cn_checklist_patch.py . || echo WARN-script-nonblocking-v35
 python3 scripts/remove_qilylean_ai_entry.py . || echo WARN-script-nonblocking-v35
 # dual-fix-20261219v20 sync corrected dual-site CSS from repo
 for f in assets/qily-brand-motion-dual-site-v1.css assets/destination-shell/assets/qily-brand-motion-dual-site-v1.css assets/source-content/styles/qily-brand-motion-dual-site-v1.css; do
@@ -79,6 +78,8 @@ PYEOF
 python3 scripts/qily-layout-guard-check.py . || echo WARN-layout-nonblocking-v32
 GATE=$(find "$BASE" "$HOME" -maxdepth 4 -name 'check-fallbacks-cn.sh' 2>/dev/null | head -1)
 if [ -n "$GATE" ]; then echo "fallback gate: $GATE"; bash "$GATE" "$REL" || echo WARN-fallback-gate-nonblocking-v33; else echo "check-fallbacks-cn.sh not on server, using repo check-fallbacks.sh"; curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors --connect-timeout 10 --connect-timeout 8 --max-time 25 "$RAW/check-fallbacks.sh" -o /tmp/check-fallbacks.sh; bash /tmp/check-fallbacks.sh "$REL" || echo WARN-fallback-gate-nonblocking-v33; fi
+echo CN-CHECKLIST-GATE-BLOCKING
+python3 scripts/cn_checklist_patch.py .
 ln -sfn "$REL" "$BASE/current"
 echo "SWITCHED current -> $REL (rollback: $CUR)"
 curl -fsS https://qilylean.cn/archive/profile/ai/ | grep -o 'class="chat"' | head -1

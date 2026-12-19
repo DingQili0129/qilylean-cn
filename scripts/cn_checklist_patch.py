@@ -12,7 +12,7 @@ for base,dirs,fs in os.walk(root):
         if not f.endswith('.html'): continue
         p=os.path.join(base,f);s=open(p,encoding='utf-8',errors='ignore').read();o=s
         s=re.sub(r'<style[^>]*id="home-dual-layout"[^>]*>.*?</style>','',s,flags=re.S)
-        s=re.sub(r'<style[^>]*>[^<]*dual-fix-20261219[^<]*</style>','',s,flags=re.S)
+        s=re.sub(r'<style[^>]*id="dual-fix[^"]*"[^>]*>.*?</style>','',s,flags=re.S)
         s=re.sub(r'<a\b[^>]*\bqily-ai-entry\b[^>]*>.*?</a>\s*','',s,flags=re.S|re.I)
         s=re.sub(r'<a\b[^>]*href=(["\'])(?:https?://(?:www\.)?qilylean\.(?:com|cn))?(?:/archive/profile/ai/?|/ai\.html)\1[^>]*>\s*QilyLean\s*AI[^<]*</a>\s*','',s,flags=re.S|re.I)
         s=s.replace('QilyLean-com-East.png','QilyLean-cn-Cinematic.png').replace('QilyLean-com-Cinematic.png','QilyLean-cn-Cinematic.png')
@@ -30,7 +30,7 @@ print('cn checklist changed files',changed)
 idx=open(os.path.join(root,'index.html'),encoding='utf-8',errors='ignore').read()
 term=open(os.path.join(root,'archive/knowledge/terminology/index.html'),encoding='utf-8',errors='ignore').read()
 cards=term.count('class="term-card"')
-checks={'dual-filing':ICP in idx and PSB in idx,'cn-image':'QilyLean-cn-Cinematic.png' in idx,'no-com-image':'QilyLean-com-East.png' not in idx and 'QilyLean-com-Cinematic.png' not in idx,'no-com-video':'QilyLean-Flight-V2-Web.mp4' not in idx,'no-clone-layout':'home-dual-layout' not in idx,'no-ai-entry':'qily-ai-entry' not in idx,'terms-239':cards==239,'cn-image-file':os.path.exists(os.path.join(root,'QilyLean-cn-Cinematic.png'))}
+checks={'dual-filing':ICP in idx and PSB in idx,'cn-image':'QilyLean-cn-Cinematic.png' in idx,'no-com-image':'QilyLean-com-East.png' not in idx and 'QilyLean-com-Cinematic.png' not in idx,'no-com-video':'QilyLean-Flight-V2-Web.mp4' not in idx,'no-clone-layout':'home-dual-layout' not in idx and 'dual-fix-v42-embedded' not in idx,'no-ai-entry':'qily-ai-entry' not in idx,'terms-239':cards==239,'cn-image-file':os.path.exists(os.path.join(root,'QilyLean-cn-Cinematic.png'))}
 print('GATE',checks,'cards',cards)
 assert all(checks.values()),checks
 print('CN-CHECKLIST-GATE-OK')
