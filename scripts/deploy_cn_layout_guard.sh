@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# home-dual-layout-20261219-v42 cn sync trigger dual-fix-v42
+# cn-checklist-20261219-v43 cn sync trigger
 
 BASE=/var/www/qilylean-cn
 CUR=$(readlink -f "$BASE/current")
@@ -13,7 +13,7 @@ echo "COPIED to $REL"
 RAW="https://cdn.jsdelivr.net/gh/DingQili0129/qilylean-cn@main"
 RAW_FALLBACK="https://raw.githubusercontent.com/DingQili0129/qilylean-cn/main"
 mkdir -p "$REL/assets" "$REL/scripts" "$REL/qilylean" "$REL/trust" "$REL/knowledge" "$REL/briefs"
-for f in scripts/patch_layout_guard.py scripts/restore_qilylean_ai.py scripts/qily-layout-guard-check.py scripts/patch_cn_compliance.py scripts/fix_v20.py scripts/remove_qilylean_ai_entry.py scripts/home_dual_layout.py site-content-axis-v1.css qilylean/site-data.json check-fallbacks.sh site-search.js index.html trust/index.html knowledge/index.html briefs/index.html assets/public-content-interactions.js; do
+for f in scripts/patch_layout_guard.py scripts/restore_qilylean_ai.py scripts/qily-layout-guard-check.py scripts/patch_cn_compliance.py scripts/fix_v20.py scripts/remove_qilylean_ai_entry.py scripts/cn_checklist_patch.py site-content-axis-v1.css qilylean/site-data.json check-fallbacks.sh site-search.js index.html archive/knowledge/terminology/index.html trust/index.html knowledge/index.html briefs/index.html assets/public-content-interactions.js; do
   curl --connect-timeout 8 --max-time 25 --retry 2 --retry-delay 1 -fsSL "$RAW/$f" -o "$REL/$f" || curl --connect-timeout 8 --max-time 25 --retry 1 -fsSL "$RAW_FALLBACK/$f" -o "$REL/$f" || echo WARN-download-nonblocking-v37-$f
 done
 for f in qilylean-ai.js qilylean-ai-paste.js qilylean-ai-speech.js qilylean-ai-export.js; do
@@ -21,14 +21,12 @@ for f in qilylean-ai.js qilylean-ai-paste.js qilylean-ai-speech.js qilylean-ai-e
 done
 cd "$REL"
 curl -fsSL "$RAW/%E5%9B%AD%E5%8C%BA.png" -o park.png || true
-curl -fsSL "$RAW/QilyLean-com-East.png?v=dual-fix-v42" -o QilyLean-com-East.png || curl -fsSL "$RAW_FALLBACK/QilyLean-com-East.png" -o QilyLean-com-East.png || true
-curl -fsSL "$RAW/QilyLean-Flight-V2-Web.mp4?v=dual-fix-v42" -o QilyLean-Flight-V2-Web.mp4 || curl -fsSL "$RAW_FALLBACK/QilyLean-Flight-V2-Web.mp4" -o QilyLean-Flight-V2-Web.mp4 || true
-ls -l QilyLean-com-East.png QilyLean-Flight-V2-Web.mp4 || true
+ls -l QilyLean-cn-Cinematic.png
 python3 scripts/patch_layout_guard.py . || echo WARN-script-nonblocking-v35
 python3 scripts/restore_qilylean_ai.py . || echo WARN-script-nonblocking-v35
 python3 scripts/patch_cn_compliance.py . || echo WARN-script-nonblocking-v35
 python3 scripts/fix_v20.py . || echo WARN-script-nonblocking-v35
-python3 scripts/home_dual_layout.py . || echo WARN-script-nonblocking-v35
+python3 scripts/cn_checklist_patch.py . || echo WARN-script-nonblocking-v35
 python3 scripts/remove_qilylean_ai_entry.py . || echo WARN-script-nonblocking-v35
 # dual-fix-20261219v20 sync corrected dual-site CSS from repo
 for f in assets/qily-brand-motion-dual-site-v1.css assets/destination-shell/assets/qily-brand-motion-dual-site-v1.css assets/source-content/styles/qily-brand-motion-dual-site-v1.css; do
