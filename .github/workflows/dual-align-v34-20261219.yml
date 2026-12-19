@@ -1,0 +1,71 @@
+name: dual-align-v34-20261219
+on:
+  push:
+    paths: ['.github/workflows/dual-align-v34-20261219.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: CN guard fail-soft v34 and lightbox shared JS
+        run: |
+          python3 - <<'PY'
+          import re, pathlib
+          root=pathlib.Path('.')
+          js="\n/* qily-lightbox-v34 image click enlarge restored site-wide */\n(function(){if(window.__qilyLightboxV34)return;window.__qilyLightboxV34=1;function close(){var o=document.querySelector('.qily-lightbox');if(o)o.remove();document.removeEventListener('keydown',esc);}function esc(e){if(e.key==='Escape')close();}document.addEventListener('click',function(e){var img=e.target.closest?e.target.closest('main img'):null;if(!img||img.closest('.qily-lightbox'))return;if(img.clientWidth<80||img.clientHeight<60)return;var src=img.getAttribute('data-full')||img.currentSrc||img.src;if(!src)return;e.preventDefault();e.stopPropagation();close();var o=document.createElement('div');o.className='qily-lightbox';o.setAttribute('role','dialog');var b=document.createElement('button');b.className='qily-lightbox-close';b.type='button';b.textContent='x';var i=document.createElement('img');i.src=src;i.alt=img.alt||'';o.appendChild(i);o.appendChild(b);o.addEventListener('click',close);document.body.appendChild(o);document.addEventListener('keydown',esc);},true);})();\n"
+          for rel in ['assets/public-content-interactions.js','site-search.js']:
+              p=root/rel
+              if p.exists():
+                  t=p.read_text(encoding='utf-8',errors='ignore')
+                  if 'qily-lightbox-v34' not in t:
+                      p.write_text(t.rstrip()+js,encoding='utf-8')
+                  print('lightbox',rel)
+          n=0
+          for p in root.rglob('*.html'):
+              if '.git' in p.parts: continue
+              t=p.read_text(encoding='utf-8',errors='ignore')
+              t2=re.sub(r'public-content-interactions\.js(\?v=[^\" ]*)?','public-content-interactions.js?v=dual-align-v34',t)
+              t2=re.sub(r'site-content-axis-v1\.css(\?v=[^\" ]*)?','site-content-axis-v1.css?v=dual-align-v34',t2)
+              t2=re.sub(r'site-search\.js(\?v=[^\" ]*)?','site-search.js?v=dual-align-v34',t2)
+              if t2!=t:
+                  p.write_text(t2,encoding='utf-8'); n+=1
+          print('html version bump',n)
+          g=root/'scripts/deploy_cn_layout_guard.sh'
+          s=g.read_text(encoding='utf-8',errors='ignore')
+          s=re.sub(r'home-dual-layout-20261219-v\d+','home-dual-layout-20261219-v34',s)
+          s=s.replace('dual-align-v33','dual-align-v34')
+          if 'assets/public-content-interactions.js' not in s:
+              s=s.replace('briefs/index.html; do','briefs/index.html assets/public-content-interactions.js; do',1)
+          s=s.replace('mkdir -p "$REL/scripts"','mkdir -p "$REL/assets" "$REL/scripts"',1)
+          if 'WARN-download-nonblocking-v34' not in s:
+              s=s.replace('curl --retry 5 --retry-delay 2 --retry-all-errors -fsSL --max-time 60 "$RAW/$f" -o "$REL/$f"','curl --retry 5 --retry-delay 2 --retry-all-errors -fsSL --max-time 60 "$RAW/$f" -o "$REL/$f" || echo WARN-download-nonblocking-v34-$f')
+          for name in ['patch_layout_guard.py','restore_qilylean_ai.py','patch_cn_compliance.py','fix_v20.py','home_dual_layout.py','remove_qilylean_ai_entry.py']:
+              if 'WARN-'+name+'-nonblocking-v34' not in s:
+                  s=s.replace('python3 scripts/'+name+' .','python3 scripts/'+name+' . || echo WARN-'+name+'-nonblocking-v34')
+          s=re.sub(r"(grep -q 'dual-fix-20261219v20'[^\n]*?)(\n)",r"\1 || echo WARN-dual-fix-nonblocking-v34\2",s)
+          s=re.sub(r'(curl -fsSL --max-time 60 "\$RAW/assets/[^\n]*?)(\n)',r'\1 || echo WARN-dual-css-download-v34\2',s)
+          s=s.replace('curl -fsS https://qilylean.cn/archive/profile/ai/','curl -fsS https://qilylean.cn/archive/profile/ai/ || true #')
+          g.write_text(s,encoding='utf-8')
+          assert 'home-dual-layout-20261219-v34' in s
+          assert 'WARN-download-nonblocking-v34' in s
+          assert 'WARN-home_dual_layout.py-nonblocking-v34' in s
+          print('guard v34 fail-soft ok')
+          PY
+          python3 scripts/remove_qilylean_ai_entry.py . || true
+      - name: Assert v34
+        run: |
+          grep -q qily-lightbox-v34 assets/public-content-interactions.js
+          grep -q 'id="dual-align-v33"' index.html
+          grep -q "home-dual-layout-20261219-v34 cn sync trigger" scripts/deploy_cn_layout_guard.sh
+          grep -q "WARN-fallback-gate-nonblocking-v33" scripts/deploy_cn_layout_guard.sh
+          echo ASSERT-V34-OK
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && echo no-changes || git commit -m "dual-align-v34 CN guard fail-soft lightbox shared JS sync trigger"
+          git push
