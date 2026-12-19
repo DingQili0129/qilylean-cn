@@ -1,0 +1,132 @@
+{
+ "cn": {
+  "inner": [
+   390,
+   844
+  ],
+  "docW": 390,
+  "button": {
+   "cls": "primary qily-route-action",
+   "text": "查看代表案例",
+   "x": 15,
+   "y": 681.9375,
+   "w": 360,
+   "h": 50,
+   "bottom": 731.9375,
+   "right": 375,
+   "pos": "static",
+   "padL": 16,
+   "marginL": 0,
+   "transform": "none"
+  },
+  "brief": {
+   "cls": "qily-home-brief1208__meta",
+   "text": "图文精选\n精选简报 · 2026-12-16",
+   "x": 38,
+   "y": 766.9375,
+   "w": 318,
+   "h": 86.78125,
+   "bottom": 853.71875,
+   "right": 356,
+   "pos": "static",
+   "padL": 0,
+   "marginL": 0,
+   "transform": "none"
+  },
+  "labels": [
+   {
+    "cls": "qily-brand-motion-gallery__label",
+    "text": "BRAND VISION\n以制造工程为翼",
+    "x": 12,
+    "y": 11276.1875,
+    "w": 366,
+    "h": 25.953125,
+    "bottom": 11302.140625,
+    "right": 378,
+    "pos": "static",
+    "padL": 0,
+    "marginL": 0,
+    "transform": "none"
+   },
+   {
+    "cls": "qily-brand-motion-gallery__label",
+    "text": "BRAND VISION\n让专业能力抵达更多工厂",
+    "x": 13,
+    "y": 11516.34375,
+    "w": 364,
+    "h": 77.90625,
+    "bottom": 11594.25,
+    "right": 377,
+    "pos": "static",
+    "padL": 14,
+    "marginL": 0,
+    "transform": "none"
+   }
+  ]
+ },
+ "com": {
+  "inner": [
+   390,
+   844
+  ],
+  "docW": 390,
+  "button": {
+   "cls": "primary qily-route-action",
+   "text": "查看代表案例",
+   "x": 15,
+   "y": 1134.1875,
+   "w": 360,
+   "h": 48.09375,
+   "bottom": 1182.28125,
+   "right": 375,
+   "pos": "static",
+   "padL": 16,
+   "marginL": 0,
+   "transform": "none"
+  },
+  "brief": {
+   "cls": "qily-home-brief1208__meta",
+   "text": "图文精选\n精选简报 · 2026-12-16",
+   "x": 38,
+   "y": 1217.28125,
+   "w": 318,
+   "h": 78.390625,
+   "bottom": 1295.671875,
+   "right": 356,
+   "pos": "static",
+   "padL": 0,
+   "marginL": 0,
+   "transform": "none"
+  },
+  "labels": [
+   {
+    "cls": "qily-brand-motion-gallery__label",
+    "text": "BRAND VISION\n以制造工程为翼",
+    "x": 12,
+    "y": 10422.6875,
+    "w": 366,
+    "h": 25.953125,
+    "bottom": 10448.640625,
+    "right": 378,
+    "pos": "static",
+    "padL": 0,
+    "marginL": 0,
+    "transform": "none"
+   },
+   {
+    "cls": "qily-brand-motion-gallery__label",
+    "text": "BRAND VISION\n让专业能力抵达更多工厂",
+    "x": 13,
+    "y": 10662.84375,
+    "w": 364,
+    "h": 77.90625,
+    "bottom": 10740.75,
+    "right": 377,
+    "pos": "static",
+    "padL": 14,
+    "marginL": 0,
+    "transform": "none"
+   }
+  ]
+ }
+}
