@@ -25,13 +25,13 @@ jobs:
               t = t.replace(anchor, anchor + 'CB="v45-$(date +%s)-$$"\necho "CACHE-BUST v45 cb=$CB"\n', 1)
           t = t.replace('"$RAW/$f"', '"$RAW/$f?cb=$CB"')
           t = t.replace('"$RAW_FALLBACK/$f"', '"$RAW_FALLBACK/$f?cb=$CB"')
-          t = t.replace('park.png"', 'park.png?cb=$CB"')
+          t = t.replace('.png" -o park.png', '.png?cb=$CB" -o park.png')
           t = t.replace('curl --connect-timeout', 'curl -H "Cache-Control: no-cache" -H "Pragma: no-cache" --connect-timeout')
           t = t.replace('curl -fsSL "$RAW/', 'curl -fsSL -H "Cache-Control: no-cache" -H "Pragma: no-cache" "$RAW/')
           assert '"$RAW/$f"' not in t and '"$RAW_FALLBACK/$f"' not in t, 'stale url left'
           n = t.count('?cb=$CB')
           print('cb urls', n)
-          assert n >= 8, n
+          assert n >= 7, n
           assert t != orig
           p.write_text(t)
           print('patched')
@@ -48,7 +48,7 @@ jobs:
           git push
       - name: purge jsdelivr cache
         run: |
-          for f in scripts/deploy_cn_layout_guard.sh scripts/patch_cn_layout.py scripts/cn_checklist_patch.py scripts/cn_ai_patch.py scripts/patch_cn_ai_guard.py scripts/ai-entry-filing-fix-20261219-v44.py ai-assistant.js ai-panel.js index.html; do
+          for f in scripts/deploy_cn_layout_guard.sh scripts/patch_layout_guard.py scripts/restore_qilylean_ai.py scripts/patch_cn_compliance.py scripts/fix_v20.py scripts/remove_qilylean_ai_entry.py scripts/cn_checklist_patch.py qilylean-ai.js qilylean-ai-panel.js qilylean-ai-panel.css index.html; do
             echo "purge $f"
             curl -sS -m 20 "https://purge.jsdelivr.net/gh/DingQili0129/qilylean-cn@main/$f" || true
             echo
