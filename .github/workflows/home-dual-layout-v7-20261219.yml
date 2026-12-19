@@ -1,0 +1,36 @@
+name: home-dual-layout-v7-20261219
+on:
+  push:
+    paths: ['.github/workflows/home-dual-layout-v7-20261219.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 主理人按钮同行等距与CN同步v7
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          btn='<a href="/resources/" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:auto;padding:12px 18px;box-sizing:border-box;background:#174f5f;color:#fff;border-radius:8px;text-decoration:none;font-weight:700">查看行业资源导航 →</a>'
+          idx=Path('index.html'); t=idx.read_text(encoding='utf-8')
+          t=t.replace('<a href="/resources/">查看行业资源导航 →</a>',btn)
+          t=re.sub(r'site-content-axis-v1\.css\?v=[^"\' ]+','site-content-axis-v1.css?v=home-dual-v7-20261219',t)
+          idx.write_text(t,encoding='utf-8')
+          hs=Path('scripts/home_dual_layout.py'); h=hs.read_text(encoding='utf-8')
+          if 'qily-home-collaboration__roles' not in h:
+              add="t=re.sub(r'(<div class=\"qily-home-collaboration__roles\") style=\"[^\"]*\"',r'\\1',t)\n        if '查看行业资源导航' not in t: t=t.replace('通过书面边界管理。</p>','通过书面边界管理。</p>"+btn+"',1)\n        "
+              h=h.replace("t=re.sub(r'<style id=",add+"t=re.sub(r'<style id=",1)
+          hs.write_text(h,encoding='utf-8')
+          dep=Path('scripts/deploy_cn_layout_guard.sh'); d=dep.read_text(encoding='utf-8'); d=d.replace('v28','v29'); dep.write_text(d,encoding='utf-8')
+          print('button + cn owner sync')
+          PY
+          python3 -m py_compile scripts/home_dual_layout.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html scripts/home_dual_layout.py scripts/deploy_cn_layout_guard.sh
+          git commit -m "主理人按钮同行等距，CN主理人三列同步触发v29" || echo "no changes"
+          git push
