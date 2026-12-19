@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 # ai-entry-remove-20261219 cn sync trigger
+
 BASE=/var/www/qilylean-cn
 CUR=$(readlink -f "$BASE/current")
 echo "CURRENT=$CUR"
@@ -39,3 +40,4 @@ echo "SWITCHED current -> $REL (rollback: $CUR)"
 curl -fsS https://qilylean.cn/archive/profile/ai/ | grep -o 'class="chat"' | head -1
 curl -fsS https://qilylean.cn/ | grep -o '先看与您决策' | head -1
 echo "CN DEPLOY OK"
+# dual-fix-20261219v24 cn sync trigger
