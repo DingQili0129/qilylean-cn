@@ -14,7 +14,7 @@ ROOT=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else '.')
 ICP='湘ICP备2026041143号-1';PSB='湘公网安备43020002000443号'
 FILING=f'<div class="cn-filing" style="text-align:center;padding:14px 10px;font-size:13px"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">{ICP}</a><span style="margin:0 8px">|</span><a href="https://beian.mps.gov.cn/#/query/webSearch?code=43020002000443" target="_blank" rel="noopener noreferrer">{PSB}</a></div>'
 AI_PATTERNS=[
- r'<style\b[^>]*id=["\']qily-ai-entry-shield["\'][^>]*>.*?</style>',
+ r'<style\b[^>]*id=["\']qily-ai-entry-shield[^"\']*["\'][^>]*>.*?</style>',
  r'<a\b[^>]*qily-ai-entry[^>]*>.*?</a>',
  r'<a\b[^>]*class=["\'][^"\']*qily-route-action[^"\']*["\'][^>]*>\s*<strong>QilyLean AI</strong>.*?</a>',
  r'<a\b[^>]*href=["\'](?:https?://(?:www\.)?qilylean\.(?:com|cn))?/archive/profile/ai/?(?:[?#][^"\']*)?["\'][^>]*>\s*(?:<[^>]+>\s*)?QilyLean AI\s*(?:</[^>]+>\s*)?.*?</a>',
@@ -60,7 +60,7 @@ REMOVE_SCRIPT=r'''#!/usr/bin/env python3
 # Remove AI entry residue only; do not re-add a shield (v44).
 import pathlib,re,sys
 ROOT=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else '.')
-PATTERNS=[r'<style\b[^>]*id=["\']qily-ai-entry-shield["\'][^>]*>.*?</style>',r'<a\b[^>]*qily-ai-entry[^>]*>.*?</a>',r'<a\b[^>]*class=["\'][^"\']*qily-route-action[^"\']*["\'][^>]*>\s*<strong>QilyLean AI</strong>.*?</a>']
+PATTERNS=[r'<style\b[^>]*id=["\']qily-ai-entry-shield[^"\']*["\'][^>]*>.*?</style>',r'<a\b[^>]*qily-ai-entry[^>]*>.*?</a>',r'<a\b[^>]*class=["\'][^"\']*qily-route-action[^"\']*["\'][^>]*>\s*<strong>QilyLean AI</strong>.*?</a>']
 n=0
 for p in ROOT.rglob('*.html'):
     if '.git' in p.parts or 'QL-CN-' in str(p): continue
