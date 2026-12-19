@@ -12,15 +12,17 @@ cp -a "$CUR" "$REL"
 echo "COPIED to $REL"
 RAW="https://cdn.jsdelivr.net/gh/DingQili0129/qilylean-cn@main"
 RAW_FALLBACK="https://raw.githubusercontent.com/DingQili0129/qilylean-cn/main"
+CB="v45-$(date +%s)-$$"
+echo "CACHE-BUST v45 cb=$CB"
 mkdir -p "$REL/assets" "$REL/scripts" "$REL/qilylean" "$REL/trust" "$REL/knowledge" "$REL/briefs"
 for f in scripts/patch_layout_guard.py scripts/restore_qilylean_ai.py scripts/qily-layout-guard-check.py scripts/patch_cn_compliance.py scripts/fix_v20.py scripts/remove_qilylean_ai_entry.py scripts/cn_checklist_patch.py site-content-axis-v1.css qilylean/site-data.json check-fallbacks.sh site-search.js index.html archive/knowledge/terminology/index.html trust/index.html knowledge/index.html briefs/index.html assets/public-content-interactions.js; do
-  curl --connect-timeout 8 --max-time 25 --retry 2 --retry-delay 1 -fsSL "$RAW/$f" -o "$REL/$f" || curl --connect-timeout 8 --max-time 25 --retry 1 -fsSL "$RAW_FALLBACK/$f" -o "$REL/$f" || echo WARN-download-nonblocking-v37-$f
+  curl -H "Cache-Control: no-cache" -H "Pragma: no-cache" --connect-timeout 8 --max-time 25 --retry 2 --retry-delay 1 -fsSL "$RAW/$f?cb=$CB" -o "$REL/$f" || curl -H "Cache-Control: no-cache" -H "Pragma: no-cache" --connect-timeout 8 --max-time 25 --retry 1 -fsSL "$RAW_FALLBACK/$f?cb=$CB" -o "$REL/$f" || echo WARN-download-nonblocking-v37-$f
 done
 for f in qilylean-ai.js qilylean-ai-paste.js qilylean-ai-speech.js qilylean-ai-export.js; do
-  curl --connect-timeout 8 --max-time 25 --retry 2 --retry-delay 1 -fsSL "$RAW/$f" -o "$REL/$f" || curl --connect-timeout 8 --max-time 25 --retry 1 -fsSL "$RAW_FALLBACK/$f" -o "$REL/$f" || echo WARN-download-nonblocking-v37-$f
+  curl -H "Cache-Control: no-cache" -H "Pragma: no-cache" --connect-timeout 8 --max-time 25 --retry 2 --retry-delay 1 -fsSL "$RAW/$f?cb=$CB" -o "$REL/$f" || curl -H "Cache-Control: no-cache" -H "Pragma: no-cache" --connect-timeout 8 --max-time 25 --retry 1 -fsSL "$RAW_FALLBACK/$f?cb=$CB" -o "$REL/$f" || echo WARN-download-nonblocking-v37-$f
 done
 cd "$REL"
-curl -fsSL "$RAW/%E5%9B%AD%E5%8C%BA.png" -o park.png || true
+curl -fsSL -H "Cache-Control: no-cache" -H "Pragma: no-cache" "$RAW/%E5%9B%AD%E5%8C%BA.png?cb=$CB" -o park.png || true
 ls -l QilyLean-cn-Cinematic.png
 python3 scripts/patch_layout_guard.py . || echo WARN-script-nonblocking-v35
 python3 scripts/restore_qilylean_ai.py . || echo WARN-script-nonblocking-v35
@@ -30,7 +32,7 @@ python3 scripts/remove_qilylean_ai_entry.py . || echo WARN-script-nonblocking-v3
 # dual-fix-20261219v20 sync corrected dual-site CSS from repo
 for f in assets/qily-brand-motion-dual-site-v1.css assets/destination-shell/assets/qily-brand-motion-dual-site-v1.css assets/source-content/styles/qily-brand-motion-dual-site-v1.css; do
   mkdir -p "$REL/$(dirname "$f")"
-  curl --connect-timeout 8 --max-time 25 --retry 2 --retry-delay 1 -fsSL "$RAW/$f" -o "$REL/$f" || curl --connect-timeout 8 --max-time 25 --retry 1 -fsSL "$RAW_FALLBACK/$f" -o "$REL/$f" || echo WARN-download-nonblocking-v37-$f
+  curl -H "Cache-Control: no-cache" -H "Pragma: no-cache" --connect-timeout 8 --max-time 25 --retry 2 --retry-delay 1 -fsSL "$RAW/$f?cb=$CB" -o "$REL/$f" || curl -H "Cache-Control: no-cache" -H "Pragma: no-cache" --connect-timeout 8 --max-time 25 --retry 1 -fsSL "$RAW_FALLBACK/$f?cb=$CB" -o "$REL/$f" || echo WARN-download-nonblocking-v37-$f
 done
 grep -q 'dual-fix-20261219v20' "$REL/assets/source-content/styles/qily-brand-motion-dual-site-v1.css" || echo WARN-dual-fix-nonblocking-v35
 grep -q 'dual-fix-20261219v20' "$REL/index.html" || echo WARN-dual-fix-nonblocking-v35
