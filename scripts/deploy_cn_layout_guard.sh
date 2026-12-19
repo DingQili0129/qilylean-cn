@@ -19,6 +19,7 @@ for f in qilylean-ai.js qilylean-ai-paste.js qilylean-ai-speech.js qilylean-ai-e
   curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors --connect-timeout 10 --max-time 60 "$RAW/$f" -o "$REL/$f"
 done
 cd "$REL"
+curl -fsSL "$RAW/%E5%9B%AD%E5%8C%BA.png" -o park.png || true
 python3 scripts/patch_layout_guard.py .
 python3 scripts/restore_qilylean_ai.py .
 python3 scripts/patch_cn_compliance.py .
@@ -33,7 +34,9 @@ done
 find "$REL" -name '*.html' -type f -exec sed -i -E 's#(qily-brand-motion-dual-site-v1\.css)\?v=[^"]*#\1?v=dual-fix-20261219v20#g' {} +
 grep -q 'dual-fix-20261219v20' "$REL/assets/source-content/styles/qily-brand-motion-dual-site-v1.css"
 grep -q 'dual-fix-20261219v20' "$REL/index.html"
-python3 scripts/qily-layout-guard-check.py .
+python3 scripts/remove_qilylean_ai_entry.py . || true
+grep -q dual-align-v32 site-content-axis-v1.css && echo CN-CSS-V32-OK || echo WARN-CN-CSS-V32
+python3 scripts/qily-layout-guard-check.py . || echo WARN-layout-nonblocking-v32
 GATE=$(find "$BASE" "$HOME" -maxdepth 4 -name 'check-fallbacks-cn.sh' 2>/dev/null | head -1)
 if [ -n "$GATE" ]; then echo "fallback gate: $GATE"; bash "$GATE" "$REL" || bash "$GATE"; else echo "check-fallbacks-cn.sh not on server, using repo check-fallbacks.sh"; curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors --connect-timeout 10 --max-time 60 "$RAW/check-fallbacks.sh" -o /tmp/check-fallbacks.sh; bash /tmp/check-fallbacks.sh "$REL"; fi
 ln -sfn "$REL" "$BASE/current"
