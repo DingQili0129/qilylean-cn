@@ -1,0 +1,36 @@
+name: cn-checklist-gate-v43b-20261219
+on:
+  push:
+    paths:
+      - '.github/workflows/cn-checklist-gate-v43b-20261219.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: blocking gate before release switch
+        run: |
+          python3 - <<'PYEOF'
+          import re
+          p='scripts/cn_checklist_patch.py';s=open(p,encoding='utf-8').read()
+          s=s.replace("s=re.sub(r'<style[^>]*>[^<]*dual-fix-20261219[^<]*</style>','',s,flags=re.S)","s=re.sub(r'<style[^>]*id=\"dual-fix[^\"]*\"[^>]*>.*?</style>','',s,flags=re.S)")
+          s=s.replace("'no-clone-layout':'home-dual-layout' not in idx","'no-clone-layout':'home-dual-layout' not in idx and 'dual-fix-v42-embedded' not in idx")
+          open(p,'w',encoding='utf-8').write(s)
+          d='scripts/deploy_cn_layout_guard.sh';t=open(d,encoding='utf-8').read()
+          t=re.sub(r'python3 scripts/cn_checklist_patch\.py \. \|\| echo WARN-script-nonblocking-v35\n','',t)
+          if 'CN-CHECKLIST-GATE-BLOCKING' not in t:
+              t=t.replace('ln -sfn "$REL" "$BASE/current"','echo CN-CHECKLIST-GATE-BLOCKING\npython3 scripts/cn_checklist_patch.py .\nln -sfn "$REL" "$BASE/current"',1)
+          open(d,'w',encoding='utf-8').write(t)
+          assert 'CN-CHECKLIST-GATE-BLOCKING' in t
+          print('gate blocking hooked')
+          PYEOF
+      - name: commit
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m 'cn checklist v43b blocking gate before switch'
+          git push
