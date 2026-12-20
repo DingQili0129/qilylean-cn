@@ -202,5 +202,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+          rm -f .github/workflows/cn-ai-exclusive-gate.yml; git add -A
           if git diff --cached --quiet; then echo "no changes"; else git commit -m "cn clear AI entry copy exclusive image no shared video blocking gate v46 [skip ci]"; git push; fi
