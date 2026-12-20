@@ -82,7 +82,8 @@ def apply_filing(s):
             return ""
         return m.group(0)
     s = re.sub(r"<a\b[^>]*>.*?</a>", _drop, s, flags=re.S | re.I); s = re.sub(r"<a[^>]*>\s*中国站\s*</a>", "", s); s = re.sub(r"<span[^>]*footer-records[^>]*>.*?</span>", "", s, flags=re.S) #=re.S | re.I)
-    s = s.replace("qilylean.cn（中国站）/ qilylean.com（国际站）", "qilylean.cn / qilylean.com")
+    s = re.sub(r"qilylean\.cn\s*[（(]中国站[）)]\s*/\s*qilylean\.com\s*[（(]国际站[）)]\s*", "qilylean.cn", s)  # v50 delete intl part
+    s = s.replace(">qilylean.cn / qilylean.com</a>", ">qilylean.cn</a>")
     guard = "<style id=\"qily-v47-contact-guard\">" + CONTACT_CSS_V47 + "</style>"
     if ("qily-unified-qr-card" in s or "term-opl-contact-card" in s) and "qily-v47-contact-guard" not in s and "</head>" in s:
         s = s.replace("</head>", guard + "</head>", 1)
@@ -133,6 +134,11 @@ def check():
         errors.append('v47 filing-bar remains on CN index')
     if 'qilylean.cn（中国站）/ qilylean.com（国际站）' in idx:
         errors.append('v47 contact card long label remains')
+    about = read(ROOT / 'about/index.html')
+    if re.search(r'qilylean\.cn\s*[（(]中国站[）)]\s*/\s*qilylean\.com', about):
+        errors.append('v50 contact card intl label remains on about')
+    if '>qilylean.cn / qilylean.com</a>' in about:
+        errors.append('v50 contact card dual label remains on about')
     for term in ('能力体系', '信任中心', '知识资产'):
         if term not in idx:
             errors.append('index.html nav missing ' + term)
