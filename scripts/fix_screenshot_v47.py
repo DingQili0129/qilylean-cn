@@ -88,7 +88,7 @@ CN_APPLY = '''def apply_filing(s):
         if inner == "中国站":
             return ""
         return m.group(0)
-    s = re.sub(r"<a\\b[^>]*>.*?</a>", _drop, s, flags=re.S | re.I)
+    s = re.sub(r"<a\\b[^>]*>.*?</a>", _drop, s, flags=re.S | re.I); s = re.sub(r"<a\b[^>]*>\s*中国站\s*</a>", "", s); s = re.sub(r"<span[^>]*footer-records[^>]*>.*?</span>", "", s, flags=re.S) #=re.S | re.I)
     s = s.replace("qilylean.cn（中国站）/ qilylean.com（国际站）", "qilylean.cn / qilylean.com")
     guard = "<style id=\\"qily-v47-contact-guard\\">" + CONTACT_CSS_V47 + "</style>"
     if ("qily-unified-qr-card" in s or "term-opl-contact-card" in s) and "qily-v47-contact-guard" not in s and "</head>" in s:
