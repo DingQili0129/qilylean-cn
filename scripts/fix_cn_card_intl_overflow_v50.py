@@ -31,9 +31,13 @@ t, n = re.subn(r'^([ ]*)s = s\.replace\("qilylean\.cn[^"\n]*国际站[^"\n]*", "
 print('cn patch label rule replaced:', n)
 anchor = "errors.append('v47 contact card long label remains')"
 if anchor in t and 'v50 contact card intl label remains' not in t:
- m = re.search(r'^([ ]*)' + re.escape(anchor), t, flags=re.M)
- ind = m.group(1) if m else chr(32) * 4
- base = ind[:-2] if len(ind) >= 2 else chr(32) * 2
+ lines = t.split(chr(10))
+ idx = [i for i, ln in enumerate(lines) if anchor in ln][0]
+ ln = lines[idx]
+ ind = ln[:len(ln) - len(ln.lstrip())]
+ prev = lines[idx - 1]
+ base = prev[:len(prev) - len(prev.lstrip())]
+ print('gate indents:', repr(ind), repr(base), repr(prev[:60]))
  gate = (anchor + chr(10) + base + "about = read(ROOT / 'about/index.html')"
   + chr(10) + base + "if re.search(r'qilylean\\.cn\\s*[（(]中国站[）)]\\s*/\\s*qilylean\\.com', about):"
   + chr(10) + ind + "errors.append('v50 contact card intl label remains on about')"
