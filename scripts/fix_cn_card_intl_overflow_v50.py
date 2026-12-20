@@ -22,18 +22,23 @@ for p in sorted(ROOT.rglob('*.html')):
   changed.append(p.relative_to(ROOT).as_posix())
 cp = ROOT / 'scripts/cn_checklist_patch.py'
 s = cp.read_text(errors='ignore')
-new = (' s = re.sub(r"qilylean\\.cn\\s*[（(]中国站[）)]\\s*/\\s*qilylean\\.com\\s*[（(]国际站[）)]\\s*", "qilylean.cn", s)  # v50 delete intl part\n'
- ' s = s.replace(">qilylean.cn / qilylean.com</a>", ">qilylean.cn</a>")')
-t, n = re.subn(r' s = s\.replace\("qilylean\.cn[^"\n]*国际站[^"\n]*", "qilylean\.cn / qilylean\.com"\)', lambda m: new, s)
+line1 = 's = re.sub(r"qilylean\\.cn\\s*[（(]中国站[）)]\\s*/\\s*qilylean\\.com\\s*[（(]国际站[）)]\\s*", "qilylean.cn", s)  # v50 delete intl part'
+line2 = 's = s.replace(">qilylean.cn / qilylean.com</a>", ">qilylean.cn</a>")'
+def repl(m):
+ ind = m.group(1)
+ return ind + line1 + chr(10) + ind + line2
+t, n = re.subn(r'^([ ]*)s = s\.replace\("qilylean\.cn[^"\n]*国际站[^"\n]*", "qilylean\.cn / qilylean\.com"\)', repl, s, flags=re.M)
 print('cn patch label rule replaced:', n)
 anchor = "errors.append('v47 contact card long label remains')"
 if anchor in t and 'v50 contact card intl label remains' not in t:
- ind = chr(32) * 2
- gate = (anchor + "\n about = read(ROOT / 'about/index.html')"
-  "\n if re.search(r'qilylean\\.cn\\s*[（(]中国站[）)]\\s*/\\s*qilylean\\.com', about):\n" + ind +
-  "errors.append('v50 contact card intl label remains on about')"
-  "\n if '>qilylean.cn / qilylean.com</a>' in about:\n" + ind +
-  "errors.append('v50 contact card dual label remains on about')")
+ m = re.search(r'^([ ]*)' + re.escape(anchor), t, flags=re.M)
+ ind = m.group(1) if m else chr(32) * 2
+ base = ind[:-1] if ind else chr(32)
+ gate = (anchor + chr(10) + base + "about = read(ROOT / 'about/index.html')"
+  + chr(10) + base + "if re.search(r'qilylean\\.cn\\s*[（(]中国站[）)]\\s*/\\s*qilylean\\.com', about):"
+  + chr(10) + ind + "errors.append('v50 contact card intl label remains on about')"
+  + chr(10) + base + "if '>qilylean.cn / qilylean.com</a>' in about:"
+  + chr(10) + ind + "errors.append('v50 contact card dual label remains on about')")
  t = t.replace(anchor, gate)
 if t != s:
  cp.write_text(t)
