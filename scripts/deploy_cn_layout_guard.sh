@@ -15,7 +15,7 @@ RAW_FALLBACK="https://raw.githubusercontent.com/DingQili0129/qilylean-cn/main"
 CB="v45-$(date +%s)-$$"
 echo "CACHE-BUST v45 cb=$CB"
 mkdir -p "$REL/assets" "$REL/scripts" "$REL/qilylean" "$REL/trust" "$REL/knowledge" "$REL/briefs"
-for f in scripts/patch_layout_guard.py scripts/restore_qilylean_ai.py scripts/qily-layout-guard-check.py scripts/patch_cn_compliance.py scripts/fix_v20.py scripts/remove_qilylean_ai_entry.py scripts/cn_checklist_patch.py site-content-axis-v1.css qilylean/site-data.json check-fallbacks.sh site-search.js index.html archive/knowledge/terminology/index.html trust/index.html knowledge/index.html briefs/index.html assets/public-content-interactions.js; do
+for f in scripts/patch_layout_guard.py scripts/restore_qilylean_ai.py scripts/qily-layout-guard-check.py scripts/patch_cn_compliance.py scripts/fix_v20.py scripts/remove_qilylean_ai_entry.py scripts/cn_checklist_patch.py site-content-axis-v1.css qilylean/site-data.json check-fallbacks.sh site-search.js index.html QilyLean-cn-Cinematic.png archive/knowledge/terminology/index.html trust/index.html knowledge/index.html briefs/index.html assets/public-content-interactions.js; do
   curl -H "Cache-Control: no-cache" -H "Pragma: no-cache" --connect-timeout 8 --max-time 25 --retry 2 --retry-delay 1 -fsSL "$RAW/$f?cb=$CB" -o "$REL/$f" || curl -H "Cache-Control: no-cache" -H "Pragma: no-cache" --connect-timeout 8 --max-time 25 --retry 1 -fsSL "$RAW_FALLBACK/$f?cb=$CB" -o "$REL/$f" || echo WARN-download-nonblocking-v37-$f
 done
 for f in qilylean-ai.js qilylean-ai-paste.js qilylean-ai-speech.js qilylean-ai-export.js; do

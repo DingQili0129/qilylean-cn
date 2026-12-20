@@ -1,51 +1,144 @@
 #!/usr/bin/env python3
-# CN copy only. Filing rule (v44): qilylean.com source keeps the
-# China-site cross link and no filing numbers; the CN copy replaces
-# that self-link with dual filing (ICP + PSB). Never show both.
-# AI rule (v44): remove dock entry, route card and shield residue.
-import pathlib,re,sys
-ROOT=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else '.')
-ICP='湘ICP备2026041143号-1';PSB='湘公网安备43020002000443号'
-FILING=f'<div class="cn-filing" style="text-align:center;padding:14px 10px;font-size:13px"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">{ICP}</a><span style="margin:0 8px">|</span><a href="https://beian.mps.gov.cn/#/query/webSearch?code=43020002000443" target="_blank" rel="noopener noreferrer">{PSB}</a></div>'
-AI_PATTERNS=[
- r'<style\b[^>]*id=["\']qily-ai-entry-shield[^"\']*["\'][^>]*>.*?</style>',
- r'<a\b[^>]*qily-ai-entry[^>]*>.*?</a>',
- r'<a\b[^>]*class=["\'][^"\']*qily-route-action[^"\']*["\'][^>]*>\s*<strong>QilyLean AI</strong>.*?</a>',
- r'<a\b[^>]*href=["\'](?:https?://(?:www\.)?qilylean\.(?:com|cn))?/archive/profile/ai/?(?:[?#][^"\']*)?["\'][^>]*>\s*(?:<[^>]+>\s*)?QilyLean AI\s*(?:</[^>]+>\s*)?.*?</a>',
+# v46 中国站：清公开AI入口文案（保留术语与AI页本身）、换中国站专属图、无专属视频则移除共享视频留海报、阻断门禁。
+# 用法：python3 scripts/cn_checklist_patch.py [root]  清理后校验，失败退出1阻断发布
+#       python3 scripts/cn_checklist_patch.py --check [root]  只校验，失败退出1
+import pathlib, re, sys
+CHECK = '--check' in sys.argv
+ARGS = [a for a in sys.argv[1:] if a != '--check']
+ROOT = pathlib.Path(ARGS[0] if ARGS else '.')
+ICP = '湘ICP备2026041143号-1'
+PSB = '湘公网安备43020002000443号'
+FILING = '<div class="qily-filing-bar" style="text-align:center;padding:14px 12px;font-size:13px;line-height:1.8;color:#5b6b72;background:#f4f7f7;border-top:1px solid #e3ebec"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="color:#5b6b72;text-decoration:none">' + ICP + '</a> | <a href="https://beian.mps.gov.cn/#/query/webSearch?code=43020002000443" target="_blank" rel="noopener" style="color:#5b6b72;text-decoration:none">' + PSB + '</a></div>'
+CN_IMG = 'QilyLean-cn-Cinematic.png'
+BANNED_IMAGES = ['QilyLean-com-East.png', 'QilyLean-com-Cinematic.png', '国际站飞机模型.png', '中国站飞机模型.png']
+SHARED_VIDEO = 'QilyLean-Flight-V2-Web.mp4'
+EXEMPT_AI = {'archive/profile/ai/index.html', 'ai.html'}
+AI_PATTERNS = [
+    r'<style[^>]*id=["\']qily-ai-entry-shield["\'][^>]*>.*?</style>',
+    r'<a\b[^>]*class=["\'][^"\']*qily-ai-entry[^"\']*["\'][^>]*>.*?</a>',
+    r'<a\b[^>]*class=["\'][^"\']*qily-route-action[^"\']*["\'][^>]*>\s*<strong>QilyLean AI</strong>.*?</a>',
+    r'<a\b[^>]*href=["\'][^"\']*/archive/profile/ai/?(?:[?#][^"\']*)?["\'][^>]*>.*?</a>',
+    r'<a\b[^>]*href=["\'][^"\']*/ai\.html(?:[?#][^"\']*)?["\'][^>]*>\s*(?:<[^>]+>\s*)?QilyLean AI.*?</a>',
+    r'<(?:a|button)\b[^>]*>\s*(?:<[^>]+>\s*)?QilyLean AI\s*(?:</[^>]+>\s*)?</(?:a|button)>',
 ]
+def read(p):
+    try:
+        return p.read_text(errors='ignore')
+    except Exception:
+        return ''
 def strip_ai(s):
     for pat in AI_PATTERNS:
-        s=re.sub(pat,'',s,flags=re.I|re.S)
+        s = re.sub(pat, '', s, flags=re.I | re.S)
+    return s
+def fix_video(m):
+    tag = m.group(0)
+    if CN_IMG not in tag and 'hero-video' not in tag:
+        return tag
+    if 'poster=' in tag:
+        tag = re.sub(r'poster=["\'][^"\']*["\']', 'poster="/' + CN_IMG + '"', tag)
+    else:
+        tag = tag[:-1] + ' poster="/' + CN_IMG + '">'
+    tag = re.sub(r'\s+(autoplay|loop|controls)(=["\'][^"\']*["\'])?', '', tag, flags=re.I)
+    if 'preload=' in tag:
+        tag = re.sub(r'preload=["\'][^"\']*["\']', 'preload="none"', tag)
+    else:
+        tag = tag[:-1] + ' preload="none">'
+    return tag
+def clean_html(s, rel):
+    if rel not in EXEMPT_AI:
+        s = strip_ai(s)
+    for b in BANNED_IMAGES:
+        s = s.replace(b, CN_IMG)
+    s = s.replace('qilylean.com/' + CN_IMG, 'qilylean.cn/' + CN_IMG)
+    s = re.sub(r'<source\b[^>]*' + re.escape(SHARED_VIDEO) + r'[^>]*>', '', s, flags=re.I)
+    s = re.sub(r'\s+src=["\'][^"\']*' + re.escape(SHARED_VIDEO) + r'["\']', '', s, flags=re.I)
+    s = re.sub(r'<video\b[^>]*>', fix_video, s, flags=re.I)
+    s = s.replace('飞机品牌形象与飞行视频', '中国站专属飞机品牌形象')
+    s = s.replace('QilyLean飞机品牌飞行视频', 'QilyLean中国站专属品牌图')
     return s
 def apply_filing(s):
-    s=re.sub(r'<div\b[^>]*class=["\'][^"\']*cn-filing[^"\']*["\'][^>]*>.*?</div>','',s,flags=re.I|re.S)
-    s,n=re.subn(r'<a\b[^>]*href=["\']https?://(?:www\.)?qilylean\.cn/?["\'][^>]*>\s*中国站\s*</a>',FILING,s,flags=re.I|re.S)
-    if n:
-        return s
     if ICP in s and PSB in s:
         return s
-    s,n=re.subn(r'(<[^>]*class=["\'][^"\']*footer-records[^"\']*["\'][^>]*>).*?(</(?:div|span|p)>)',lambda m:m.group(1)+FILING+m.group(2),s,count=1,flags=re.I|re.S)
-    if n:
-        return s
-    if '</footer>' in s:
-        return s.replace('</footer>',FILING+'</footer>',1)
+    s = re.sub(r'<a[^>]*class=["\']filing-anchor[^>]*>.*?</a>', '', s, flags=re.S)
     if '</body>' in s:
-        return s.replace('</body>',FILING+'</body>',1)
-    return s+FILING
-ch=0
-for p in ROOT.rglob('*.html'):
-    if '.git' in p.parts: continue
-    try: s=p.read_text(encoding='utf-8')
-    except Exception: continue
-    o=s
-    s=s.replace('QilyLean-com-Cinematic.png','QilyLean-cn-Cinematic.png').replace('国际站飞机模型.png','QilyLean-cn-Cinematic.png').replace('中国站飞机模型.png','QilyLean-cn-Cinematic.png')
-    s=strip_ai(s)
-    s=re.sub(r'<style\b[^>]*id=["\']qily-dual-layout-fix-20261219["\'][^>]*>.*?</style>','',s,flags=re.I|re.S)
-    s=apply_filing(s)
-    if s!=o:
-        p.write_text(s,encoding='utf-8');ch+=1
-idx=(ROOT/'index.html').read_text(encoding='utf-8')
-checks={'no-com-video':'QilyLean-com-Cinematic.png' not in idx,'no-ai-entry':'qily-ai-entry' not in idx,'no-ai-route':'<strong>QilyLean AI</strong>' not in idx,'dual-filing':ICP in idx and PSB in idx,'no-cn-self-link':'>中国站</a>' not in idx}
-print('changed',ch);print(checks)
-if not all(checks.values()): raise SystemExit('CN CHECKLIST GATE FAIL')
-print('CN CHECKLIST PATCH OK v44')
+        return s.replace('</body>', FILING + '</body>', 1)
+    return s + FILING
+def patch():
+    changed = []
+    for p in sorted(ROOT.rglob('*.html')):
+        if '.git' in p.parts:
+            continue
+        rel = p.relative_to(ROOT).as_posix()
+        s = read(p)
+        t = apply_filing(clean_html(s, rel))
+        if t != s:
+            p.write_text(t)
+            changed.append(rel)
+    for ext in ('*.js', '*.json'):
+        for p in sorted(ROOT.rglob(ext)):
+            if '.git' in p.parts or 'qilylean-ai' in p.name:
+                continue
+            s = read(p)
+            t = s
+            for b in BANNED_IMAGES:
+                t = t.replace(b, CN_IMG)
+            t = t.replace('qilylean.com/' + CN_IMG, 'qilylean.cn/' + CN_IMG)
+            t = t.replace(SHARED_VIDEO, '')
+            if t != s:
+                p.write_text(t)
+                changed.append(p.relative_to(ROOT).as_posix())
+    print('v46 patched files:', len(changed))
+    for rel in changed[:80]:
+        print(' -', rel)
+    return changed
+def check():
+    errors = []
+    idx = read(ROOT / 'index.html')
+    if CN_IMG not in idx:
+        errors.append('index.html missing CN exclusive image ' + CN_IMG)
+    if ICP not in idx or PSB not in idx:
+        errors.append('index.html filing missing')
+    for term in ('能力体系', '信任中心', '知识资产'):
+        if term not in idx:
+            errors.append('index.html nav missing ' + term)
+    img = ROOT / CN_IMG
+    if not img.exists() or img.stat().st_size < 10000:
+        errors.append('CN exclusive image file missing or too small: ' + CN_IMG)
+    files = []
+    for ext in ('*.html', '*.js', '*.json'):
+        files.extend(sorted(ROOT.rglob(ext)))
+    for p in files:
+        if '.git' in p.parts or 'qilylean-ai' in p.name:
+            continue
+        rel = p.relative_to(ROOT).as_posix()
+        s = read(p)
+        for b in BANNED_IMAGES:
+            if b in s:
+                errors.append(rel + ': non-CN image remains ' + b)
+        if SHARED_VIDEO in s:
+            errors.append(rel + ': shared video remains ' + SHARED_VIDEO)
+        if p.suffix == '.html' and rel not in EXEMPT_AI:
+            if re.search(r'<a\b[^>]*href=["\'][^"\']*/archive/profile/ai/', s, flags=re.I):
+                errors.append(rel + ': public AI entry link remains')
+            if re.search(r'class=["\'][^"\']*qily-ai-entry', s, flags=re.I):
+                errors.append(rel + ': qily-ai-entry remains')
+            if re.search(r'<a\b[^>]*>\s*(?:<[^>]+>\s*)?QilyLean AI\s*(?:</[^>]+>\s*)?</a>', s, flags=re.I | re.S):
+                errors.append(rel + ': QilyLean AI entry copy remains')
+    term = read(ROOT / 'archive/knowledge/terminology/index.html')
+    if term and '239' not in term:
+        errors.append('terminology 239 missing')
+    if term and '人工' not in term and 'AI' not in term:
+        errors.append('terminology AI terms missing (must be retained)')
+    if not (ROOT / 'archive/profile/ai/index.html').exists() and not (ROOT / 'ai.html').exists():
+        errors.append('AI chat page missing (must be retained, only public entry copy is cleared)')
+    if errors:
+        print('CN-AI-EXCLUSIVE-GATE FAIL v46')
+        for e in errors[:120]:
+            print(' -', e)
+        return 1
+    print('CN-AI-EXCLUSIVE-GATE PASS v46: no public AI entry copy, CN exclusive image only, no shared video, terminology retained')
+    return 0
+if __name__ == '__main__':
+    if not CHECK:
+        patch()
+    sys.exit(check())
