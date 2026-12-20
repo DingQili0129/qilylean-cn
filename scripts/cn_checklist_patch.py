@@ -6,6 +6,7 @@ import pathlib, re, sys
 CHECK = '--check' in sys.argv
 ARGS = [a for a in sys.argv[1:] if a != '--check']
 ROOT = pathlib.Path(ARGS[0] if ARGS else '.')
+CONTACT_CSS_V47 = '.qily-unified-qr-grid>*{min-width:0!important}.qily-unified-qr-card{overflow:hidden!important;min-width:0!important;box-sizing:border-box!important}.qily-unified-qr-card>*{max-width:100%!important;box-sizing:border-box!important}.qily-unified-qr-card :is(a,button,span){max-width:100%!important;box-sizing:border-box!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:center}.term-opl-contact-card{max-width:100%!important;box-sizing:border-box!important;overflow:hidden!important}.term-opl-contact-card>*{min-width:0!important}'
 ICP = '湘ICP备2026041143号-1'
 PSB = '湘公网安备43020002000443号'
 FILING = '<div class="qily-filing-bar" style="text-align:center;padding:14px 12px;font-size:13px;line-height:1.8;color:#5b6b72;background:#f4f7f7;border-top:1px solid #e3ebec"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="color:#5b6b72;text-decoration:none">' + ICP + '</a> | <a href="https://beian.mps.gov.cn/#/query/webSearch?code=43020002000443" target="_blank" rel="noopener" style="color:#5b6b72;text-decoration:none">' + PSB + '</a></div>'
@@ -57,12 +58,42 @@ def clean_html(s, rel):
     s = s.replace('QilyLean飞机品牌飞行视频', 'QilyLean中国站专属品牌图')
     return s
 def apply_filing(s):
-    if ICP in s and PSB in s:
-        return s
-    s = re.sub(r'<a[^>]*class=["\']filing-anchor[^>]*>.*?</a>', '', s, flags=re.S)
-    if '</body>' in s:
-        return s.replace('</body>', FILING + '</body>', 1)
-    return s + FILING
+    # v47: bottom CN-site self link -> dual filing dock; drop stray filing bar; fix contact card overflow.
+    s = re.sub(r"<!--qily-v47-filing-->.*?<!--/qily-v47-filing-->", "", s, flags=re.S)
+    while True:
+        m = re.search(r"<div\b[^>]*class=[\"'][^\"']*qily-filing-bar[^>]*>", s, flags=re.I)
+        if not m:
+            break
+        depth = 0
+        end = None
+        for t in re.finditer(r"<div\b[^>]*>|</div>", s[m.start():], flags=re.I):
+            depth += -1 if t.group(0).lower().startswith("</") else 1
+            if depth == 0:
+                end = m.start() + t.end()
+                break
+        if end is None:
+            break
+        s = s[:m.start()] + s[end:]
+    def _drop(m):
+        inner = re.sub(r"<[^>]+>", "", m.group(0)).strip()
+        if re.search(r"(湘|苏)(ICP备|公网安备)", inner):
+            return ""
+        if inner == "中国站":
+            return ""
+        return m.group(0)
+    s = re.sub(r"<a\b[^>]*>.*?</a>", _drop, s, flags=re.S | re.I); s = re.sub(r"<a[^>]*>\s*中国站\s*</a>", "", s); s = re.sub(r"<span[^>]*footer-records[^>]*>.*?</span>", "", s, flags=re.S) #=re.S | re.I)
+    s = s.replace("qilylean.cn（中国站）/ qilylean.com（国际站）", "qilylean.cn / qilylean.com")
+    guard = "<style id=\"qily-v47-contact-guard\">" + CONTACT_CSS_V47 + "</style>"
+    if ("qily-unified-qr-card" in s or "term-opl-contact-card" in s) and "qily-v47-contact-guard" not in s and "</head>" in s:
+        s = s.replace("</head>", guard + "</head>", 1)
+    dock = ("<!--qily-v47-filing--><span class=\"qily-filing-dock\" style=\"position:fixed;right:14px;bottom:10px;z-index:9999;max-width:46vw;text-align:right;font-size:11px;line-height:1.35;color:#d7e3ea\">"
+            "<a href=\"https://beian.miit.gov.cn/\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none\">" + ICP + "</a>"
+            "<span aria-hidden=\"true\"> | </span>"
+            "<a href=\"https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=43020002000443\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:none\">" + PSB + "</a></span><!--/qily-v47-filing-->")
+    if "</body>" in s:
+        return s.replace("</body>", dock + "</body>", 1)
+    return s + dock
+
 def patch():
     changed = []
     for p in sorted(ROOT.rglob('*.html')):
@@ -98,6 +129,10 @@ def check():
         errors.append('index.html missing CN exclusive image ' + CN_IMG)
     if ICP not in idx or PSB not in idx:
         errors.append('index.html filing missing')
+    if 'qily-filing-bar' in idx or '苏ICP' in idx:
+        errors.append('v47 filing-bar remains on CN index')
+    if 'qilylean.cn（中国站）/ qilylean.com（国际站）' in idx:
+        errors.append('v47 contact card long label remains')
     for term in ('能力体系', '信任中心', '知识资产'):
         if term not in idx:
             errors.append('index.html nav missing ' + term)
