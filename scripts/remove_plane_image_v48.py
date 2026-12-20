@@ -23,7 +23,7 @@ def patch_cn():
     s = s.replace("tag = re.sub(r'\\s+poster=([\"\\'])[^\"\\']*\\1', '', tag, flags=re.I) if False else tag", 'tag')
     if 'v48 plane image removed' not in s:
         s = s.replace("def fix_video(m):", "def fix_video(m):  # v48 plane image removed, keep video without poster", 1)
-        s = re.sub(r"if CN_IMG in tag and 'hero-video' not in tag:\n\s+return tag\n", "tag = re.sub(r'\\s+poster=([\"\\'])[^\"\\']*\\1', '', tag, flags=re.I)\n    if 'hero-video' not in tag:\n        return tag\n", s, count=1)
+        s = re.sub(r"if CN_IMG in tag and 'hero-video' not in tag:\n\s+return tag\n", lambda m: "tag = re.sub(r'\\s+poster=([\"\\'])[^\"\\']*\\1', '', tag, flags=re.I)\n    if 'hero-video' not in tag:\n        return tag\n", s, count=1)
     # clean_html: strip plane img on homepage only
     if 'strip plane image v48' not in s:
         s = s.replace("    s = apply_filing(s)\n", "    s = apply_filing(s)\n    if rel == 'index.html':  # strip plane image v48, keep video\n        s = re.sub(r'<img\\b[^>]*QilyLean-cn-Cinematic\\.png[^>]*>', '', s, flags=re.I)\n        s = re.sub(r'\\s+poster=([\"\\'])[^\"\\']*QilyLean-cn-Cinematic\\.png[^\"\\']*\\1', '', s, flags=re.I)\n", 1)
