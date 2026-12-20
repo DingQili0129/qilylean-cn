@@ -51,7 +51,7 @@ def main():
     errors = []
     if IMG in idx:
         errors.append('plane image/poster still in index.html')
-    if VIDEO not in idx or '<video' not in idx:
+    if 'qily-plane-video' not in idx or '<video' not in idx:
         errors.append('video lost from index.html')
     ns = {'__name__': 'cn_checklist_patch_v48'}
     exec((ROOT / 'scripts' / 'cn_checklist_patch.py').read_text(encoding='utf-8'), ns)
