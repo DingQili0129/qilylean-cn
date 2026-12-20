@@ -1,0 +1,26 @@
+name: remove plane image keep video v48
+on:
+  push:
+    paths:
+      - '.github/workflows/remove-plane-image-v48-20261220.yml'
+      - 'scripts/remove_plane_image_v48.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove plane image keep video and gate
+        run: python3 scripts/remove_plane_image_v48.py
+      - name: Commit fixes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then echo 'no changes'; exit 0; fi
+          git commit -m 'v48 remove plane model image keep video [skip ci]'
+          git push
+      - name: Request CN sync
+        run: echo 'cmd synchronizeCN v48 remove plane image keep video'
