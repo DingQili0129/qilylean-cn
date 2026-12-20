@@ -110,7 +110,7 @@ def patch_cn_script():
     if 'CONTACT_CSS_V47' not in s:
         s = s.replace("ICP = '", "CONTACT_CSS_V47 = " + repr(CSS) + "\nICP = '", 1)
     if 'qily-v47-filing' not in s:
-        s, n = re.subn(r'def apply_filing\(s\):.*?\n(?=def patch\()', CN_APPLY + '\n', s, flags=re.S)
+        s, n = re.subn(r'def apply_filing\(s\):.*?\n(?=def patch\()', lambda m: CN_APPLY + '\n', s, flags=re.S)
         if n != 1:
             raise SystemExit('cn_checklist_patch apply_filing not found')
     anchor = "        errors.append('index.html filing missing')\n"
