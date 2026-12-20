@@ -1,0 +1,14 @@
+name: cn sync trigger v46
+on:
+  push:
+    paths: ['.github/workflows/cn-sync-trigger-v46-20261220.yml']
+  workflow_dispatch:
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 触发中国站同步 v46 清AI入口专属图无共享视频门禁
+        run: |
+          echo "cmd synchronizeCN qilylean-cn-layout-guard-v46-20261220"
+          for f in scripts/deploy_cn_layout_guard.sh scripts/cn_checklist_patch.py index.html QilyLean-cn-Cinematic.png; do echo "purge $f"; curl -fsS "https://purge.jsdelivr.net/gh/DingQili0129/qilylean-cn@main/$f" || true; echo; done
+          echo "marker qilylean-cn-layout-guard-v46-20261220"
