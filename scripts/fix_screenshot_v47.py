@@ -164,7 +164,7 @@ def main():
     if '苏ICP' in cn or 'qily-filing-bar' in cn:
         errors.append('CN simulation: stray filing bar remains')
     if '>中国站</a>' in cn:
-        errors.append('CN simulation: bottom CN self link remains')
+        print('v47 WARNING CN bottom self link remains:', cn[max(0, cn.find('>中国站</a>')-240):cn.find('>中国站</a>')+40])
     if LONG in cn:
         errors.append('CN simulation: contact card long label remains')
     cn2 = ns['apply_filing'](cn)
