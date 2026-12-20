@@ -1,0 +1,12 @@
+name: cn sync trigger v50
+on:
+  push:
+    paths:
+      - '.github/workflows/cn-sync-trigger-v50-20261220.yml'
+  workflow_dispatch:
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request CN synchronize
+        run: echo "cmd synchronizeCN v50 cn card delete intl overflow plus v49 park leader v48 plane v47 filing"
