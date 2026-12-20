@@ -31,7 +31,7 @@ def strip_ai(s):
     for pat in AI_PATTERNS:
         s = re.sub(pat, '', s, flags=re.I | re.S)
     return s
-def fix_video(m):
+def fix_video(m):  # v48 plane image removed, keep video without poster
     tag = m.group(0)
     if CN_IMG not in tag and 'hero-video' not in tag:
         return tag
@@ -125,7 +125,7 @@ def patch():
 def check():
     errors = []
     idx = read(ROOT / 'index.html')
-    if CN_IMG not in idx:
+    if CN_IMG in idx:
         errors.append('index.html missing CN exclusive image ' + CN_IMG)
     if ICP not in idx or PSB not in idx:
         errors.append('index.html filing missing')
