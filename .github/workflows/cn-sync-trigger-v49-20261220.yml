@@ -1,0 +1,12 @@
+name: cn sync trigger v49
+on:
+  push:
+    paths:
+      - '.github/workflows/cn-sync-trigger-v49-20261220.yml'
+  workflow_dispatch:
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request CN sync v47 v48 v49
+        run: echo "cmd synchronizeCN v49 park leader lines buildings plus v48 plane image v47 bottom dual filing contact card"
