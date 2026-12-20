@@ -85,7 +85,7 @@ CN_APPLY = '''def apply_filing(s):
         inner = re.sub(r"<[^>]+>", "", m.group(0)).strip()
         if re.search(r"(湘|苏)(ICP备|公网安备)", inner):
             return ""
-        if inner == "中国站" and "qilylean.cn" in m.group(0):
+        if inner == "中国站":
             return ""
         return m.group(0)
     s = re.sub(r"<a\\b[^>]*>.*?</a>", _drop, s, flags=re.S | re.I)
