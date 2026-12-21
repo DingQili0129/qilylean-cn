@@ -8,9 +8,9 @@ function norm(v){return String(v||'').normalize('NFKC').trim().toLocaleLowerCase
 function fields(card){return{code:norm((card.querySelector('.term-code')||{}).textContent),en:norm((card.querySelector('.term-en')||{}).textContent),zh:norm((card.querySelector('h3')||{}).textContent),aliases:norm(card.getAttribute('data-keywords')||'')};}
 function score(card,q){var f=fields(card),qc=compact(q),cc=compact(f.code),tokens=f.code.split(/[^a-z0-9\u4e00-\u9fff]+/).filter(Boolean);if(f.code===q||cc===qc)return 1200;if(tokens.indexOf(q)>=0)return 1150;if(f.zh===q||f.en===q)return 1100;if(f.code.indexOf(q)===0||cc.indexOf(qc)===0)return 1000;if(f.zh.indexOf(q)===0)return 900;if(f.en.split(/\s+/).some(function(w){return w.indexOf(q)===0;}))return 850;if(!/^[a-z0-9][a-z0-9.+#&-]{1,15}$/i.test(q)&&(f.code.indexOf(q)>=0||cc.indexOf(qc)>=0))return 800;if(f.zh.indexOf(q)>=0)return 700;if(f.en.indexOf(q)>=0)return 600;if(f.aliases&&f.aliases.indexOf(q)>=0)return 500;return-1;}
 function categories(show){sections.forEach(function(section){section.hidden=!show;});}
-function locate(card){var code=(card.querySelector('.term-code')||{}).textContent||'';input.value='';render();try{history.replaceState(null,'',location.pathname+'?term='+encodeURIComponent(code)+'#'+card.id);}catch(error){}requestAnimationFrame(function(){card.scrollIntoView({behavior:'smooth',block:'center'});card.classList.remove('term-focus');void card.offsetWidth;card.classList.add('term-focus');setTimeout(function(){card.classList.remove('term-focus');},1900);});}
-function clone(original){var hit=original.cloneNode(true);hit.removeAttribute('id');hit.classList.add('term-search-hit');hit.setAttribute('role','link');hit.setAttribute('tabindex','0');var hint=document.createElement('div');hint.className='term-jump-hint';hint.textContent='点击进入该词条的原分类位置';hit.appendChild(hint);hit.addEventListener('click',function(){locate(original);});hit.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();locate(original);}});return hit;}
-function render(){var q=norm(input.value);grid.innerHTML='';if(!q){categories(true);results.classList.remove('show');empty.style.display='none';count.textContent='共收录 239 项术语';return;}var matches=cards.map(function(card,index){return{card:card,index:index,score:score(card,q)};}).filter(function(x){return x.score>=0;}).sort(function(a,b){return b.score-a.score||a.index-b.index;});categories(false);results.classList.toggle('show',matches.length>0);empty.style.display=matches.length?'none':'block';matches.forEach(function(x){grid.appendChild(clone(x.card));});count.textContent=matches.length?'找到 '+matches.length+' 项相关术语（已按相关度排序）':'未找到相关术语';}
+function locate(card){var code=(card.querySelector('.term-code')||{}).textContent||'';input.value='';render();try{history.replaceState(null,'',location.pathname+'?term='+encodeURIComponent(code)+'#'+card.id);}catch(error){}requestAnimationFrame(function(){card.scrollIntoView({behavior:'instant',block:'center'});card.classList.remove('term-focus');void card.offsetWidth;card.classList.add('term-focus');setTimeout(function(){card.classList.remove('term-focus');},1900);});}
+function clone(original){var hit=original.cloneNode(true);hit.removeAttribute('id');hit.removeAttribute('data-term-card');hit.removeAttribute('data-term-slug');hit.classList.add('term-search-hit');hit.setAttribute('role','link');hit.setAttribute('tabindex','0');var hint=document.createElement('div');hint.className='term-jump-hint';hint.textContent='点击进入该词条的原分类位置';hit.appendChild(hint);hit.addEventListener('click',function(e){if(!e.target.closest('a,button'))locate(original);});hit.addEventListener('keydown',function(e){if(e.target!==hit)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();locate(original);}});return hit;}
+function render(){var q=norm(input.value);grid.innerHTML='';if(!q){categories(true);results.classList.remove('show');empty.style.display='none';count.textContent='共收录 '+cards.length+' 项术语 · '+cards.length+' 份单点培训课件';return;}var matches=cards.map(function(card,index){return{card:card,index:index,score:score(card,q)};}).filter(function(x){return x.score>=0;}).sort(function(a,b){return b.score-a.score||a.index-b.index;});categories(false);results.classList.toggle('show',matches.length>0);empty.style.display=matches.length?'none':'block';matches.forEach(function(x){grid.appendChild(clone(x.card));});count.textContent=(matches.length?'找到 '+matches.length+' 项相关术语（已按相关度排序）':'未找到相关术语')+' · 词典共 '+cards.length+' 项';}
 input.addEventListener('input',render,{passive:true});input.addEventListener('search',render,{passive:true});
 var requested=new URLSearchParams(location.search).get('term')||'';if(requested){var target=cards.find(function(card){var f=fields(card);return f.code===norm(requested)||f.zh===norm(requested);});if(target)locate(target);}
 })();
@@ -425,7 +425,8 @@ var prevButton=modal.querySelector('[data-opl-prev]'),nextButton=modal.querySele
 
 cards.forEach(function(card,index){
   card.setAttribute('data-opl-index',index);
-  var actions=document.createElement('div'),code=field(card,'.term-code');actions.className='term-opl-actions';
+  if(card.querySelector('.term-opl-open'))return;
+  var actions=card.querySelector('.term-opl-actions')||document.createElement('div'),code=field(card,'.term-code');actions.className='term-opl-actions';
   actions.innerHTML='<a class="term-opl-open" href="'+location.pathname+'?opl='+encodeURIComponent(code)+'" target="_blank" rel="noopener" data-opl-index="'+index+'"><span class="term-opl-open-label-v9">打开独立培训课件</span></a>';
   card.appendChild(actions);
 });
@@ -995,7 +996,7 @@ if(oplRequest){
   function updateCount() {
     var total = document.querySelectorAll('[data-term-card]').length;
     var count = document.getElementById('termCount');
-    if (count && total > 0) count.textContent = '共收录 ' + total + ' 项术语 · ' + total + ' 份单点培训课件';
+    if (count && total > 0 && !clean((document.getElementById('termSearch') || {}).value)) count.textContent = '共收录 ' + total + ' 项术语 · ' + total + ' 份单点培训课件';
     var meta = document.querySelector('meta[name="description"]');
     if (meta && total > 0) meta.setAttribute('content', String(meta.getAttribute('content') || '').replace(/\d+项中文诠释/, total + '项中文诠释'));
   }

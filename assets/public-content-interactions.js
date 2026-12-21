@@ -345,3 +345,55 @@
 })();
 /* qily-lightbox-v35 image click enlarge restored site-wide */
 (function(){if(window.__qilyLightboxV35)return;window.__qilyLightboxV35=1;function close(){var o=document.querySelector('.qily-lightbox');if(o)o.remove();document.removeEventListener('keydown',esc);}function esc(e){if(e.key==='Escape')close();}document.addEventListener('click',function(e){var img=e.target.closest?e.target.closest('main img'):null;if(!img||img.closest('.qily-lightbox'))return;if(img.clientWidth<80||img.clientHeight<60)return;var src=img.getAttribute('data-full')||img.currentSrc||img.src;if(!src)return;e.preventDefault();e.stopPropagation();close();var o=document.createElement('div');o.className='qily-lightbox';o.setAttribute('role','dialog');var b=document.createElement('button');b.className='qily-lightbox-close';b.type='button';b.textContent='x';var i=document.createElement('img');i.src=src;i.alt=img.alt||'';o.appendChild(i);o.appendChild(b);o.addEventListener('click',close);document.body.appendChild(o);document.addEventListener('keydown',esc);},true);})();
+/* Extend the six callouts to their numbered building markers. Coordinates follow the photo. */
+(function () {
+  const link = document.querySelector('.qily-home-project-visual > a:first-child');
+  if (!link || !link.querySelector('img[src*="9296f2444dcf"]')) return;
+  const image = link.querySelector('img');
+  const layer = document.createElement('span');
+  layer.className = 'qily-campus-view';
+  image.before(layer);
+  layer.append(image);
+  const ns = 'http://www.w3.org/2000/svg';
+  const drawing = document.createElementNS(ns,'svg');
+  drawing.setAttribute('viewBox','0 0 1383 778');
+  drawing.setAttribute('aria-hidden','true');
+  const paths = [
+    'M1151 481 H817 L677 416',
+    'M1151 187 H1035 L960 184 H721',
+    'M239 333 H339 L350 339 H393 L406 333',
+    'M1151 336 H1046 L1034 339 H981 L938 350',
+    'M324 99 H450 L527 62',
+    'M1151 104 H935 L877 70'
+  ];
+  for (const data of paths) {
+    for (const [color,width] of [['#07537d',3.8],['#e6faff',1.9]]) {
+      const line=document.createElementNS(ns,'path');
+      for (const [k,v] of Object.entries({d:data,fill:'none',stroke:color,'stroke-width':width,'stroke-linecap':'round','stroke-linejoin':'round'})) line.setAttribute(k,v);
+      drawing.append(line);
+    }
+  }
+  layer.append(drawing);
+  link.setAttribute('aria-label','放大园区图，查看办公楼、北西东厂房、附属厂房与宿舍楼');
+  link.setAttribute('aria-haspopup','dialog');
+  link.addEventListener('click',e=>{
+    if(e.target!==image && !e.ctrlKey && !e.metaKey && !e.shiftKey){ e.preventDefault();image.click(); }
+  });
+  // The original viewer is shared across articles. Only the park gets annotations.
+  new MutationObserver(records=>{
+    for (const r of records) for (const node of r.addedNodes) {
+      if (!node.matches?.('.qily-lightbox')) continue;
+      const photo = node.querySelector('img');
+      if(!photo || photo.src!==image.src)continue;
+      const frame = layer.cloneNode(false);
+      photo.before(frame);
+      frame.append(photo,drawing.cloneNode(true));
+      node.setAttribute('aria-label','放大的园区图');
+      const close=node.querySelector('button');
+      if(close){close.setAttribute('aria-label','关闭园区图');close.focus({preventScroll:true});}
+    }
+    for (const r of records) for(const node of r.removedNodes){
+      if(node.matches?.('.qily-lightbox') && node.querySelector('.qily-campus-view')) link.focus({preventScroll:true});
+    }
+  }).observe(document.body,{childList:true});
+})();

@@ -1,8 +1,8 @@
 {
- "generated": 445,
+ "generated": 444,
  "categories": {
   "AI知识": 1,
-  "公开资料": 4,
+  "公开资料": 3,
   "学习记录": 1,
   "知识资料": 2,
   "改善方法": 8,
@@ -12,7 +12,8 @@
   "实践档案": 9,
   "精选简报": 389,
   "参考资料": 9,
-  "工具资料": 1
+  "工具资料": 1,
+  "资源协同": 1
  },
  "items": [
   {
@@ -20,12 +21,6 @@
    "category": "AI知识",
    "url": "/archive/ai/",
    "title": "QilyLean AI赋能制造知识库｜IE·精益生产·智能制造知识资产"
-  },
-  {
-   "source": "ai.html",
-   "category": "公开资料",
-   "url": "/archive/profile/ai/",
-   "title": "QilyLean AI｜通用智能与制造业专业对话"
   },
   {
    "source": "capabilities/index.html",
@@ -2739,5 +2734,1202 @@
   "2021": 52,
   "2020": 52,
   "2019": 26
- }
+ },
+ "terms": [
+  {
+   "title": "QilyLean 启力精益 Qily + Lean",
+   "url": "/archive/knowledge/terminology/?term=QilyLean#term-qilylean",
+   "category": "制造术语"
+  },
+  {
+   "title": "Lean 精益生产／精益思想 Lean Production / Lean Thinking",
+   "url": "/archive/knowledge/terminology/?term=Lean#term-lean",
+   "category": "制造术语"
+  },
+  {
+   "title": "TPS 丰田生产方式／丰田生产系统 Toyota Production System",
+   "url": "/archive/knowledge/terminology/?term=TPS#term-tps",
+   "category": "制造术语"
+  },
+  {
+   "title": "AI 人工智能 Artificial Intelligence",
+   "url": "/archive/knowledge/terminology/?term=AI#term-ai",
+   "category": "制造术语"
+  },
+  {
+   "title": "AI + Lean 人工智能与精益融合 Artificial Intelligence + Lean",
+   "url": "/archive/knowledge/terminology/?term=AI%20%2B%20Lean#term-ai-lean",
+   "category": "制造术语"
+  },
+  {
+   "title": "PQCD 效率、质量、成本、交付 Productivity / Quality / Cost / Delivery",
+   "url": "/archive/knowledge/terminology/?term=PQCD#term-pqcd",
+   "category": "制造术语"
+  },
+  {
+   "title": "Gemba 现场／现地现物 Gemba",
+   "url": "/archive/knowledge/terminology/?term=Gemba#term-gemba",
+   "category": "制造术语"
+  },
+  {
+   "title": "Pilot 试运行／试点项目 Pilot Run / Pilot Project",
+   "url": "/archive/knowledge/terminology/?term=Pilot#term-pilot",
+   "category": "制造术语"
+  },
+  {
+   "title": "Factory Layout 工厂／产线布局规划 Factory Layout Planning",
+   "url": "/archive/knowledge/terminology/?term=Factory%20Layout#term-factory-layout",
+   "category": "制造术语"
+  },
+  {
+   "title": "DMS 日常管理系统 Daily Management System",
+   "url": "/archive/knowledge/terminology/?term=DMS#term-dms",
+   "category": "制造术语"
+  },
+  {
+   "title": "KPI 关键绩效指标 Key Performance Indicator",
+   "url": "/archive/knowledge/terminology/?term=KPI#term-kpi",
+   "category": "制造术语"
+  },
+  {
+   "title": "BASELINE 基线／基线数据 Baseline / Baseline Data",
+   "url": "/archive/knowledge/terminology/?term=BASELINE#term-baseline",
+   "category": "制造术语"
+  },
+  {
+   "title": "Kaizen 持续改善 Continuous Improvement",
+   "url": "/archive/knowledge/terminology/?term=Kaizen#term-kaizen",
+   "category": "制造术语"
+  },
+  {
+   "title": "5S 整理、整顿、清扫、清洁、素养 Sort-Set in Order-Shine-Standardize-Sustain",
+   "url": "/archive/knowledge/terminology/?term=5S#term-5s",
+   "category": "制造术语"
+  },
+  {
+   "title": "6S 5S加安全 5S + Safety",
+   "url": "/archive/knowledge/terminology/?term=6S#term-6s",
+   "category": "制造术语"
+  },
+  {
+   "title": "7S 5S加安全与节约 5S + Safety + Saving",
+   "url": "/archive/knowledge/terminology/?term=7S#term-7s",
+   "category": "制造术语"
+  },
+  {
+   "title": "8S 整理、整顿、清扫、清洁、素养、安全、节约、学习 5S + Safety + Saving + Study",
+   "url": "/archive/knowledge/terminology/?term=8S#term-8s",
+   "category": "制造术语"
+  },
+  {
+   "title": "TQM 全面质量管理 Total Quality Management",
+   "url": "/archive/knowledge/terminology/?term=TQM#term-tqm",
+   "category": "制造术语"
+  },
+  {
+   "title": "QCC 品管圈／质量控制小组 Quality Control Circle",
+   "url": "/archive/knowledge/terminology/?term=QCC#term-qcc",
+   "category": "制造术语"
+  },
+  {
+   "title": "CBA 成本效益分析 Cost-Benefit Analysis",
+   "url": "/archive/knowledge/terminology/?term=CBA#term-cba",
+   "category": "制造术语"
+  },
+  {
+   "title": "ROI 投资回报率 Return on Investment",
+   "url": "/archive/knowledge/terminology/?term=ROI#term-roi",
+   "category": "制造术语"
+  },
+  {
+   "title": "Payback Period 投资回收期 Investment Payback Period",
+   "url": "/archive/knowledge/terminology/?term=Payback%20Period#term-payback-period",
+   "category": "制造术语"
+  },
+  {
+   "title": "SMART 具体、可衡量、可实现、相关、有时限的目标原则 Specific / Measurable / Achievable / Relevant / Time-bound",
+   "url": "/archive/knowledge/terminology/?term=SMART#term-smart",
+   "category": "制造术语"
+  },
+  {
+   "title": "RACI 执行、负责、协商、知会责任矩阵 Responsible / Accountable / Consulted / Informed",
+   "url": "/archive/knowledge/terminology/?term=RACI#term-raci",
+   "category": "制造术语"
+  },
+  {
+   "title": "OWNER 主理人／业务、流程与项目责任人 Owner / Process Owner / Project Owner",
+   "url": "/archive/knowledge/terminology/?term=OWNER#term-owner",
+   "category": "制造术语"
+  },
+  {
+   "title": "Ceiling 天花板／上限 Ceiling / Upper Limit",
+   "url": "/archive/knowledge/terminology/?term=Ceiling#term-ceiling",
+   "category": "制造术语"
+  },
+  {
+   "title": "PDF 便携式文档格式 Portable Document Format",
+   "url": "/archive/knowledge/terminology/?term=PDF#term-pdf",
+   "category": "制造术语"
+  },
+  {
+   "title": "PPT/PPTX 演示文稿／培训课件格式 PowerPoint Presentation",
+   "url": "/archive/knowledge/terminology/?term=PPT%2FPPTX#term-ppt-pptx",
+   "category": "制造术语"
+  },
+  {
+   "title": "Excel/XLSX 电子表格／工作簿格式 Microsoft Excel Workbook",
+   "url": "/archive/knowledge/terminology/?term=Excel%2FXLSX#term-excel-xlsx",
+   "category": "制造术语"
+  },
+  {
+   "title": "IE 工业工程 Industrial Engineering",
+   "url": "/archive/knowledge/terminology/?term=IE#term-ie",
+   "category": "制造术语"
+  },
+  {
+   "title": "PE 工艺工程 Process Engineering",
+   "url": "/archive/knowledge/terminology/?term=PE#term-pe",
+   "category": "制造术语"
+  },
+  {
+   "title": "TE 测试工程 Test Engineering",
+   "url": "/archive/knowledge/terminology/?term=TE#term-te",
+   "category": "制造术语"
+  },
+  {
+   "title": "ME 制造工程 Manufacturing Engineering",
+   "url": "/archive/knowledge/terminology/?term=ME#term-me",
+   "category": "制造术语"
+  },
+  {
+   "title": "NPI 新产品导入 New Product Introduction",
+   "url": "/archive/knowledge/terminology/?term=NPI#term-npi",
+   "category": "制造术语"
+  },
+  {
+   "title": "PMC 生产与物料控制 Production and Material Control",
+   "url": "/archive/knowledge/terminology/?term=PMC#term-pmc",
+   "category": "制造术语"
+  },
+  {
+   "title": "R&D 研究与开发 Research and Development",
+   "url": "/archive/knowledge/terminology/?term=R%26D#term-r-d",
+   "category": "制造术语"
+  },
+  {
+   "title": "QA 质量保证 Quality Assurance",
+   "url": "/archive/knowledge/terminology/?term=QA#term-qa",
+   "category": "制造术语"
+  },
+  {
+   "title": "QC 质量控制 Quality Control",
+   "url": "/archive/knowledge/terminology/?term=QC#term-qc",
+   "category": "制造术语"
+  },
+  {
+   "title": "QE 质量工程 Quality Engineering",
+   "url": "/archive/knowledge/terminology/?term=QE#term-qe",
+   "category": "制造术语"
+  },
+  {
+   "title": "SQE 供应商质量工程 Supplier Quality Engineering",
+   "url": "/archive/knowledge/terminology/?term=SQE#term-sqe",
+   "category": "制造术语"
+  },
+  {
+   "title": "DQE 设计质量工程 Design Quality Engineering",
+   "url": "/archive/knowledge/terminology/?term=DQE#term-dqe",
+   "category": "制造术语"
+  },
+  {
+   "title": "PQE 过程质量工程 Process Quality Engineering",
+   "url": "/archive/knowledge/terminology/?term=PQE#term-pqe",
+   "category": "制造术语"
+  },
+  {
+   "title": "PM 项目管理／项目经理 Project Management / Project Manager",
+   "url": "/archive/knowledge/terminology/?term=PM#term-pm",
+   "category": "制造术语"
+  },
+  {
+   "title": "WBS 工作分解结构 Work Breakdown Structure",
+   "url": "/archive/knowledge/terminology/?term=WBS#term-wbs",
+   "category": "制造术语"
+  },
+  {
+   "title": "RAID 风险、假设、问题与依赖台账 Risks / Assumptions / Issues / Dependencies",
+   "url": "/archive/knowledge/terminology/?term=RAID#term-raid",
+   "category": "制造术语"
+  },
+  {
+   "title": "QCD 质量、成本与交付 Quality / Cost / Delivery",
+   "url": "/archive/knowledge/terminology/?term=QCD#term-qcd",
+   "category": "制造术语"
+  },
+  {
+   "title": "DV 设计验证 Design Verification",
+   "url": "/archive/knowledge/terminology/?term=DV#term-dv",
+   "category": "制造术语"
+  },
+  {
+   "title": "PV 过程／产品确认 Process / Product Validation",
+   "url": "/archive/knowledge/terminology/?term=PV#term-pv",
+   "category": "制造术语"
+  },
+  {
+   "title": "Gate 项目阶段门 Project Phase Gate",
+   "url": "/archive/knowledge/terminology/?term=Gate#term-gate",
+   "category": "制造术语"
+  },
+  {
+   "title": "PMO 项目管理办公室／项目管理组织 Project Management Office",
+   "url": "/archive/knowledge/terminology/?term=PMO#term-pmo",
+   "category": "制造术语"
+  },
+  {
+   "title": "多能工 多能工 Multi-Skilled Worker",
+   "url": "/archive/knowledge/terminology/?term=%E5%A4%9A%E8%83%BD%E5%B7%A5#term-%E5%A4%9A%E8%83%BD%E5%B7%A5",
+   "category": "制造术语"
+  },
+  {
+   "title": "少人化 少人化 Shojinka",
+   "url": "/archive/knowledge/terminology/?term=%E5%B0%91%E4%BA%BA%E5%8C%96#term-%E5%B0%91%E4%BA%BA%E5%8C%96",
+   "category": "制造术语"
+  },
+  {
+   "title": "PDCA 计划—执行—检查—处置 Plan-Do-Check-Act",
+   "url": "/archive/knowledge/terminology/?term=PDCA#term-pdca",
+   "category": "制造术语"
+  },
+  {
+   "title": "A3 A3问题解决／A3报告 A3 Problem Solving / A3 Report",
+   "url": "/archive/knowledge/terminology/?term=A3#term-a3",
+   "category": "制造术语"
+  },
+  {
+   "title": "VSM 价值流图析 Value Stream Mapping",
+   "url": "/archive/knowledge/terminology/?term=VSM#term-vsm",
+   "category": "制造术语"
+  },
+  {
+   "title": "CT 循环时间／工序周期 Cycle Time",
+   "url": "/archive/knowledge/terminology/?term=CT#term-ct",
+   "category": "制造术语"
+  },
+  {
+   "title": "C/O 换型／换模时间 Changeover Time",
+   "url": "/archive/knowledge/terminology/?term=C%2FO#term-c-o",
+   "category": "制造术语"
+  },
+  {
+   "title": "TT 客户需求节拍 Takt Time",
+   "url": "/archive/knowledge/terminology/?term=TT#term-tt",
+   "category": "制造术语"
+  },
+  {
+   "title": "LT 前置时间／交付周期 Lead Time",
+   "url": "/archive/knowledge/terminology/?term=LT#term-lt",
+   "category": "制造术语"
+  },
+  {
+   "title": "DLT 交付前置时间 Delivery Lead Time",
+   "url": "/archive/knowledge/terminology/?term=DLT#term-dlt",
+   "category": "制造术语"
+  },
+  {
+   "title": "VAT 增值时间 Value-Added Time",
+   "url": "/archive/knowledge/terminology/?term=VAT#term-vat",
+   "category": "制造术语"
+  },
+  {
+   "title": "VAR 增值比率 Value-Added Ratio",
+   "url": "/archive/knowledge/terminology/?term=VAR#term-var",
+   "category": "制造术语"
+  },
+  {
+   "title": "PCE 流程周期效率 Process Cycle Efficiency",
+   "url": "/archive/knowledge/terminology/?term=PCE#term-pce",
+   "category": "制造术语"
+  },
+  {
+   "title": "WIP 在制品 Work in Process",
+   "url": "/archive/knowledge/terminology/?term=WIP#term-wip",
+   "category": "制造术语"
+  },
+  {
+   "title": "Inventory Turnover 库存周转率 Inventory Turnover Ratio",
+   "url": "/archive/knowledge/terminology/?term=Inventory%20Turnover#term-inventory-turnover",
+   "category": "制造术语"
+  },
+  {
+   "title": "FIFO 先进先出 First In, First Out",
+   "url": "/archive/knowledge/terminology/?term=FIFO#term-fifo",
+   "category": "制造术语"
+  },
+  {
+   "title": "OEE 设备综合效率 Overall Equipment Effectiveness",
+   "url": "/archive/knowledge/terminology/?term=OEE#term-oee",
+   "category": "制造术语"
+  },
+  {
+   "title": "UPPH 人均小时产出／单位人工小时产量 Units Per Person Hour",
+   "url": "/archive/knowledge/terminology/?term=UPPH#term-upph",
+   "category": "制造术语"
+  },
+  {
+   "title": "PPH 每小时件数／每小时产量（按件计） Parts Per Hour / Pieces Per Hour",
+   "url": "/archive/knowledge/terminology/?term=PPH#term-pph",
+   "category": "制造术语"
+  },
+  {
+   "title": "SMED 快速换型／快速换模 Single-Minute Exchange of Die",
+   "url": "/archive/knowledge/terminology/?term=SMED#term-smed",
+   "category": "制造术语"
+  },
+  {
+   "title": "TPM 全员生产维护 Total Productive Maintenance",
+   "url": "/archive/knowledge/terminology/?term=TPM#term-tpm",
+   "category": "制造术语"
+  },
+  {
+   "title": "ECRS 取消—合并—重排—简化 Eliminate-Combine-Rearrange-Simplify",
+   "url": "/archive/knowledge/terminology/?term=ECRS#term-ecrs",
+   "category": "制造术语"
+  },
+  {
+   "title": "FPY 一次通过率／直通率 First Pass Yield",
+   "url": "/archive/knowledge/terminology/?term=FPY#term-fpy",
+   "category": "制造术语"
+  },
+  {
+   "title": "Muda 浪费 Waste",
+   "url": "/archive/knowledge/terminology/?term=Muda#term-muda",
+   "category": "制造术语"
+  },
+  {
+   "title": "Mura 不均衡 Unevenness",
+   "url": "/archive/knowledge/terminology/?term=Mura#term-mura",
+   "category": "制造术语"
+  },
+  {
+   "title": "Muri 过载 Overburden",
+   "url": "/archive/knowledge/terminology/?term=Muri#term-muri",
+   "category": "制造术语"
+  },
+  {
+   "title": "JIT 准时化生产 Just in Time",
+   "url": "/archive/knowledge/terminology/?term=JIT#term-jit",
+   "category": "制造术语"
+  },
+  {
+   "title": "Jidoka 自働化／带人字旁的自动化 Autonomation",
+   "url": "/archive/knowledge/terminology/?term=Jidoka#term-jidoka",
+   "category": "制造术语"
+  },
+  {
+   "title": "Kanban 看板拉动 Kanban",
+   "url": "/archive/knowledge/terminology/?term=Kanban#term-kanban",
+   "category": "制造术语"
+  },
+  {
+   "title": "Pull System 拉动式生产 Pull Production System",
+   "url": "/archive/knowledge/terminology/?term=Pull%20System#term-pull-system",
+   "category": "制造术语"
+  },
+  {
+   "title": "Heijunka 生产均衡化 Production Leveling",
+   "url": "/archive/knowledge/terminology/?term=Heijunka#term-heijunka",
+   "category": "制造术语"
+  },
+  {
+   "title": "Andon 安灯／异常呼叫系统 Andon System",
+   "url": "/archive/knowledge/terminology/?term=Andon#term-andon",
+   "category": "制造术语"
+  },
+  {
+   "title": "One-piece Flow 单件流 One-Piece Flow",
+   "url": "/archive/knowledge/terminology/?term=One-piece%20Flow#term-one-piece-flow",
+   "category": "制造术语"
+  },
+  {
+   "title": "Standard Work 标准作业 Standardized Work",
+   "url": "/archive/knowledge/terminology/?term=Standard%20Work#term-standard-work",
+   "category": "制造术语"
+  },
+  {
+   "title": "Yamazumi 山积图／工序负荷图 Yamazumi Chart",
+   "url": "/archive/knowledge/terminology/?term=Yamazumi#term-yamazumi",
+   "category": "制造术语"
+  },
+  {
+   "title": "Line Balancing 生产线平衡 Production Line Balancing",
+   "url": "/archive/knowledge/terminology/?term=Line%20Balancing#term-line-balancing",
+   "category": "制造术语"
+  },
+  {
+   "title": "Bottleneck 瓶颈工序 Bottleneck Process",
+   "url": "/archive/knowledge/terminology/?term=Bottleneck#term-bottleneck",
+   "category": "制造术语"
+  },
+  {
+   "title": "ST 标准工时 Standard Time",
+   "url": "/archive/knowledge/terminology/?term=ST#term-st",
+   "category": "制造术语"
+  },
+  {
+   "title": "UPH 每小时产出／单位小时产量 Units Per Hour",
+   "url": "/archive/knowledge/terminology/?term=UPH#term-uph",
+   "category": "制造术语"
+  },
+  {
+   "title": "OTD 准时交付率 On-Time Delivery",
+   "url": "/archive/knowledge/terminology/?term=OTD#term-otd",
+   "category": "制造术语"
+  },
+  {
+   "title": "OTIF 按时足量交付率 On Time In Full",
+   "url": "/archive/knowledge/terminology/?term=OTIF#term-otif",
+   "category": "制造术语"
+  },
+  {
+   "title": "PTS 预定动作时间系统 Predetermined Time System",
+   "url": "/archive/knowledge/terminology/?term=PTS#term-pts",
+   "category": "制造术语"
+  },
+  {
+   "title": "MOD 模特排时法／模特法 Modular Arrangement of Predetermined Time Standards",
+   "url": "/archive/knowledge/terminology/?term=MOD#term-mod",
+   "category": "制造术语"
+  },
+  {
+   "title": "七大浪费 七大浪费 Seven Wastes",
+   "url": "/archive/knowledge/terminology/?term=%E4%B8%83%E5%A4%A7%E6%B5%AA%E8%B4%B9#term-%E4%B8%83%E5%A4%A7%E6%B5%AA%E8%B4%B9",
+   "category": "制造术语"
+  },
+  {
+   "title": "线平衡率 线平衡率 Line Balancing Rate",
+   "url": "/archive/knowledge/terminology/?term=%E7%BA%BF%E5%B9%B3%E8%A1%A1%E7%8E%87#term-%E7%BA%BF%E5%B9%B3%E8%A1%A1%E7%8E%87",
+   "category": "制造术语"
+  },
+  {
+   "title": "稼动率 稼动率 Utilization Rate",
+   "url": "/archive/knowledge/terminology/?term=%E7%A8%BC%E5%8A%A8%E7%8E%87#term-%E7%A8%BC%E5%8A%A8%E7%8E%87",
+   "category": "制造术语"
+  },
+  {
+   "title": "可动率 可动率 Availability Rate",
+   "url": "/archive/knowledge/terminology/?term=%E5%8F%AF%E5%8A%A8%E7%8E%87#term-%E5%8F%AF%E5%8A%A8%E7%8E%87",
+   "category": "制造术语"
+  },
+  {
+   "title": "DFM 面向可制造性设计 Design for Manufacturability",
+   "url": "/archive/knowledge/terminology/?term=DFM#term-dfm",
+   "category": "制造术语"
+  },
+  {
+   "title": "DFA 面向装配设计 Design for Assembly",
+   "url": "/archive/knowledge/terminology/?term=DFA#term-dfa",
+   "category": "制造术语"
+  },
+  {
+   "title": "DFX 面向全生命周期设计 Design for Excellence",
+   "url": "/archive/knowledge/terminology/?term=DFX#term-dfx",
+   "category": "制造术语"
+  },
+  {
+   "title": "CAD 计算机辅助设计 Computer-Aided Design",
+   "url": "/archive/knowledge/terminology/?term=CAD#term-cad",
+   "category": "制造术语"
+  },
+  {
+   "title": "ECR 工程变更申请 Engineering Change Request",
+   "url": "/archive/knowledge/terminology/?term=ECR#term-ecr",
+   "category": "制造术语"
+  },
+  {
+   "title": "ECN 工程变更通知 Engineering Change Notice",
+   "url": "/archive/knowledge/terminology/?term=ECN#term-ecn",
+   "category": "制造术语"
+  },
+  {
+   "title": "ECO 工程变更指令 Engineering Change Order",
+   "url": "/archive/knowledge/terminology/?term=ECO#term-eco",
+   "category": "制造术语"
+  },
+  {
+   "title": "EVT 工程验证测试 Engineering Validation Test",
+   "url": "/archive/knowledge/terminology/?term=EVT#term-evt",
+   "category": "制造术语"
+  },
+  {
+   "title": "DVT 设计验证测试 Design Validation Test",
+   "url": "/archive/knowledge/terminology/?term=DVT#term-dvt",
+   "category": "制造术语"
+  },
+  {
+   "title": "PVT 生产验证测试 Production Validation Test",
+   "url": "/archive/knowledge/terminology/?term=PVT#term-pvt",
+   "category": "制造术语"
+  },
+  {
+   "title": "MP 转量产／量产阶段 Mass Production",
+   "url": "/archive/knowledge/terminology/?term=MP#term-mp",
+   "category": "制造术语"
+  },
+  {
+   "title": "EBOM 工程物料清单 Engineering Bill of Materials",
+   "url": "/archive/knowledge/terminology/?term=EBOM#term-ebom",
+   "category": "制造术语"
+  },
+  {
+   "title": "MBOM 制造物料清单 Manufacturing Bill of Materials",
+   "url": "/archive/knowledge/terminology/?term=MBOM#term-mbom",
+   "category": "制造术语"
+  },
+  {
+   "title": "Routing 工艺路线 Manufacturing Process Routing",
+   "url": "/archive/knowledge/terminology/?term=Routing#term-routing",
+   "category": "制造术语"
+  },
+  {
+   "title": "CSR 顾客特殊要求 Customer-Specific Requirements",
+   "url": "/archive/knowledge/terminology/?term=CSR#term-csr",
+   "category": "制造术语"
+  },
+  {
+   "title": "URS 用户需求规格说明 User Requirement Specification",
+   "url": "/archive/knowledge/terminology/?term=URS#term-urs",
+   "category": "制造术语"
+  },
+  {
+   "title": "FAT 工厂验收测试 Factory Acceptance Test",
+   "url": "/archive/knowledge/terminology/?term=FAT#term-fat",
+   "category": "制造术语"
+  },
+  {
+   "title": "SAT 现场验收测试 Site Acceptance Test",
+   "url": "/archive/knowledge/terminology/?term=SAT#term-sat",
+   "category": "制造术语"
+  },
+  {
+   "title": "EOL 线末／终线测试 End of Line",
+   "url": "/archive/knowledge/terminology/?term=EOL#term-eol",
+   "category": "制造术语"
+  },
+  {
+   "title": "MTM 方法时间测量 Methods Time Measurement",
+   "url": "/archive/knowledge/terminology/?term=MTM#term-mtm",
+   "category": "制造术语"
+  },
+  {
+   "title": "MOST MOST Maynard Operation Sequence Technique",
+   "url": "/archive/knowledge/terminology/?term=MOST#term-most",
+   "category": "制造术语"
+  },
+  {
+   "title": "宽放率 宽放率 Allowance Rate",
+   "url": "/archive/knowledge/terminology/?term=%E5%AE%BD%E6%94%BE%E7%8E%87#term-%E5%AE%BD%E6%94%BE%E7%8E%87",
+   "category": "制造术语"
+  },
+  {
+   "title": "DBOM 设计物料清单 Design Bill of Material",
+   "url": "/archive/knowledge/terminology/?term=DBOM#term-dbom",
+   "category": "制造术语"
+  },
+  {
+   "title": "IATF 16949 汽车行业质量管理体系标准 Automotive Quality Management System Standard",
+   "url": "/archive/knowledge/terminology/?term=IATF%2016949#term-iatf-16949",
+   "category": "制造术语"
+  },
+  {
+   "title": "APQP 产品质量先期策划 Advanced Product Quality Planning",
+   "url": "/archive/knowledge/terminology/?term=APQP#term-apqp",
+   "category": "制造术语"
+  },
+  {
+   "title": "FMEA 失效模式及后果分析 Failure Mode and Effects Analysis",
+   "url": "/archive/knowledge/terminology/?term=FMEA#term-fmea",
+   "category": "制造术语"
+  },
+  {
+   "title": "DFMEA 设计失效模式及后果分析 Design Failure Mode and Effects Analysis",
+   "url": "/archive/knowledge/terminology/?term=DFMEA#term-dfmea",
+   "category": "制造术语"
+  },
+  {
+   "title": "EXCELLENT_EXECUTION 卓越执行力 Excellent Execution",
+   "url": "/archive/knowledge/terminology/?term=EXCELLENT_EXECUTION#term-excellent-execution",
+   "category": "制造术语"
+  },
+  {
+   "title": "PFMEA 过程失效模式及后果分析 Process Failure Mode and Effects Analysis",
+   "url": "/archive/knowledge/terminology/?term=PFMEA#term-pfmea",
+   "category": "制造术语"
+  },
+  {
+   "title": "CP 控制计划 Control Plan",
+   "url": "/archive/knowledge/terminology/?term=CP#term-cp",
+   "category": "制造术语"
+  },
+  {
+   "title": "MSA 测量系统分析 Measurement System Analysis",
+   "url": "/archive/knowledge/terminology/?term=MSA#term-msa",
+   "category": "制造术语"
+  },
+  {
+   "title": "SPC 统计过程控制 Statistical Process Control",
+   "url": "/archive/knowledge/terminology/?term=SPC#term-spc",
+   "category": "制造术语"
+  },
+  {
+   "title": "PPAP 生产件批准程序 Production Part Approval Process",
+   "url": "/archive/knowledge/terminology/?term=PPAP#term-ppap",
+   "category": "制造术语"
+  },
+  {
+   "title": "8D 八步问题解决法 Eight Disciplines Problem Solving",
+   "url": "/archive/knowledge/terminology/?term=8D#term-8d",
+   "category": "制造术语"
+  },
+  {
+   "title": "5M2E 人、机、料、法、测、环、能 Man / Machine / Material / Method / Measurement / Environment / Energy",
+   "url": "/archive/knowledge/terminology/?term=5M2E#term-5m2e",
+   "category": "制造术语"
+  },
+  {
+   "title": "5Why 五个为什么 Five Whys",
+   "url": "/archive/knowledge/terminology/?term=5Why#term-5why",
+   "category": "制造术语"
+  },
+  {
+   "title": "5W2H 执行计划七问（怎么做＋投入产出） What？ Why？ Who？ When？ Where？ How do？ How much？",
+   "url": "/archive/knowledge/terminology/?term=5W2H#term-5w2h",
+   "category": "制造术语"
+  },
+  {
+   "title": "Pareto 柏拉图／二八分析 Pareto Analysis",
+   "url": "/archive/knowledge/terminology/?term=Pareto#term-pareto",
+   "category": "制造术语"
+  },
+  {
+   "title": "Poka-Yoke 防错／防呆 Mistake Proofing",
+   "url": "/archive/knowledge/terminology/?term=Poka-Yoke#term-poka-yoke",
+   "category": "制造术语"
+  },
+  {
+   "title": "AQL 接收质量限 Acceptance Quality Limit",
+   "url": "/archive/knowledge/terminology/?term=AQL#term-aql",
+   "category": "制造术语"
+  },
+  {
+   "title": "Ac/Re 接收数／拒收数 Acceptance / Rejection Number",
+   "url": "/archive/knowledge/terminology/?term=Ac%2FRe#term-ac-re",
+   "category": "制造术语"
+  },
+  {
+   "title": "GB/T 2828 计数抽样检验国家标准系列 Sampling Procedures for Inspection by Attributes",
+   "url": "/archive/knowledge/terminology/?term=GB%2FT%202828#term-gb-t-2828",
+   "category": "制造术语"
+  },
+  {
+   "title": "CTQ 关键质量特性 Critical to Quality",
+   "url": "/archive/knowledge/terminology/?term=CTQ#term-ctq",
+   "category": "制造术语"
+  },
+  {
+   "title": "DOE 试验设计 Design of Experiments",
+   "url": "/archive/knowledge/terminology/?term=DOE#term-doe",
+   "category": "制造术语"
+  },
+  {
+   "title": "RPN 风险优先数 Risk Priority Number",
+   "url": "/archive/knowledge/terminology/?term=RPN#term-rpn",
+   "category": "制造术语"
+  },
+  {
+   "title": "AP 措施优先级 Action Priority",
+   "url": "/archive/knowledge/terminology/?term=AP#term-ap",
+   "category": "制造术语"
+  },
+  {
+   "title": "GR&R 量具重复性与再现性 Gage Repeatability and Reproducibility",
+   "url": "/archive/knowledge/terminology/?term=GR%26R#term-gr-r",
+   "category": "制造术语"
+  },
+  {
+   "title": "Cp/Cpk 过程能力／过程能力指数 Process Capability / Process Capability Index",
+   "url": "/archive/knowledge/terminology/?term=Cp%2FCpk#term-cp-cpk",
+   "category": "制造术语"
+  },
+  {
+   "title": "Pp/Ppk 过程绩效指数 Process Performance / Process Performance Index",
+   "url": "/archive/knowledge/terminology/?term=Pp%2FPpk#term-pp-ppk",
+   "category": "制造术语"
+  },
+  {
+   "title": "CAPA 纠正与预防措施 Corrective and Preventive Action",
+   "url": "/archive/knowledge/terminology/?term=CAPA#term-capa",
+   "category": "制造术语"
+  },
+  {
+   "title": "NCR 不符合报告 Nonconformance Report",
+   "url": "/archive/knowledge/terminology/?term=NCR#term-ncr",
+   "category": "制造术语"
+  },
+  {
+   "title": "MRB 材料评审委员会 Material Review Board",
+   "url": "/archive/knowledge/terminology/?term=MRB#term-mrb",
+   "category": "制造术语"
+  },
+  {
+   "title": "IQC 来料质量控制／来料检验 Incoming Quality Control",
+   "url": "/archive/knowledge/terminology/?term=IQC#term-iqc",
+   "category": "制造术语"
+  },
+  {
+   "title": "IPQC 制程质量控制／过程检验 In-Process Quality Control",
+   "url": "/archive/knowledge/terminology/?term=IPQC#term-ipqc",
+   "category": "制造术语"
+  },
+  {
+   "title": "FQC 最终质量控制／成品终检 Final Quality Control",
+   "url": "/archive/knowledge/terminology/?term=FQC#term-fqc",
+   "category": "制造术语"
+  },
+  {
+   "title": "OQC 出货质量控制／出货检验 Outgoing Quality Control",
+   "url": "/archive/knowledge/terminology/?term=OQC#term-oqc",
+   "category": "制造术语"
+  },
+  {
+   "title": "FAI 首件检验 First Article Inspection",
+   "url": "/archive/knowledge/terminology/?term=FAI#term-fai",
+   "category": "制造术语"
+  },
+  {
+   "title": "品质三检 首检、中检、终检 First / In-process / Final Inspection",
+   "url": "/archive/knowledge/terminology/?term=%E5%93%81%E8%B4%A8%E4%B8%89%E6%A3%80#term-term-144",
+   "category": "制造术语"
+  },
+  {
+   "title": "PPM 百万分率／百万分之不良数 Parts Per Million",
+   "url": "/archive/knowledge/terminology/?term=PPM#term-ppm",
+   "category": "制造术语"
+  },
+  {
+   "title": "DPPM 百万分之不良品数 Defective Parts Per Million",
+   "url": "/archive/knowledge/terminology/?term=DPPM#term-dppm",
+   "category": "制造术语"
+  },
+  {
+   "title": "COPQ 不良质量成本 Cost of Poor Quality",
+   "url": "/archive/knowledge/terminology/?term=COPQ#term-copq",
+   "category": "制造术语"
+  },
+  {
+   "title": "RCA 根本原因分析 Root Cause Analysis",
+   "url": "/archive/knowledge/terminology/?term=RCA#term-rca",
+   "category": "制造术语"
+  },
+  {
+   "title": "4M1E 4M1E Man, Machine, Material, Method, Environment",
+   "url": "/archive/knowledge/terminology/?term=4M1E#term-4m1e",
+   "category": "制造术语"
+  },
+  {
+   "title": "5M1E 5M1E 4M1E plus Measurement",
+   "url": "/archive/knowledge/terminology/?term=5M1E#term-5m1e",
+   "category": "制造术语"
+  },
+  {
+   "title": "QC七大手法 QC七大手法 Seven QC Tools",
+   "url": "/archive/knowledge/terminology/?term=QC%E4%B8%83%E5%A4%A7%E6%89%8B%E6%B3%95#term-qc%E4%B8%83%E5%A4%A7%E6%89%8B%E6%B3%95",
+   "category": "制造术语"
+  },
+  {
+   "title": "新QC七大手法 新QC七大手法 Seven New QC Tools",
+   "url": "/archive/knowledge/terminology/?term=%E6%96%B0QC%E4%B8%83%E5%A4%A7%E6%89%8B%E6%B3%95#term-%E6%96%B0qc%E4%B8%83%E5%A4%A7%E6%89%8B%E6%B3%95",
+   "category": "制造术语"
+  },
+  {
+   "title": "鱼骨图 鱼骨图 Fishbone Diagram",
+   "url": "/archive/knowledge/terminology/?term=%E9%B1%BC%E9%AA%A8%E5%9B%BE#term-%E9%B1%BC%E9%AA%A8%E5%9B%BE",
+   "category": "制造术语"
+  },
+  {
+   "title": "FTA 故障树分析 Fault Tree Analysis",
+   "url": "/archive/knowledge/terminology/?term=FTA#term-fta",
+   "category": "制造术语"
+  },
+  {
+   "title": "RTY 直通率 Rolled Throughput Yield",
+   "url": "/archive/knowledge/terminology/?term=RTY#term-rty",
+   "category": "制造术语"
+  },
+  {
+   "title": "S&OP 销售与运营计划 Sales and Operations Planning",
+   "url": "/archive/knowledge/terminology/?term=S%26OP#term-s-op",
+   "category": "制造术语"
+  },
+  {
+   "title": "MPS 主生产计划 Master Production Schedule",
+   "url": "/archive/knowledge/terminology/?term=MPS#term-mps",
+   "category": "制造术语"
+  },
+  {
+   "title": "RCCP 粗能力计划 Rough-Cut Capacity Planning",
+   "url": "/archive/knowledge/terminology/?term=RCCP#term-rccp",
+   "category": "制造术语"
+  },
+  {
+   "title": "CRP 能力需求计划 Capacity Requirements Planning",
+   "url": "/archive/knowledge/terminology/?term=CRP#term-crp",
+   "category": "制造术语"
+  },
+  {
+   "title": "ATP 可承诺量 Available to Promise",
+   "url": "/archive/knowledge/terminology/?term=ATP#term-atp",
+   "category": "制造术语"
+  },
+  {
+   "title": "CTP 可承诺能力 Capable to Promise",
+   "url": "/archive/knowledge/terminology/?term=CTP#term-ctp",
+   "category": "制造术语"
+  },
+  {
+   "title": "WMS 仓储管理系统 Warehouse Management System",
+   "url": "/archive/knowledge/terminology/?term=WMS#term-wms",
+   "category": "制造术语"
+  },
+  {
+   "title": "SCM 供应链管理 Supply Chain Management",
+   "url": "/archive/knowledge/terminology/?term=SCM#term-scm",
+   "category": "制造术语"
+  },
+  {
+   "title": "SKU 库存保有单位 Stock Keeping Unit",
+   "url": "/archive/knowledge/terminology/?term=SKU#term-sku",
+   "category": "制造术语"
+  },
+  {
+   "title": "MOQ 最小订购量 Minimum Order Quantity",
+   "url": "/archive/knowledge/terminology/?term=MOQ#term-moq",
+   "category": "制造术语"
+  },
+  {
+   "title": "EOQ 经济订购量 Economic Order Quantity",
+   "url": "/archive/knowledge/terminology/?term=EOQ#term-eoq",
+   "category": "制造术语"
+  },
+  {
+   "title": "ROP 再订货点 Reorder Point",
+   "url": "/archive/knowledge/terminology/?term=ROP#term-rop",
+   "category": "制造术语"
+  },
+  {
+   "title": "Safety Stock 安全库存 Safety Stock",
+   "url": "/archive/knowledge/terminology/?term=Safety%20Stock#term-safety-stock",
+   "category": "制造术语"
+  },
+  {
+   "title": "SO 销售订单 Sales Order",
+   "url": "/archive/knowledge/terminology/?term=SO#term-so",
+   "category": "制造术语"
+  },
+  {
+   "title": "MO/WO 生产订单／工单 Manufacturing / Work Order",
+   "url": "/archive/knowledge/terminology/?term=MO%2FWO#term-mo-wo",
+   "category": "制造术语"
+  },
+  {
+   "title": "Plan Attainment 生产计划达成率 Production Plan Attainment",
+   "url": "/archive/knowledge/terminology/?term=Plan%20Attainment#term-plan-attainment",
+   "category": "制造术语"
+  },
+  {
+   "title": "单元生产 单元生产 Cell Production",
+   "url": "/archive/knowledge/terminology/?term=%E5%8D%95%E5%85%83%E7%94%9F%E4%BA%A7#term-%E5%8D%95%E5%85%83%E7%94%9F%E4%BA%A7",
+   "category": "制造术语"
+  },
+  {
+   "title": "U型线 U型线 U-Shaped Line",
+   "url": "/archive/knowledge/terminology/?term=U%E5%9E%8B%E7%BA%BF#term-u%E5%9E%8B%E7%BA%BF",
+   "category": "制造术语"
+  },
+  {
+   "title": "TOC 约束理论 Theory of Constraints",
+   "url": "/archive/knowledge/terminology/?term=TOC#term-toc",
+   "category": "制造术语"
+  },
+  {
+   "title": "ABC分类 ABC分类 ABC Classification",
+   "url": "/archive/knowledge/terminology/?term=ABC%E5%88%86%E7%B1%BB#term-abc%E5%88%86%E7%B1%BB",
+   "category": "制造术语"
+  },
+  {
+   "title": "VMI 供应商管理库存 Vendor Managed Inventory",
+   "url": "/archive/knowledge/terminology/?term=VMI#term-vmi",
+   "category": "制造术语"
+  },
+  {
+   "title": "Milk Run 循环取货 Milk Run",
+   "url": "/archive/knowledge/terminology/?term=Milk%20Run#term-milk%20run",
+   "category": "制造术语"
+  },
+  {
+   "title": "ERP 企业资源计划 Enterprise Resource Planning",
+   "url": "/archive/knowledge/terminology/?term=ERP#term-erp",
+   "category": "制造术语"
+  },
+  {
+   "title": "MES 制造执行系统 Manufacturing Execution System",
+   "url": "/archive/knowledge/terminology/?term=MES#term-mes",
+   "category": "制造术语"
+  },
+  {
+   "title": "APS 高级计划与排程 Advanced Planning and Scheduling",
+   "url": "/archive/knowledge/terminology/?term=APS#term-aps",
+   "category": "制造术语"
+  },
+  {
+   "title": "MRP 物料需求计划 Material Requirements Planning",
+   "url": "/archive/knowledge/terminology/?term=MRP#term-mrp",
+   "category": "制造术语"
+  },
+  {
+   "title": "QMS 质量管理系统 Quality Management System",
+   "url": "/archive/knowledge/terminology/?term=QMS#term-qms",
+   "category": "制造术语"
+  },
+  {
+   "title": "PLM 产品生命周期管理 Product Lifecycle Management",
+   "url": "/archive/knowledge/terminology/?term=PLM#term-plm",
+   "category": "制造术语"
+  },
+  {
+   "title": "IoT 物联网 Internet of Things",
+   "url": "/archive/knowledge/terminology/?term=IoT#term-iot",
+   "category": "制造术语"
+  },
+  {
+   "title": "BI 商业智能／经营分析 Business Intelligence",
+   "url": "/archive/knowledge/terminology/?term=BI#term-bi",
+   "category": "制造术语"
+  },
+  {
+   "title": "AGV 自动导引运输车 Automated Guided Vehicle",
+   "url": "/archive/knowledge/terminology/?term=AGV#term-agv",
+   "category": "制造术语"
+  },
+  {
+   "title": "AMR 自主移动机器人 Autonomous Mobile Robot",
+   "url": "/archive/knowledge/terminology/?term=AMR#term-amr",
+   "category": "制造术语"
+  },
+  {
+   "title": "PLC 可编程逻辑控制器 Programmable Logic Controller",
+   "url": "/archive/knowledge/terminology/?term=PLC#term-plc",
+   "category": "制造术语"
+  },
+  {
+   "title": "HMI 人机界面 Human-Machine Interface",
+   "url": "/archive/knowledge/terminology/?term=HMI#term-hmi",
+   "category": "制造术语"
+  },
+  {
+   "title": "SCADA 监控与数据采集系统 Supervisory Control and Data Acquisition",
+   "url": "/archive/knowledge/terminology/?term=SCADA#term-scada",
+   "category": "制造术语"
+  },
+  {
+   "title": "PCBA 印制电路板组件 Printed Circuit Board Assembly",
+   "url": "/archive/knowledge/terminology/?term=PCBA#term-pcba",
+   "category": "制造术语"
+  },
+  {
+   "title": "SMT 表面贴装技术 Surface Mount Technology",
+   "url": "/archive/knowledge/terminology/?term=SMT#term-smt",
+   "category": "制造术语"
+  },
+  {
+   "title": "DIP 双列直插／插件工艺 Dual In-line Package / Through-hole Process",
+   "url": "/archive/knowledge/terminology/?term=DIP#term-dip",
+   "category": "制造术语"
+  },
+  {
+   "title": "SOP 标准作业程序 Standard Operating Procedure",
+   "url": "/archive/knowledge/terminology/?term=SOP#term-sop",
+   "category": "制造术语"
+  },
+  {
+   "title": "SWI 标准作业指导书 Standard Work Instruction",
+   "url": "/archive/knowledge/terminology/?term=SWI#term-swi",
+   "category": "制造术语"
+  },
+  {
+   "title": "BOM 物料清单 Bill of Materials",
+   "url": "/archive/knowledge/terminology/?term=BOM#term-bom",
+   "category": "制造术语"
+  },
+  {
+   "title": "EHS 环境、健康与安全 Environment, Health and Safety",
+   "url": "/archive/knowledge/terminology/?term=EHS#term-ehs",
+   "category": "制造术语"
+  },
+  {
+   "title": "ESD 静电放电／防静电管理 Electrostatic Discharge",
+   "url": "/archive/knowledge/terminology/?term=ESD#term-esd",
+   "category": "制造术语"
+  },
+  {
+   "title": "PCB 印制电路板 Printed Circuit Board",
+   "url": "/archive/knowledge/terminology/?term=PCB#term-pcb",
+   "category": "制造术语"
+  },
+  {
+   "title": "SPI 锡膏检测 Solder Paste Inspection",
+   "url": "/archive/knowledge/terminology/?term=SPI#term-spi",
+   "category": "制造术语"
+  },
+  {
+   "title": "AOI 自动光学检测 Automated Optical Inspection",
+   "url": "/archive/knowledge/terminology/?term=AOI#term-aoi",
+   "category": "制造术语"
+  },
+  {
+   "title": "ICT 在线电路测试 In-Circuit Test",
+   "url": "/archive/knowledge/terminology/?term=ICT#term-ict",
+   "category": "制造术语"
+  },
+  {
+   "title": "FCT 功能测试 Functional Circuit Test",
+   "url": "/archive/knowledge/terminology/?term=FCT#term-fct",
+   "category": "制造术语"
+  },
+  {
+   "title": "IPC-A-610 电子组件可接受性标准 Acceptability of Electronic Assemblies",
+   "url": "/archive/knowledge/terminology/?term=IPC-A-610#term-ipc-a-610",
+   "category": "制造术语"
+  },
+  {
+   "title": "CNC 计算机数字控制 Computer Numerical Control",
+   "url": "/archive/knowledge/terminology/?term=CNC#term-cnc",
+   "category": "制造术语"
+  },
+  {
+   "title": "三定 三定 Fixed Location, Quantity and Container",
+   "url": "/archive/knowledge/terminology/?term=%E4%B8%89%E5%AE%9A#term-%E4%B8%89%E5%AE%9A",
+   "category": "制造术语"
+  },
+  {
+   "title": "六定 六定 Six Fixed Standards",
+   "url": "/archive/knowledge/terminology/?term=%E5%85%AD%E5%AE%9A#term-%E5%85%AD%E5%AE%9A",
+   "category": "制造术语"
+  },
+  {
+   "title": "三现主义 三现主义 Genba, Genbutsu, Genjitsu",
+   "url": "/archive/knowledge/terminology/?term=%E4%B8%89%E7%8E%B0%E4%B8%BB%E4%B9%89#term-%E4%B8%89%E7%8E%B0%E4%B8%BB%E4%B9%89",
+   "category": "制造术语"
+  },
+  {
+   "title": "三直三现 三直三现 Directly to the Scene",
+   "url": "/archive/knowledge/terminology/?term=%E4%B8%89%E7%9B%B4%E4%B8%89%E7%8E%B0#term-%E4%B8%89%E7%9B%B4%E4%B8%89%E7%8E%B0",
+   "category": "制造术语"
+  },
+  {
+   "title": "定置管理 定置管理 Fixed Position Management",
+   "url": "/archive/knowledge/terminology/?term=%E5%AE%9A%E7%BD%AE%E7%AE%A1%E7%90%86#term-%E5%AE%9A%E7%BD%AE%E7%AE%A1%E7%90%86",
+   "category": "制造术语"
+  },
+  {
+   "title": "形迹管理 形迹管理 Shadow Board Management",
+   "url": "/archive/knowledge/terminology/?term=%E5%BD%A2%E8%BF%B9%E7%AE%A1%E7%90%86#term-%E5%BD%A2%E8%BF%B9%E7%AE%A1%E7%90%86",
+   "category": "制造术语"
+  },
+  {
+   "title": "红牌作战 红牌作战 Red Tag Campaign",
+   "url": "/archive/knowledge/terminology/?term=%E7%BA%A2%E7%89%8C%E4%BD%9C%E6%88%98#term-%E7%BA%A2%E7%89%8C%E4%BD%9C%E6%88%98",
+   "category": "制造术语"
+  },
+  {
+   "title": "目视管理 目视管理 Visual Management",
+   "url": "/archive/knowledge/terminology/?term=%E7%9B%AE%E8%A7%86%E7%AE%A1%E7%90%86#term-%E7%9B%AE%E8%A7%86%E7%AE%A1%E7%90%86",
+   "category": "制造术语"
+  },
+  {
+   "title": "标准作业三票 标准作业三票 Three Standard Work Sheets",
+   "url": "/archive/knowledge/terminology/?term=%E6%A0%87%E5%87%86%E4%BD%9C%E4%B8%9A%E4%B8%89%E7%A5%A8#term-%E6%A0%87%E5%87%86%E4%BD%9C%E4%B8%9A%E4%B8%89%E7%A5%A8",
+   "category": "制造术语"
+  },
+  {
+   "title": "WI 作业指导书 Work Instruction",
+   "url": "/archive/knowledge/terminology/?term=WI#term-wi",
+   "category": "制造术语"
+  },
+  {
+   "title": "MTBF 平均故障间隔时间 Mean Time Between Failures",
+   "url": "/archive/knowledge/terminology/?term=MTBF#term-mtbf",
+   "category": "制造术语"
+  },
+  {
+   "title": "MTTR 平均修复时间 Mean Time To Repair",
+   "url": "/archive/knowledge/terminology/?term=MTTR#term-mttr",
+   "category": "制造术语"
+  },
+  {
+   "title": "Sponsor 项目发起人／项目主责高层 Project Sponsor",
+   "url": "/archive/knowledge/terminology/?term=Sponsor#term-sponsor",
+   "category": "制造术语"
+  },
+  {
+   "title": "DFMA 面向制造与装配的设计 Design for Manufacturability and Assembly",
+   "url": "/archive/knowledge/terminology/?term=DFMA#term-dfma",
+   "category": "制造术语"
+  },
+  {
+   "title": "VA 价值分析 Value Analysis",
+   "url": "/archive/knowledge/terminology/?term=VA#term-va",
+   "category": "制造术语"
+  },
+  {
+   "title": "VE 价值工程 Value Engineering",
+   "url": "/archive/knowledge/terminology/?term=VE#term-ve",
+   "category": "制造术语"
+  },
+  {
+   "title": "BOM-OPT 物料清单优化 BOM Optimization",
+   "url": "/archive/knowledge/terminology/?term=BOM-OPT#term-bom-opt",
+   "category": "制造术语"
+  },
+  {
+   "title": "PART-STD 零部件标准化 Parts Standardization",
+   "url": "/archive/knowledge/terminology/?term=PART-STD#term-part-std",
+   "category": "制造术语"
+  },
+  {
+   "title": "FIXTURE 工装夹具设计 Fixture and Tooling Design",
+   "url": "/archive/knowledge/terminology/?term=FIXTURE#term-fixture",
+   "category": "制造术语"
+  },
+  {
+   "title": "AUTOMATION 自动化适配 Automation Adaptation",
+   "url": "/archive/knowledge/terminology/?term=AUTOMATION#term-automation",
+   "category": "制造术语"
+  },
+  {
+   "title": "RELIABILITY 可靠性验证 Reliability Verification",
+   "url": "/archive/knowledge/terminology/?term=RELIABILITY#term-reliability",
+   "category": "制造术语"
+  },
+  {
+   "title": "DESIGN-FEEDBACK 设计反馈 Design Feedback",
+   "url": "/archive/knowledge/terminology/?term=DESIGN-FEEDBACK#term-design-feedback",
+   "category": "制造术语"
+  },
+  {
+   "title": "DIGITALIZATION 数智化 Digitalization",
+   "url": "/archive/knowledge/terminology/?term=DIGITALIZATION#term-digitalization",
+   "category": "制造术语"
+  }
+ ]
 }

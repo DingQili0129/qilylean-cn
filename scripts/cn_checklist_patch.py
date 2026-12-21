@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 # v46 中国站：清公开AI入口文案（保留术语与AI页本身）、换中国站专属图、无专属视频则移除共享视频留海报、阻断门禁。
 # 用法：python3 scripts/cn_checklist_patch.py [root]  清理后校验，失败退出1阻断发布
-#       python3 scripts/cn_checklist_patch.py --check [root]  只校验，失败退出1
-import pathlib, re, sys
+#       python3 scripts/cn_checklist_patch.py --check [root]  只校验，按根目录 CNAME 区分国际站
+import hashlib, html, json, pathlib, re, sys
+from html.parser import HTMLParser
+from urllib.parse import parse_qs, unquote, urlsplit
 CHECK = '--check' in sys.argv
 ARGS = [a for a in sys.argv[1:] if a != '--check']
 ROOT = pathlib.Path(ARGS[0] if ARGS else '.')
@@ -179,7 +181,111 @@ def check():
         return 1
     print('CN-AI-EXCLUSIVE-GATE PASS v46: no public AI entry copy, CN exclusive image only, no shared video, terminology retained')
     return 0
+class HomeTags(HTMLParser):
+    """Inspect actual elements, ignoring inline CSS and JavaScript."""
+    def __init__(self):
+        super().__init__()
+        self.videos = []
+        self.nav = set()
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'video':
+            self.videos.append(attrs)
+        if tag == 'a' and attrs.get('href') and 'data-qily-nav-key' in attrs:
+            self.nav.add(attrs['data-qily-nav-key'])
+
+
+def check_com_terms(errors):
+    directory = '/archive/knowledge/terminology/'
+    terms = read(ROOT / directory.lstrip('/') / 'index.html')
+    cards = re.findall(r'<article\b[^>]*\bdata-term-card\b[^>]*>.*?</article>', terms, re.S | re.I)
+    targets = set()
+    for card in cards:
+        tag = card.split('>', 1)[0]
+        slug = re.search(r'\bdata-term-slug="([^"]+)"', tag)
+        code = re.search(r'class="term-code">([^<]+)<', card)
+        if not slug or not code or ' id="term-' + slug[1] + '"' not in tag:
+            errors.append('invalid terminology card id, slug or code')
+            continue
+        targets.add(('term-' + slug[1], html.unescape(code[1]).strip()))
+    if len(cards) != 239 or len({anchor for anchor, _ in targets}) != 239:
+        errors.append('expected 239 terminology cards with unique anchors')
+    if ('term-ai', 'AI') not in targets or '人工智能' not in terms:
+        errors.append('AI terminology must be retained')
+    try:
+        manifest = json.loads(read(ROOT / 'archive/content-manifest.json'))
+        linked = set()
+        for row in manifest['terms']:
+            url = urlsplit(row['url'])
+            query = parse_qs(url.query).get('term', [])
+            if url.scheme or url.netloc or url.path != directory or len(query) != 1:
+                errors.append('invalid terminology search URL: ' + row['url'])
+                continue
+            linked.add((unquote(url.fragment), query[0]))
+        if len(manifest['terms']) != 239 or linked != targets:
+            errors.append('search terms do not match all 239 card codes and anchors')
+        paths = {urlsplit(row['url']).path.rstrip('/') for row in manifest['items']}
+        if '/archive/ai' not in paths or paths & {'/archive/profile/ai', '/ai.html'}:
+            errors.append('search must retain AI knowledge and exclude chat entry')
+    except (ValueError, KeyError, TypeError) as exc:
+        errors.append('invalid content manifest: ' + str(exc))
+
+
+def check_com():
+    """Read-only GitHub Pages checks. The mainland release uses check() separately."""
+    errors = []
+    idx = read(ROOT / 'index.html')
+    home = HomeTags()
+    home.feed(idx)
+    home.close()
+    if not {'capabilities', 'trust', 'knowledge'} <= home.nav:
+        errors.append('index.html missing primary navigation links')
+    if any(image in idx for image in BANNED_IMAGES) or 'AI助手' in idx:
+        errors.append('index.html aircraft still image or AI promotion remains')
+    video = home.videos[0] if len(home.videos) == 1 else {}
+    if (not {'controls', 'playsinline'} <= video.keys() or 'poster' in video
+            or (video.get('src') or '').split('?')[0] != '/' + SHARED_VIDEO):
+        errors.append('index.html requires one inline international video with controls and no poster')
+    movie = ROOT / SHARED_VIDEO
+    # Pin the accepted 24-second film, not an empty placeholder or the China-site path.
+    expected = '46584cabe5821fdc604da4a1dccb9fd6ee2c01a190ab432c92c6cd3838e149cf'
+    if not movie.is_file() or hashlib.sha256(movie.read_bytes()).hexdigest() != expected:
+        errors.append('missing or unverified international film: ' + SHARED_VIDEO)
+    for p in ROOT.rglob('*'):
+        if '.git' in p.parts or p.suffix not in {'.html', '.js', '.json', '.css'}:
+            continue
+        rel = p.relative_to(ROOT).as_posix()
+        s = p.read_text(encoding='utf-8')
+        if any(token in s for token in (CN_IMG, '中国站飞机模型.png', 'QilyLean-CN-Flight', 'ICP备', '公网安备')):
+            errors.append(rel + ': China-only media or filing found')
+        if p.suffix != '.html':
+            continue
+        for footer in re.findall(r'<footer\b[^>]*>.*?</footer>', s, re.I | re.S):
+            if '中国站' in footer or 'qilylean.cn' in footer:
+                errors.append(rel + ': China-site footer link remains')
+        if rel not in EXEMPT_AI and (
+                re.search(r'<a\b[^>]*href=["\'][^"\']*/(?:archive/profile/ai/?|ai\.html)(?:[?#][^"\']*)?["\']', s, re.I)
+                or re.search(r'class=["\'][^"\']*qily-ai-entry', s, re.I)
+                or re.search(r'<(?:a|button)\b[^>]*>\s*(?:<[^>]+>\s*)?QilyLean AI\s*(?:</[^>]+>\s*)?</(?:a|button)>', s, re.I)):
+            errors.append(rel + ': public AI chat entry remains')
+    chat = read(ROOT / 'archive/profile/ai/index.html')
+    if 'class="chat"' not in chat or 'qilylean-ai.js' not in chat or not (ROOT / 'qilylean-ai.js').is_file():
+        errors.append('AI chat page and script must be retained')
+    check_com_terms(errors)
+    if errors:
+        print('COM-AI-EXCLUSIVE-GATE FAIL:', len(errors))
+        for error in errors[:20]:
+            print(' -', error)
+        return 1
+    print('COM-AI-EXCLUSIVE-GATE PASS: international film, footer, AI knowledge and 239 search targets')
+    return 0
+
+
 if __name__ == '__main__':
+    cname = ROOT / 'CNAME'
+    if CHECK and cname.is_file() and cname.read_bytes().strip() == b'qilylean.com':
+        sys.exit(check_com())
     if not CHECK:
         patch()
     sys.exit(check())

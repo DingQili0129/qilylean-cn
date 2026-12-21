@@ -72,6 +72,10 @@
   function cleanUrl(url) {
     try {
       var u = new URL(url, location.origin);
+      if (/^\/(?:archive\/profile\/ai(?:\/index\.html|\/)?|ai\.html)$/i.test(u.pathname)) return '';
+      if (u.pathname === '/archive/knowledge/terminology/' && u.searchParams.get('term') && /^#term-.+/.test(u.hash)) {
+        return u.pathname + '?term=' + encodeURIComponent(u.searchParams.get('term')) + u.hash;
+      }
       u.hash = '';
       u.search = '';
       return u.pathname;
@@ -81,13 +85,13 @@
   }
 
   function loadManifest() {
-    return fetch('/archive/content-manifest.json', { credentials: 'same-origin' }).then(function (response) {
+    return fetch('/archive/content-manifest.json?v=20261220-term1', { credentials: 'same-origin' }).then(function (response) {
       if (!response.ok) throw new Error('manifest ' + response.status);
       return response.json();
     }).then(function (data) {
-      var rows = Array.isArray(data.items) ? data.items : [];
+      var rows = (Array.isArray(data.items) ? data.items : []).concat(Array.isArray(data.terms) ? data.terms : []);
       return rows.filter(function (row) {
-        return row && typeof row.title === 'string' && typeof row.url === 'string' && sameOrigin(row.url);
+        return row && typeof row.title === 'string' && typeof row.url === 'string' && sameOrigin(row.url) && cleanUrl(row.url);
       }).map(function (row) {
         return { title: normalize(row.title), url: cleanUrl(row.url), category: normalize(row.category || '') };
       });
@@ -95,7 +99,7 @@
   }
 
   function loadSitemapUrls() {
-    return fetch('/sitemap.xml', {
+    return fetch('/sitemap.xml?v=20261220-term1', {
       credentials: 'same-origin',
       headers: { Accept: 'application/xml,text/xml;q=0.9,*/*;q=0.8' }
     }).then(function (response) {
@@ -145,7 +149,7 @@
   }
 
   function matchScore(row, terms) {
-    var hay = compact(row.title + ' ' + (row.category || '') + ' ' + row.url);
+    var hay = compact(row.title + ' ' + (row.category || '') + ' ' + (row.category === '制造术语' ? '' : row.url));
     for (var i = 0; i < terms.length; i++) {
       if (hay.indexOf(terms[i]) === -1) return -1;
     }
@@ -179,6 +183,8 @@
       matched.sort(function (a, b) { return b.score - a.score; });
       matched = matched.map(function (item) { return item.row; });
     }
+    var termCount = (terms.length ? matched : rows).filter(function(row){ return row.category === '制造术语'; }).length;
+    var note = termCount ? '，其中 ' + termCount + ' 项术语' : '';
     matched.slice(0, MAX_RESULTS).forEach(function (row) {
       var li = document.createElement('li');
       var link = document.createElement('a');
@@ -192,10 +198,10 @@
     } else if (!index) {
       status.textContent = '正在加载完整索引…';
     } else if (!terms.length) {
-      status.textContent = '已加载 ' + index.length + ' 项内容，输入关键词开始搜索。';
+      status.textContent = '已加载 ' + rows.length + ' 项内容' + note + '，输入关键词开始搜索。';
     } else {
       status.textContent = matched.length
-        ? '找到 ' + matched.length + ' 项内容' + (matched.length > MAX_RESULTS ? '，显示前' + MAX_RESULTS + '项。' : '。')
+        ? '找到 ' + matched.length + ' 项内容' + note + (matched.length > MAX_RESULTS ? '，显示前' + MAX_RESULTS + '项。' : '。')
         : '未找到与“' + query + '”相关的内容，可尝试缩短关键词，或直接进入知识资产浏览。';
     }
   }
