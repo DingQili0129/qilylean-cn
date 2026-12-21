@@ -11,8 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: clone 1208 lecture + card bottom
-        run: python3 .github/scripts/clone_1208_lecture_cardbottom_20261221.py/clone_1208_lecture_cardbottom_20261221.py
+      - name: clone 1208 lecture + card bottom v2
+        run: python3 .github/scripts/clone_1208_v2_20261221.py
       - name: commit if changed
         run: |
           git config user.name 'qilylean-bot'
