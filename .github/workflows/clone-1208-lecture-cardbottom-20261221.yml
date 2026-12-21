@@ -11,11 +11,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: logo translate overlap v7 cache bust
-        run: python3 .github/scripts/logo_translate_overlap_v7_20261221.py
+      - name: logo translate overlap fix v8
+        run: python3 .github/scripts/logo_translate_overlap_v8_20261221.py
       - name: commit if changed
         run: |
           git config user.name 'qilylean-bot'
           git config user.email 'bot@qilylean.com'
           git add -A
-          if git diff --cached --quiet; then echo 'no change'; else git commit -m 'LOGO重叠翻译整改v7缓存刷新' && git push; fi
+          if git diff --cached --quiet; then echo 'no change'; else git commit -m 'LOGO重叠翻译整改v8' && git push; fi
