@@ -373,3 +373,16 @@ w.addEventListener('resize',function(){w.setTimeout(boot,80);},{passive:true});
 /* QILY-CN-NAV-ARROW-CLOSURE-V12: labels above are canonical and include external arrows. */
 
 /* QILY-CN-NAV-FINAL-PRODUCTION-V20 | canonical external-resource arrow integrity */
+
+/* QILY-PUBLIC-RESOURCE-ALIGN-20261222: nav box = content box, all pages */
+(function(){function align(){var h=document.querySelector('.site-header .header-inner');if(!h)return;
+var c=document.querySelector('.qily-home-conversion-inner,.qily-home-conversion-hero__inner,main .content,main .container,main section,main article,main');
+var r=c?c.getBoundingClientRect():null;var vw=document.documentElement.clientWidth;
+var left=r&&r.width>300?r.left:24;var right=r&&r.width>300?vw-r.right:24;
+h.style.setProperty('max-width','none','important');h.style.setProperty('width','auto','important');
+h.style.setProperty('margin-left',Math.max(12,left-260)+'px','important');
+h.style.setProperty('margin-right',Math.max(12,right)+'px','important');
+document.querySelectorAll('.qily-cn-translate__provider').forEach(function(e){e.style.setProperty('display','none','important');});
+document.querySelectorAll('footer a,.float-dock a').forEach(function(a){if(a.textContent.trim()==='中国站')a.style.setProperty('display','none','important');});
+}
+align();setTimeout(align,300);setTimeout(align,1200);window.addEventListener('resize',align);})();
