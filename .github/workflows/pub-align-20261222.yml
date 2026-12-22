@@ -1,0 +1,31 @@
+name: pub-align-20261222
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Align shared script version and remove dock extras
+        run: |
+          find . -name '*.html' -type f -print0 | xargs -0 sed -i -E \
+            -e 's#(cn-nav-rail-v1\.js)\?v=[^"'"'"' ]*#\1?v=20261222pub2#g' \
+            -e 's#<span[^>]*>[[:space:]]*站内翻译[[:space:]]*</span>##g' \
+            -e 's#<a[^>]*>[[:space:]]*中国站[[:space:]]*</a>##g'
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "pub-align-20261222: unify cn-nav-rail-v1.js version, remove dock extras"
+            git push
+          fi
