@@ -52,3 +52,13 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root body .site
 html:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header .header-inner nav{justify-content:flex-start!important;width:100%!important;max-width:100%!important;overflow-x:auto!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header .header-inner nav a{font-size:15px!important;padding-left:7px!important;padding-right:7px!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header .header-inner>.qily-cn-translate{flex:0 0 auto!important}
+
+/*QILY-COM-BATCH1-20261222 English header: wrap long translated nav, never overlap LOGO/translator*/
+@media(min-width:901px){
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header .header-inner{display:grid!important;grid-template-columns:max-content minmax(0,1fr) max-content!important;grid-template-areas:"brand nav translate"!important;align-items:center!important;overflow:visible!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header .header-inner>.brand{grid-area:brand!important;flex:0 0 auto!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header .header-inner>.qily-cn-nav-shell{grid-area:nav!important;min-width:0!important;overflow:visible!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header .header-inner nav#qilyCnPrimaryNavigation{display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;align-items:center!important;gap:2px!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:visible!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header .header-inner nav#qilyCnPrimaryNavigation>a{flex:0 0 auto!important;white-space:nowrap!important;position:static!important;transform:none!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header .header-inner>.qily-cn-translate{grid-area:translate!important;flex:0 0 auto!important;justify-self:end!important}
+}
