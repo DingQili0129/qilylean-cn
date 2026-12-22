@@ -380,8 +380,7 @@ var c=document.querySelector('.qily-home-conversion-inner,.qily-home-conversion-
 var r=c?c.getBoundingClientRect():null;var vw=document.documentElement.clientWidth;
 var left=r&&r.width>300?r.left:24;var right=r&&r.width>300?vw-r.right:24;
 h.style.setProperty('max-width','none','important');h.style.setProperty('width','auto','important');
-h.style.setProperty('margin-left',Math.max(12,left-260)+'px','important');
-h.style.setProperty('margin-right',Math.max(12,right)+'px','important');
+h.style.setProperty('width','min(1360px,calc(100% - 48px))','important');h.style.setProperty('margin-left','auto','important');h.style.setProperty('margin-right','auto','important');
 document.querySelectorAll('.qily-cn-translate__provider').forEach(function(e){e.style.setProperty('display','none','important');});
 document.querySelectorAll('footer a,.float-dock a').forEach(function(a){if(a.textContent.trim()==='中国站')a.style.setProperty('display','none','important');});
 }
