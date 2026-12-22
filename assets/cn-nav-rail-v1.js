@@ -1,3 +1,12 @@
+/* QILY-PUBLIC-TEMPLATE-20261222: one header template for every page */
+(function(){function build(){try{var hd=document.querySelector('.site-header');if(!hd||hd.dataset.qilyTemplate)return;hd.dataset.qilyTemplate='1';
+var tr=hd.querySelector('.qily-cn-translate');
+var items=[['首页','/'],['能力体系','/archive/profile/capabilities/'],['改善工具','/archive/profile/tools/'],['精益生产','/lean/'],['代表项目','/notes/'],['信任中心','/trust/'],['知识资产','/knowledge/'],['资源协同','/resources/'],['关于我们','/about/']];
+var path=location.pathname;
+var nav=items.map(function(it){var active=(it[1]==='/'&&path==='/')||(it[1]!=='/'&&path.indexOf(it[1])===0);return '<a href="'+it[1]+'"'+(active?' aria-current="page" style="background:#0f4b5a;color:#fff;border-radius:999px"':'')+'>'+it[0]+'</a>';}).join('');
+hd.innerHTML='<div class="header-inner"><a class="brand" href="/">QilyLean | <span>启力精益</span></a><div class="qily-cn-nav-shell"><nav class="nav" id="qilyCnPrimaryNavigation">'+nav+'</nav></div><div class="qily-template-translate"></div></div>';
+if(tr){var prov=tr.querySelector('.qily-cn-translate__provider');if(prov)prov.remove();hd.querySelector('.qily-template-translate').appendChild(tr);}
+}catch(e){}}build();document.addEventListener('DOMContentLoaded',build);setTimeout(build,300);})();
 /* QILY-PUBLIC-HEADER-UNIFY-20261222 */
 (function(){function f(){try{var h=document.querySelector('.site-header .header-inner');if(!h)return;
 h.style.setProperty('display','grid','important');h.style.setProperty('grid-template-columns','230px minmax(0,1fr) 180px','important');
