@@ -1,3 +1,12 @@
+/* QILY-PUBLIC-HEADER-UNIFY-20261222 */
+(function(){function f(){try{var h=document.querySelector('.site-header .header-inner');if(!h)return;
+h.style.setProperty('display','grid','important');h.style.setProperty('grid-template-columns','230px minmax(0,1fr) 180px','important');
+h.style.setProperty('width','min(1523px,calc(100% - 64px))','important');h.style.setProperty('margin-left','auto','important');h.style.setProperty('margin-right','auto','important');h.style.setProperty('align-items','center','important');
+var n=document.getElementById('qilyCnPrimaryNavigation');if(n){n.style.setProperty('display','flex','important');n.style.setProperty('flex-wrap','nowrap','important');n.style.setProperty('justify-content','space-between','important');n.querySelectorAll('a').forEach(function(a){a.style.setProperty('font-size','16px','important');a.style.setProperty('padding-left','10px','important');a.style.setProperty('padding-right','10px','important');a.style.setProperty('white-space','nowrap','important');});}
+var tr=document.querySelector('.qily-cn-translate');if(tr){tr.style.setProperty('justify-self','end','important');tr.style.setProperty('width','180px','important');}
+document.querySelectorAll('.qily-cn-translate__provider').forEach(function(e){e.style.setProperty('display','none','important');});
+document.querySelectorAll('footer a').forEach(function(a){if(a.textContent.trim()==='中国站')a.style.setProperty('display','none','important');});
+}catch(e){}}f();setTimeout(f,300);setTimeout(f,1200);window.addEventListener('resize',f);document.addEventListener('DOMContentLoaded',f);})();
 /* QilyLean CN Primary Navigation Rail V7 | 2026-09-18
  * Cross-browser deterministic scrollbar for Safari / Chrome / Chromium-based browsers.
  * No native range and no PointerEvent dependency:
