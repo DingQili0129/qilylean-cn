@@ -583,7 +583,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
             </article>
             <article class="qily-home-role">
               <h3>专业行业资源导航</h3>
-              <p>涉及设备、自动化、软件、施工、材料或专项技术时，按范围引入适配资源；接口、责任、交付与验收通过书面边界管理。</p><a href="/resources/" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:auto;padding:12px 18px;box-sizing:border-box;background:#174f5f;color:#fff;border-radius:8px;text-decoration:none;font-weight:700">查看行业资源导航 →</a>
+              <p>涉及设备、自动化、软件、施工、材料或专项技术时，按范围引入适配资源；接口、责任、交付与验收通过书面边界管理。</p><ul style="margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px"><li style="padding:10px 12px;border:1px solid #d8c9a3;border-radius:8px"><strong>设备与自动化</strong>｜选型、接口与验收口径先行</li><li style="padding:10px 12px;border:1px solid #d8c9a3;border-radius:8px"><strong>软件与系统</strong>｜数据口径、权限与上线边界</li><li style="padding:10px 12px;border:1px solid #d8c9a3;border-radius:8px"><strong>施工与材料</strong>｜范围、节点与质量验收</li><li style="padding:10px 12px;border:1px solid #d8c9a3;border-radius:8px"><strong>专项技术</strong>｜责任矩阵与交付文件闭环</li></ul><a href="/resources/" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:auto;padding:12px 18px;box-sizing:border-box;background:#174f5f;color:#fff;border-radius:8px;text-decoration:none;font-weight:700">查看行业资源导航 →</a>
             </article>
           </div>
         </div>
@@ -670,7 +670,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 
         </div>
       </div>
-    </section></div></details></section><section class="qily-home-brand-extension" id="qily-home-brand-extension" aria-labelledby="qily-home-brand-extension-title"><div class="qily-home-brand-extension__inner"><div class="qily-home-brand-extension__head"><span class="qily-home-conversion-kicker">QILYLEAN BRAND｜启力精益品牌视觉</span><h2 id="qily-home-brand-extension-title">以制造工程为翼，让专业能力抵达更多工厂</h2><p>新工厂/新产线规划、制造工程管理、精益改善项目、数智工厂规划、目视化设计与数字产品开发，共同构成QilyLean面向制造现场的六项专业能力。</p></div><div class="qily-brand-motion-gallery" role="group" aria-label="国际站品牌形象"><div class="qily-brand-motion-gallery__panel">
+    </section></div></details></section><section class="qily-home-brand-extension" id="qily-home-brand-extension" aria-labelledby="qily-home-brand-extension-title"><div class="qily-home-brand-extension__inner"><div class="qily-home-brand-extension__head"><span class="qily-home-conversion-kicker">QILYLEAN BRAND｜启力精益品牌视觉</span><h2 id="qily-home-brand-extension-title">以制造工程为翼，让专业能力抵达更多工厂</h2><p>01 新工厂/新产线规划、02 制造工程管理、03 精益改善项目、04 数智工厂规划、05 目视化设计与 06 数字产品开发，共同构成QilyLean面向制造现场的六项专业能力。</p></div><div class="qily-brand-motion-gallery" role="group" aria-label="国际站品牌形象"><div class="qily-brand-motion-gallery__panel">
 <figure class="qily-brand-motion-gallery__video-frame"><video class="qily-plane-video" src="/QilyLean-Flight-V2-Web.mp4" controls preload="metadata" playsinline aria-label="QilyLean国际站品牌视频"></video></figure></div></div></div></section>
 
 
@@ -767,6 +767,31 @@ s.onload=function(){
 };
 s.onerror=fallback;
 document.head.appendChild(s);
+})();
+</script>
+<style id="qily-batch2-20261222">
+main img{cursor:zoom-in}
+.qily-lightbox{position:fixed;inset:0;background:rgba(10,30,36,.92);display:none;align-items:center;justify-content:center;z-index:9999;padding:24px;box-sizing:border-box}
+.qily-lightbox.open{display:flex}
+.qily-lightbox img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-out;border-radius:6px}
+.module-actions a,.qily-ia-button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border-radius:999px;box-sizing:border-box}
+.module-actions a:hover,.qily-ia-button:hover{background:#FFE39B!important;color:#12343b!important;border-color:#CAA15F!important}
+</style>
+<script id="qily-lightbox-20261222">
+(function(){
+var box=document.createElement('div');box.className='qily-lightbox';box.setAttribute('role','dialog');box.setAttribute('aria-label','图片放大查看');
+var im=document.createElement('img');box.appendChild(im);document.body.appendChild(box);
+function close(){box.classList.remove('open');im.removeAttribute('src');}
+box.addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+document.addEventListener('click',function(e){
+  var t=e.target;if(!t||t.tagName!=='IMG')return;
+  if(t.closest('header,footer,.qily-lightbox'))return;
+  var a=t.closest('a');
+  if(a&&/原图/.test(a.getAttribute('aria-label')||''))return;
+  if(t.naturalWidth&&t.naturalWidth<240)return;
+  e.preventDefault();im.src=t.currentSrc||t.src;im.alt=t.alt||'';box.classList.add('open');
+},true);
 })();
 </script>
 </body></html>
