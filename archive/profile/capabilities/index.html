@@ -492,27 +492,11 @@ html body .aud-btn.aud-btn:hover,html body .aud-btn.aud-btn:active{background:#f
 @media(min-width:901px){html:root:root:root:root:root:root body[data-qily-site] main .qily-home-conversion-actions a.primary{top:205px!important}}
 </style><style id="qily-batch2-20261222">
 main img{cursor:zoom-in}
+.qily-lightbox:not(.open){display:none!important}
 .qily-lightbox{position:fixed;inset:0;background:rgba(10,30,36,.92);display:none;align-items:center;justify-content:center;z-index:9999;padding:24px;box-sizing:border-box}
 .qily-lightbox.open{display:flex}
 .qily-lightbox img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-out;border-radius:6px}
 .module-actions a,.qily-ia-button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border-radius:999px;box-sizing:border-box}
 .module-actions a:hover,.qily-ia-button:hover{background:#FFE39B!important;color:#12343b!important;border-color:#CAA15F!important}
 </style>
-<script id="qily-lightbox-20261222">
-(function(){
-var box=document.createElement('div');box.className='qily-lightbox';box.setAttribute('role','dialog');box.setAttribute('aria-label','图片放大查看');
-var im=document.createElement('img');box.appendChild(im);document.body.appendChild(box);
-function close(){box.classList.remove('open');im.removeAttribute('src');}
-box.addEventListener('click',close);
-document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
-document.addEventListener('click',function(e){
-  var t=e.target;if(!t||t.tagName!=='IMG')return;
-  if(t.closest('header,footer,.qily-lightbox'))return;
-  var a=t.closest('a');
-  if(a&&/原图/.test(a.getAttribute('aria-label')||''))return;
-  if(t.naturalWidth&&t.naturalWidth<240)return;
-  e.preventDefault();im.src=t.currentSrc||t.src;im.alt=t.alt||'';box.classList.add('open');
-},true);
-})();
-</script>
 </body></html>
