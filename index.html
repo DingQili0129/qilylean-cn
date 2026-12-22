@@ -750,4 +750,23 @@ html body .top20 .top20-in h2{color:#ffffff!important;-webkit-text-fill-color:#f
 html body .aud-btn.aud-btn{background:#ffffff!important;background-image:none!important;color:#073c47!important;border:1px solid #caa15f!important}
 html body .aud-btn.aud-btn:hover,html body .aud-btn.aud-btn:active{background:#ffe39b!important;color:#073c47!important;border-color:#caa15f!important}
 @media(max-width:900px){#qily-digital-enablers .qily-ia-grid{grid-template-columns:1fr!important}}
-</style></body></html>
+</style><script id="qily-brand-video-hls-20261222">
+(function(){
+var v=document.getElementById('qilyBrandVideo');if(!v)return;
+var src='https://cdn.jsdelivr.net/gh/DingQili0129/qilylean-com@main/assets/video-flight/playlist.m3u8';
+function fallback(){if(v.src.indexOf('QilyLean-Flight-V2-Web.mp4')<0){v.src='/QilyLean-Flight-V2-Web.mp4';}}
+if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=src;v.addEventListener('error',fallback,{once:true});return;}
+var s=document.createElement('script');
+s.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js';
+s.onload=function(){
+  if(window.Hls&&Hls.isSupported()){
+    var h=new Hls({maxBufferLength:30});
+    h.loadSource(src);h.attachMedia(v);
+    h.on(Hls.Events.ERROR,function(e,d){if(d&&d.fatal){h.destroy();fallback();}});
+  }
+};
+s.onerror=fallback;
+document.head.appendChild(s);
+})();
+</script>
+</body></html>
