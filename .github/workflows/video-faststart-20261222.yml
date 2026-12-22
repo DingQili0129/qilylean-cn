@@ -1,0 +1,45 @@
+name: video-faststart-20261222
+on:
+  push:
+    paths:
+      - '.github/workflows/video-faststart-20261222.yml'
+permissions:
+  contents: write
+concurrency:
+  group: video-faststart-20261222
+  cancel-in-progress: false
+jobs:
+  faststart:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Probe and lossless faststart remux
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          python3 - <<'PY'
+          import struct
+          data=open('QilyLean-Flight-V2-Web.mp4','rb').read(200000)
+          pos=0; boxes=[]
+          while pos+8<=len(data):
+              size=struct.unpack('>I',data[pos:pos+4])[0]
+              typ=data[pos+4:pos+8].decode('latin1')
+              boxes.append((typ,pos,size))
+              if size<8: break
+              pos+=size
+              if pos>100000: break
+          print('first boxes',boxes)
+          open('video-probe-20261222.txt','w').write('first boxes: '+repr(boxes)+'\n')
+          PY
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration,size,bit_rate -of default=noprint_wrappers=1 QilyLean-Flight-V2-Web.mp4 >> video-probe-20261222.txt
+          ffmpeg -y -v error -i QilyLean-Flight-V2-Web.mp4 -c copy -movflags +faststart QilyLean-Flight-V2-Faststart.mp4
+          ls -l QilyLean-Flight-V2-Web.mp4 QilyLean-Flight-V2-Faststart.mp4 >> video-probe-20261222.txt
+          cat video-probe-20261222.txt
+      - name: Commit faststart video
+        run: |
+          git config user.name "qilylean-bot"
+          git config user.email "bot@qilylean.com"
+          git add QilyLean-Flight-V2-Faststart.mp4 video-probe-20261222.txt
+          git commit -m "视频无损faststart重封装20261222: 不重编码不降画质" || echo "nothing to commit"
+          git push origin main
