@@ -1,0 +1,23 @@
+total 24608
+-rw-r--r-- 1 runner runner     253 Dec 22 10:22 playlist.m3u8
+-rw-r--r-- 1 runner runner 6340864 Dec 22 10:22 seg000.ts
+-rw-r--r-- 1 runner runner 5390148 Dec 22 10:22 seg001.ts
+-rw-r--r-- 1 runner runner 4320616 Dec 22 10:22 seg002.ts
+-rw-r--r-- 1 runner runner 5031820 Dec 22 10:22 seg003.ts
+-rw-r--r-- 1 runner runner 4104040 Dec 22 10:22 seg004.ts
+#EXTM3U
+#EXT-X-VERSION:3
+#EXT-X-TARGETDURATION:8
+#EXT-X-MEDIA-SEQUENCE:0
+#EXT-X-PLAYLIST-TYPE:VOD
+#EXTINF:5.750000,
+seg000.ts
+#EXTINF:3.750000,
+seg001.ts
+#EXTINF:2.750000,
+seg002.ts
+#EXTINF:4.000000,
+seg003.ts
+#EXTINF:7.750000,
+seg004.ts
+#EXT-X-ENDLIST
