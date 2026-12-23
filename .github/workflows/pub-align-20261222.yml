@@ -15,7 +15,7 @@ jobs:
       - name: Align shared script version and remove dock extras
         run: |
           find . -name '*.html' -type f -print0 | xargs -0 sed -i -E \
-            -e 's#(cn-nav-rail-v1\.js)\?v=[^"'"'"' ]*#\1?v=20261222pub29#g' \
+            -e 's#(cn-nav-rail-v1\.js)\?v=[^"'"'"' ]*#\1?v=20261222pub31#g' \
             -e 's#<span[^>]*>[[:space:]]*站内翻译[[:space:]]*</span>##g' \
             -e 's#<a[^>]*>[[:space:]]*中国站[[:space:]]*</a>##g'
       - name: Commit and push
