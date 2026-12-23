@@ -15,7 +15,7 @@ jobs:
       - name: Align shared script version and remove dock extras
         run: |
           find . -name '*.html' -type f -print0 | xargs -0 sed -i -E \
-            -e 's#(cn-nav-rail-v1\.js)\?v=[^"'"'"' ]*#\1?v=20261223src9#g' \
+            -e 's#(cn-nav-rail-v1\.js)\?v=[^"'"'"' ]*#\1?v=20261224src1#g' \
             -e 's#<span[^>]*>[[:space:]]*站内翻译[[:space:]]*</span>##g' \
             -e 's#<a[^>]*>[[:space:]]*中国站[[:space:]]*</a>##g'
           find . -name '*.html' -print0 | xargs -0 python3 scripts/pub_template_20261223.py
