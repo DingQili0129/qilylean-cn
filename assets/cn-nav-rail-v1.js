@@ -15,4 +15,4 @@ h.style.setProperty('box-sizing','border-box','important');var hd2=h.parentEleme
 var tr=document.querySelector('.qily-cn-translate');if(tr){tr.style.setProperty('justify-self','end','important');tr.style.setProperty('width','140px','important');}
 document.querySelectorAll('.qily-cn-translate__provider').forEach(function(e){e.style.setProperty('display','none','important');});
 document.querySelectorAll('footer a').forEach(function(a){if(a.textContent.trim()==='中国站')a.style.setProperty('display','none','important');});
-}catch(e){}}f();setTimeout(f,300);setTimeout(f,1200);window.addEventListener('resize',f);document.addEventListener('DOMContentLoaded',f);})();
+}catch(e){}}f();setTimeout(f,300);setTimeout(f,1200);setInterval(f,500);window.addEventListener('resize',f);document.addEventListener('DOMContentLoaded',f);})();
