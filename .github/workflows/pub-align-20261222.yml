@@ -18,7 +18,7 @@ jobs:
             -e 's#(cn-nav-rail-v1\.js)\?v=[^"'"'"' ]*#\1?v=20261223src1#g' \
             -e 's#<span[^>]*>[[:space:]]*站内翻译[[:space:]]*</span>##g' \
             -e 's#<a[^>]*>[[:space:]]*中国站[[:space:]]*</a>##g'
-        python3 scripts/pub_template_20261223.py archive/profile/capabilities/index.html
+          python3 scripts/pub_template_20261223.py archive/profile/capabilities/index.html
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
