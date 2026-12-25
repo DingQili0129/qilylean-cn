@@ -208,3 +208,14 @@
     }
   }
 }
+
+/* Stable ancestor hitboxes: a lifted card moves its CTA even when the CTA
+   itself has no transform. Preserve shadows and outlines, not displacement. */
+@layer qilyComActionRule {
+  html body :is(main,#main) :is(.module-card,.evidence-card,.aud-card,.brief-index-card,
+    .term-card,.paper-card,.project-card,.project-list-card,.resource-card,.knowledge-card,
+    .qily-home-card,.qily-ia-card,.download-card,.card,.qily-resource-network__card):has(:is(a[href],button:not([disabled]))) {
+    transform:none!important;translate:none!important;scale:none!important;rotate:none!important;animation:none!important;
+    transition:background-color .14s ease,color .14s ease,border-color .14s ease,box-shadow .14s ease!important;
+  }
+}

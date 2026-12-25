@@ -44,7 +44,7 @@ def gate(root):
  require(len(terms)>=base['minimum_terms'] and nterm==len(terms),f'term dictionary and site data agree ({len(terms)}/{nterm})')
  require(bool(latest) and 'https://qilylean.com'+latest in briefs and latest in home and latest in read('briefs/index.html') and latest in read('knowledge/index.html'),'latest approved briefing is linked across indices')
  css=read('assets/qily-com-content-action-v1.css')
- require('COM interaction stability gate' in css and 'transform:none!important;translate:none!important;scale:none!important;rotate:none!important' in css and 'Seven-entry improvement-method TOC' in css,'stable button hit target and compact TOC rules retained')
+ require('COM interaction stability gate' in css and 'transform:none!important;translate:none!important;scale:none!important;rotate:none!important' in css and 'Seven-entry improvement-method TOC' in css and 'Stable ancestor hitboxes' in css,'stable button hit target and compact TOC rules retained')
  active={p.name for p in (root/'.github/workflows').glob('*.y*ml')}
  unexpected=sorted(active-set(base['allowed_workflows']));require(not unexpected,'no historical or unreviewed workflow reactivated: '+str(unexpected))
  print(f'{"FAIL" if errors else "PASS"}: {len(errors)} guard errors; no files modified')
