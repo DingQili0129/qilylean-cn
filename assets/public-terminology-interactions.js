@@ -468,7 +468,7 @@ function render(index){
     '</div>'+
     '<section class="term-opl-contact-card qily-cn-opl-knowledge-card" aria-label="QilyLean制造知识与实践分享">'+
       '<div class="term-opl-contact-copy"><h3>QilyLean｜启力精益 · 制造知识与实践分享</h3><p>精益生产管理 · 工业工程IE · PQCD改善 · 数智工厂规划 · 目视化实践</p><p class="term-opl-contact-lines">本站：<a href="/">qilylean.com</a><br>知识索引：<a href="/knowledge/">制造管理知识索引</a><br>精选简报：<a href="/briefs/">公开工程实践与经验分享</a></p></div>'+
-      '<a class="term-opl-qr" href="https://qilylean.cn/"><img src="/assets/qily-cn-home-code.svg" alt="扫码访问中国站知识首页" decoding="async" loading="lazy"><span>扫码访问中国站</span></a>'+
+      '<a class="term-opl-qr" href="https://qilylean.com/"><img src="/assets/contact/qilylean-com-qr.svg" alt="扫码访问国际站知识首页" decoding="async" loading="lazy"><span>扫码访问国际站</span></a>'+
       '<div class="term-opl-qr"><img class="wx-qr-image" src="/assets/contact/qilylean-wechat-qr.png?v=acdd28c0e086" alt="QilyLean微信二维码" decoding="async" loading="lazy"><span>扫码微信交流</span></div>'+
     '</section>'+
     '<div class="term-opl-footer"><span>QilyLean｜启力精益 · 单点培训知识库 · 来源可追溯</span><span>国际站知识档案：https://qilylean.com/</span></div>';
