@@ -45,6 +45,14 @@ def gate(root):
  require(bool(latest) and 'https://qilylean.com'+latest in briefs and latest in home and latest in read('briefs/index.html') and latest in read('knowledge/index.html'),'latest approved briefing is linked across indices')
  css=read('assets/qily-com-content-action-v1.css')
  require('COM interaction stability gate' in css and 'transform:none!important;translate:none!important;scale:none!important;rotate:none!important' in css and 'Seven-entry improvement-method TOC' in css and 'Stable ancestor hitboxes' in css,'stable button hit target and compact TOC rules retained')
+ exemptions={'ai.html','archive/global-knowledge/terminology/index.html','archive/reference/gbt2828/index.html','archive/global-knowledge/view/index.html','baidu_verify_codeva-Bp0VGliFcp.html','googleb7a991efbed3aa8a.html'}
+ omitted=[]
+ for p in root.rglob('*.html'):
+  rel=p.relative_to(root).as_posix()
+  if rel in exemptions or any(part.startswith('.') for part in p.relative_to(root).parts):continue
+  if 'qily-com-content-action-v1.css' not in read(rel):omitted.append(rel)
+ require(not omitted,f'all non-redirect HTML uses universal feedback ({len(omitted)} omitted; {omitted[:3]})')
+ require('qilyComUniversalFeedback' in css and '--qily-feedback-sway' in css,'universal non-geometric interaction feedback retained')
  active={p.name for p in (root/'.github/workflows').glob('*.y*ml')}
  unexpected=sorted(active-set(base['allowed_workflows']));require(not unexpected,'no historical or unreviewed workflow reactivated: '+str(unexpected))
  print(f'{"FAIL" if errors else "PASS"}: {len(errors)} guard errors; no files modified')

@@ -1,27 +1,27 @@
-# QilyLean 双站静态站点源码
+# QilyLean 国际站静态站点源码
 
-本仓库是 QilyLean 双站的公开静态站点源码仓库，同时承担中国站源码镜像／备份和国际域名 GitHub Pages 发布源两项职责。
+本仓库仅承担国际站 GitHub Pages 发布。中国站 qilylean.cn 独立由腾讯云管理、发布与验收；不得另建中国站 GitHub 仓库、不得将中国站候选分支合并到国际站 main、不得用历史同步工作流中转。两站共同遵循合规前提、可视化第一追求及知识含金量基本原则。
 
-**Public repository:** 本仓库当前为 Public。不要把它描述为 Private backup，也不要在仓库中提交密码、Token、私钥、Cookie、MFA 恢复码或其他凭据。
+**Public repository:** 本仓库为公开仓库，禁止提交账号、密码、Token、私钥、Cookie 或敏感内部信息。
 
-## 当前发布关系（2026-12-03 已核实）
+## 当前发布关系（2026-12-25）
 
 - **GitHub Pages production:** https://qilylean.com/
 - **GitHub Pages source:** branch `main`, directory `/(root)`, custom domain `qilylean.com`, HTTPS enforced.
 - **China site (Tencent Cloud):** https://qilylean.cn/
-- 本仓库的根目录由 GitHub Pages 发布到 `qilylean.com`；中国站 `qilylean.cn` 仍由腾讯云独立承载和发布。
-- 本仓库也保存从腾讯云中国站发布目录同步的源码镜像／备份。将中国站版本同步到本仓库并合并到 `main`，会触发 GitHub Pages 更新 `.com`；这不会自动部署腾讯云上的 `.cn`。
+- **Canonical for the international homepage:** https://qilylean.com/
+- `hreflang=zh-CN` 指向中国站，`zh` 指向国际站，`en`、`x-default` 指向国际知识入口；保留国际站的域名、备案差异与非商业公开知识分享定位。
 
-## 域名与 SEO 规则（不要误改）
+## 国际站版本治理
 
-当前根目录首页是中文站点内容镜像，两个域名承担不同角色：
+1. 所有整改在已验收的完整国际站文件树基础上建立候选版本，禁止空树、探针或中国站分支覆盖 main。
+2. 国际站原有页面、项目证据、术语、简报、媒体、VI 和用户确认的交互必须保留。在不影响现状的前提下修改共享规则。
+3. 先通过 `accepted-site-integrity` 静态完整性门禁以及实际浏览器 `interaction-visual-stability`，检查差异和回归，再进行正式合并、Pages 发布和公网复验。
+4. 导航、菜单、正文的真实可点击按钮和模块统一浅金色、高对比度文字及短促视觉晃动；动画只改变视觉反馈，不能移动命中区域或父卡片。尊重减少动态效果的系统偏好。静态文本不是按钮。
+5. 97条历史工作流已归档，禁止无审核恢复自动写入。只保留现行发布、巡检及门禁。中国站不受国际站发布牵连。
+6. 任何回退先从已验收的完整版本定位，验证差异后原子恢复；不能强制推送、不能以旧脚本重放替代复原。
 
-- **Canonical for the Chinese-language homepage:** https://qilylean.cn/
-- 首页 `hreflang="zh-CN"` 指向 `.cn`；`hreflang="en"` 和 `x-default` 指向 `https://qilylean.com/global-knowledge/`。
-- `CNAME` 保持 `qilylean.com`；`robots.txt` 的 sitemap 和 `sitemap.xml` 使用 `.com` 地址。
-- **不要仅因 CNAME 是 `.com` 就把中文首页 canonical 自动改成 `.com`。** Canonical 与 Pages 发布域名是不同配置，变更前必须完成双站内容、语言版本和 SEO 关系核对。
-
-## 当前镜像版本记录
+## 历史备份记录（仅用于追溯，不是当前发布基准）
 
 - **Backed-up release:** `QL-CN-EVIDENCE-20261127.pdffix01`（腾讯云中国站于 2026-11-27 约 16:55 CST 上线）
 - **Backup date:** 2026-11-27
@@ -35,13 +35,6 @@ Direct copy of the live release directory on the Tencent Cloud server (`cp -aL` 
 
 The snapshot contains no `.env`, keys, tokens, credentials, logs, database dumps or git history. (The earlier `0809fix01` snapshot was built by a public crawl and verified byte-exact against the server manifest; this release continues from that inventory.)
 
-## Sync and release rules
-
-1. A future `.cn` release must first pass Tencent Cloud production acceptance.
-2. Sync the accepted `.cn` source snapshot to a dedicated Git branch; record release date and source commit SHA.
-3. Review the diff and run the repository preflight checks before merging to `main`.
-4. Merging to `main` updates the GitHub Pages site at `qilylean.com`; verify the live `.com` site after deployment.
-5. Tencent Cloud `.cn` remains a separate production release and must be verified independently. A GitHub Pages deployment is not proof that `.cn` was deployed.
 
 ## Resource page maintenance boundary
 

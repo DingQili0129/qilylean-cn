@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main]
+    branches: [main, 'ui/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,3 +22,20 @@ jobs:
           persist-credentials: false
       - name: Check accepted international release and prevent route loss
         run: python3 .github/scripts/international_release_guard.py
+
+  interaction-visual-stability:
+    name: interaction-visual-stability
+    if: github.event_name == 'pull_request' || startsWith(github.ref, 'refs/heads/ui/')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Checkout proposed site source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned browser test runtime
+        run: |
+          python3 -m pip install playwright==1.52.0
+          python3 -m playwright install chromium
+      - name: Verify real pointer hitboxes and site navigation
+        run: python3 .github/scripts/interactive_visual_qa.py
