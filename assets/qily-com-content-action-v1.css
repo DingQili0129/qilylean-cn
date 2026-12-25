@@ -39,7 +39,7 @@
     border-color:#caa15f!important;outline:2px solid #caa15f!important;outline-offset:1px!important;
     animation:qilyComActionShake .45s ease-in-out 1!important;
   }
-  @keyframes qilyComActionShake {0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}
+  @keyframes qilyComActionShake {0%,100%{box-shadow:0 0 0 0 rgba(202,161,95,.18)}50%{box-shadow:0 0 0 3px rgba(202,161,95,.28)}}
   @media(prefers-reduced-motion:reduce){
     :where(main,#main) :is(.module-actions,.brief-index-actions,.term-opl-actions,.qily-ia-actions,
     .qily-resource-network__actions,.qily-home-conversion-actions,.brief-adjacent,.qily-about-map-nav-actions,.paper-actions,.module-subnav)>:is(a[href],button),
@@ -151,5 +151,48 @@
     color:#ffe39b!important;-webkit-text-fill-color:#ffe39b!important;
     opacity:1!important;filter:none!important;mix-blend-mode:normal!important;
     white-space:normal!important;overflow-wrap:break-word!important;
+  }
+}
+
+/* COM interaction stability gate: feedback never moves the hit target.
+   A moving hover target can leave the pointer, re-enter, restart the animation
+   and repeat indefinitely. Keep layout and clickable geometry fixed. */
+@layer qilyComActionRule {
+  html body :is(main,#main) :is(.module-actions,.brief-index-actions,.term-opl-actions,.qily-ia-actions,
+    .qily-resource-network__actions,.qily-home-conversion-actions,.brief-adjacent,
+    .qily-about-map-nav-actions,.paper-actions,.module-subnav,.actions,.cta-row,.hero-actions,.card-actions,.qily-section-actions)
+    > :is(a[href],button:not([disabled])),
+  html body :is(main,#main) a:is(.qily-route-action,.aud-btn,.opl-btn,.term-opl-open,.brief-open,.qily-lecture-directory-badge,
+    .qily-home-owner-profile__experience,.qily-resource-network__button,.qily-ia-button,.qily-about-map-nav-action,
+    .button,.btn,.hub-back,.share-button,.career-year-link,.career-related-link,.career-range-link),
+  html body :is(main,#main) .qily-home-role>a[href="/resources/"],
+  html body :is(main,#main) .term-card>p:last-child>a[href*="?opl="],
+  html body :is(main,#main) button:is(.share,.share-button,.app-share-trigger,.app-link-share-trigger,
+    .qily-term-pdf-action,.qily-unified-qr-value,.opl-btn,.send-btn,.clear,.remove-file):not([disabled]),
+  html body :is(main,#main) a:is(.module-card,.paper-card,.project-card,.project-list-card,.resource-card,.knowledge-card,.qily-value-card,.qily-ia-card)[href],
+  html body #qilyHdPreview :is(button:not([disabled]),.ql-hd-original>a) {
+    animation:none!important;transform:none!important;translate:none!important;scale:none!important;rotate:none!important;
+    transition:background-color .14s ease,color .14s ease,border-color .14s ease,box-shadow .14s ease!important;
+  }
+  html body :is(main,#main) :is(.module-actions,.brief-index-actions,.term-opl-actions,.qily-ia-actions,
+    .qily-resource-network__actions,.qily-home-conversion-actions,.brief-adjacent,
+    .qily-about-map-nav-actions,.paper-actions,.module-subnav,.actions,.cta-row,.hero-actions,.card-actions,.qily-section-actions)
+    > :is(a[href],button:not([disabled])):is(:hover,:focus-visible,:active),
+  html body :is(main,#main) a:is(.aud-btn,.opl-btn,.term-opl-open,.brief-open,.qily-lecture-directory-badge,
+    .qily-home-owner-profile__experience,.qily-resource-network__button,.qily-ia-button,.qily-about-map-nav-action,
+    .button,.btn,.hub-back,.share-button,.career-year-link,.career-related-link,.career-range-link):is(:hover,:focus-visible,:active),
+  html body :is(main,#main) .qily-home-role>a[href="/resources/"]:is(:hover,:focus-visible,:active),
+  html body :is(main,#main) .term-card>p:last-child>a[href*="?opl="]:is(:hover,:focus-visible,:active),
+  html body :is(main,#main) button:is(.share,.share-button,.app-share-trigger,.app-link-share-trigger,
+    .qily-term-pdf-action,.qily-unified-qr-value,.opl-btn,.send-btn,.clear,.remove-file):not([disabled]):is(:hover,:focus-visible,:active),
+  html body #qilyHdPreview :is(button:not([disabled]),.ql-hd-original>a):is(:hover,:focus-visible,:active) {
+    background-color:#ffe39b!important;color:#12343b!important;-webkit-text-fill-color:#12343b!important;
+    border-color:#caa15f!important;outline:2px solid #caa15f!important;outline-offset:1px!important;
+    box-shadow:0 5px 14px rgba(202,161,95,.24)!important;cursor:pointer!important;
+  }
+  @media(prefers-reduced-motion:reduce) {
+    html body :is(main,#main) :is(a[href],button:not([disabled])):is(:hover,:focus-visible,:active) {
+      animation:none!important;transition:none!important;
+    }
   }
 }
