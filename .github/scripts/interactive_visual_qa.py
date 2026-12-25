@@ -34,6 +34,8 @@ def hover_check(page,selector,label,edge=True,caption=False):
     last=samples[-1];require(last['bg']=='rgb(255, 227, 155)' and last['color']=='rgb(18, 52, 59)',label+' light gold with dark text')
     require(any(s['anim']=='qilyComVisualSway' for s in samples) and len(set(s['shadow'] for s in samples))>1,label+' visible non-geometric sway')
     if caption:require(last['caption']=='rgb(255, 227, 155)',label+' caption gold on hover')
+    page.mouse.move(4,4);page.wait_for_timeout(420)
+    require(loc.evaluate("e=>!e.matches(':hover')&&getComputedStyle(e).animationName!=='qilyComVisualSway'"),label+' feedback stops when pointer leaves')
 with sync_playwright() as p:
     browser=p.chromium.launch(headless=True)
     page=browser.new_page(viewport={'width':1363,'height':936},reduced_motion='no-preference')
@@ -49,6 +51,7 @@ with sync_playwright() as p:
     hover_check(page,'.hero-inner>.toc>a','method menu entry')
     page.goto(base+'/archive/profile/capabilities/#lecture-directory',wait_until='domcontentloaded')
     hover_check(page,'#lecture-directory .module-actions>a','voice lecture CTA')
+    hover_check(page,'#project-evidence .module-actions>a','project evidence resume CTA')
     page.goto(base+'/archive/knowledge/terminology/',wait_until='domcontentloaded')
     hover_check(page,'.term-card a.term-opl-open','OPL entry')
     page.set_viewport_size({'width':390,'height':844});page.goto(base+'/archive/profile/tools/',wait_until='domcontentloaded')

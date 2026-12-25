@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Read-only preflight for QilyLean's dual-site GitHub Pages source.
 
-The repository root is published on qilylean.com. The Chinese-language root
-homepage intentionally declares qilylean.cn as its canonical URL, while the
-English/global knowledge entry belongs to qilylean.com. This distinction is
-an explicit site policy, not a domain mismatch.
+The repository root publishes the international site on qilylean.com.
+The China site is independently maintained on Tencent Cloud and is never
+merged into this repository as a deployment branch.
 """
 from __future__ import annotations
 
@@ -19,6 +18,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[2]
 PAGES_DOMAIN = "qilylean.com"
 CN_CANONICAL = "https://qilylean.cn/"
+COM_CANONICAL = "https://qilylean.com/"
 GLOBAL_KNOWLEDGE = "https://qilylean.com/global-knowledge/"
 EXPECTED_SITEMAP = f"https://{PAGES_DOMAIN}/sitemap.xml"
 
@@ -101,16 +101,17 @@ if index_path.is_file():
         if parser.html_lang != "zh-CN":
             fail(f"Expected homepage html lang=zh-CN; found {parser.html_lang!r}")
 
-        if parser.canonicals != [CN_CANONICAL]:
+        if parser.canonicals != [COM_CANONICAL]:
             fail(
-                "Chinese homepage canonical must remain "
-                f"{CN_CANONICAL}; found {parser.canonicals!r}"
+                "International homepage canonical must remain "
+                f"{COM_CANONICAL}; found {parser.canonicals!r}"
             )
         else:
-            print(f"PASS: Chinese homepage canonical is {CN_CANONICAL}")
+            print(f"PASS: international homepage canonical is {COM_CANONICAL}")
 
         expected_alternates = {
             "zh-CN": CN_CANONICAL,
+            "zh": COM_CANONICAL,
             "en": GLOBAL_KNOWLEDGE,
             "x-default": GLOBAL_KNOWLEDGE,
         }
@@ -135,18 +136,18 @@ if index_path.is_file():
                     continue
                 if (
                     data.get("@type") == "WebSite"
-                    and data.get("@id") == f"{CN_CANONICAL.rstrip('/')}/#website"
-                    and data.get("url") == CN_CANONICAL
+                    and data.get("@id") == f"{COM_CANONICAL.rstrip('/')}/#website"
+                    and data.get("url") == COM_CANONICAL
                 ):
                     valid_jsonld = True
                     break
             if not valid_jsonld:
                 fail(
-                    "Homepage WebSite JSON-LD must identify the Chinese canonical "
-                    f"URL {CN_CANONICAL}"
+                    "Homepage WebSite JSON-LD must identify the international canonical "
+                    f"URL {COM_CANONICAL}"
                 )
             else:
-                print("PASS: WebSite JSON-LD agrees with the Chinese canonical URL")
+                print("PASS: WebSite JSON-LD agrees with the international canonical URL")
 
 robots_path = ROOT / "robots.txt"
 if robots_path.is_file():
@@ -191,7 +192,7 @@ if readme_path.is_file():
     required_statements = [
         "GitHub Pages production: https://qilylean.com/",
         "China site (Tencent Cloud): https://qilylean.cn/",
-        "Canonical for the Chinese-language homepage: https://qilylean.cn/",
+        "Canonical for the international homepage: https://qilylean.com/",
         "GitHub Pages source: branch main, directory /(root), custom domain qilylean.com, HTTPS enforced.",
     ]
     for statement in required_statements:
