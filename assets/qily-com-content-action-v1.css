@@ -52,8 +52,10 @@
     color:#12343b!important;-webkit-text-fill-color:#12343b!important;
   }
   @media(prefers-reduced-motion:reduce) {
-    html body :is(a[href],button:not(:disabled),summary,select:not(:disabled),input:is([type=button],[type=submit],[type=reset]),[role=button],[role=link],[data-qily-interaction="route"]):is(:hover,:focus-visible,:active) {
-      animation:none!important;transition:none!important;
+    html body :is(a[href]:not([href=""]),button:not(:disabled),summary,select:not(:disabled),
+      input:is([type=button],[type=submit],[type=reset]):not(:disabled),[role=button],[role=link],
+      [data-qily-interaction="route"]):not([aria-disabled="true"]):not([data-qily-interaction="static"]):not(.qily-static-token):is(:hover,:focus-visible,:active) {
+      --qily-feedback-sway:0px!important;animation:none!important;transition:none!important;
     }
   }
 }
