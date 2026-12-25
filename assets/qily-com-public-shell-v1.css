@@ -125,3 +125,31 @@
     header.site-header .qily-cn-translate__select{width:106px!important}
   }
 }
+
+/* Multilingual desktop navigation: preserve the Chinese/mobile shell; allow
+   natural word boundaries and align the top baseline of every translated item. */
+@layer qilyComPublic {
+ @media(min-width:1101px) {
+  html[data-qily-translation-language]:not([data-qily-translation-language="zh-TW"]) header.site-header #qilyCnPrimaryNavigation {
+   align-items:stretch!important;
+  }
+  html[data-qily-translation-language]:not([data-qily-translation-language="zh-TW"]) header.site-header #qilyCnPrimaryNavigation>a {
+   align-items:flex-start!important;align-self:stretch!important;justify-content:center!important;
+   min-height:56px!important;padding:6px 3px!important;border-radius:10px!important;
+   font-size:clamp(12px,1.04vw,15px)!important;line-height:1.2!important;
+   white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important;
+   hyphens:auto!important;text-align:center!important;
+  }
+  html[data-qily-translation-language]:not([data-qily-translation-language="zh-TW"]) header.site-header #qilyCnPrimaryNavigation[data-qily-nav-compact="true"]>a {
+   font-size:12px!important;
+  }
+  /* Rare long unbreakable tokens use the existing scrollable navigation rail
+     rather than overlapping neighbouring modules or chopping a word. */
+  html[data-qily-translation-language]:not([data-qily-translation-language="zh-TW"]) header.site-header #qilyCnPrimaryNavigation[data-qily-nav-language-rail="true"] {
+   display:flex!important;justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;gap:4px!important;scrollbar-width:thin!important;
+  }
+  html[data-qily-translation-language]:not([data-qily-translation-language="zh-TW"]) header.site-header #qilyCnPrimaryNavigation[data-qily-nav-language-rail="true"]>a {
+   flex:1 0 auto!important;width:auto!important;min-width:70px!important;max-width:none!important;white-space:nowrap!important;padding:6px 8px!important;font-size:13px!important;
+  }
+ }
+}
