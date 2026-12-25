@@ -56,6 +56,40 @@
   }
 }
 </style>
+<style id="qily-com-home-owner-resources-20261225">
+@layer qilyComOwnerPortraitLayout {
+  #qily-home-collaboration .qily-home-collaboration__left {
+    display:flex!important;flex-direction:column!important;gap:clamp(12px,1.4vw,20px)!important;
+    min-width:0!important;width:100%!important;align-self:stretch!important;
+  }
+  #qily-home-collaboration .qily-home-resource-pair {
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:1fr!important;
+    gap:12px!important;flex:1 1 auto!important;min-width:0!important;margin:0!important;padding:0!important;
+  }
+  #qily-home-collaboration .qily-home-resource-card {
+    display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;
+    box-sizing:border-box!important;min-width:0!important;max-width:100%!important;min-height:104px!important;
+    padding:clamp(12px,1.4vw,20px)!important;border-radius:12px!important;
+    border:1px solid #d5e4e3;background:#fff;color:#17302c;text-decoration:none;
+    white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;
+    text-align:left!important;height:auto!important;aspect-ratio:auto!important;
+  }
+  #qily-home-collaboration .qily-home-resource-card strong {
+    display:block!important;font-size:clamp(18px,1.55vw,22px)!important;font-weight:700!important;
+    line-height:1.35!important;color:#0f4b5a;white-space:normal!important;
+  }
+  #qily-home-collaboration .qily-home-resource-card span {
+    display:block!important;margin-top:6px!important;font-size:clamp(15px,1.25vw,18px)!important;
+    line-height:1.55!important;color:#526d6a;white-space:normal!important;text-wrap:pretty;
+    overflow-wrap:normal!important;word-break:normal!important;
+  }
+  @media(max-width:820px){
+    #qily-home-collaboration .qily-home-collaboration__left {align-items:center!important}
+    #qily-home-collaboration .qily-home-resource-pair {width:100%!important;max-width:100%!important;flex:none!important;}
+    #qily-home-collaboration .qily-home-resource-card {min-height:0!important;}
+  }
+}
+</style>
 <link rel="stylesheet" href="/assets/qily-com-grid-action-axis-v1.css?v=20261225-nav-top-v3"><link rel="stylesheet" href="/assets/qily-com-content-action-v1.css?v=20261225-1">
 <link rel="stylesheet" href="/assets/qily-com-public-shell-v1.css?v=20261225-nav-top-v3">
 <!-- QILY-CN-DEPLOY-TRIGGER-20261114: deploy merged #845 + #846 -->
@@ -682,7 +716,13 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
           <p>QilyLean负责核心工程判断与项目主线，专项资源按明确边界协同实施与验收。</p>
         </div>
         <div class="qily-home-collaboration">
-          <figure class="qily-home-collaboration__portrait"><img src="/assets/public-media/qilylean/ding-qili-ai-avatar-560.webp?v=f92e2f39b7fa1b8b" alt="QilyLean主理人制造工程与精益改善职业形象" width="560" height="700" loading="lazy" decoding="async"></figure>
+          <div class="qily-home-collaboration__left">
+            <figure class="qily-home-collaboration__portrait"><img src="/assets/public-media/qilylean/ding-qili-ai-avatar-560.webp?v=f92e2f39b7fa1b8b" alt="QilyLean主理人制造工程与精益改善职业形象" width="560" height="700" loading="lazy" decoding="async"></figure>
+            <section id="qily-secondary-assets" class="qily-home-resource-pair" aria-label="行走印记与产业资源导航">
+              <a href="/archive/records/" data-qily-interaction="route" class="qily-home-resource-card qily-route-action"><strong>行走印记</strong><span>工作现场、团队同行与生活记录，作为职业轨迹的情境补充。</span></a>
+              <a href="/resources/" data-qily-interaction="route" class="qily-home-resource-card qily-route-action"><strong>行业资源导航</strong><span>全球科技企业100家官网目录、独立网址导航入口及产业资源导航网络。</span></a>
+            </section>
+          </div>
           <div class="qily-home-collaboration__roles">
             <article class="qily-home-role">
               <h3>QilyLean主理</h3>
@@ -766,20 +806,6 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 
 
           <a class="qily-value-card qily-value-card-link qily-route-action" href="/trust/#evidence-levels" data-qily-interaction="route"><small>EVIDENCE</small><h3>证据分级</h3><p>结果按已核定、已验证、阶段估算和经验陈述分类，避免把预测、团队成果或历史经历混成商业承诺。</p><strong>查看证据规则 →</strong></a>
-        </div>
-      </div>
-    </section><section class="qily-asset-section" id="qily-secondary-assets">
-      <div class="qily-asset-inner">
-        <div class="qily-asset-heading">
-          <small>EXTENDED RESOURCES｜延伸资源与实践</small>
-          <h2>行走印记与产业资源导航</h2>
-          <p>从现场与生活记录，到产业资源导航，提供多元化的学习、交流与资源连接入口。</p>
-        </div>
-        <div class="qily-secondary-links" data-qily-card-count="3">
-          
-          <a href="/archive/records/" data-qily-interaction="route" class="qily-route-action"><strong>行走印记</strong><span>工作现场、团队同行与生活记录，作为职业轨迹的情境补充。</span></a>
-          <a href="/resources/" data-qily-interaction="route" class="qily-route-action"><strong>行业资源导航</strong><span>全球科技企业100家官网目录、独立网址导航入口及产业资源导航网络。</span></a>
-
         </div>
       </div>
     </section></div></details></section><section class="qily-home-brand-extension" id="qily-home-brand-extension" aria-labelledby="qily-home-brand-extension-title"><div class="qily-home-brand-extension__inner"><div class="qily-home-brand-extension__head"><span class="qily-home-conversion-kicker">QILYLEAN BRAND｜启力精益品牌视觉</span><h2 id="qily-home-brand-extension-title">以制造工程为翼，让专业能力抵达更多工厂</h2><p>01 新工厂/新产线规划、02 制造工程管理、03 精益改善项目、04 数智工厂规划、05 目视化设计与 06 数字产品开发，共同构成QilyLean面向制造现场的六项专业能力。</p></div><div class="qily-brand-motion-gallery" role="group" aria-label="国际站品牌形象"><div class="qily-brand-motion-gallery__panel">
