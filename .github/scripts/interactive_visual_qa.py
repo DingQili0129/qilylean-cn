@@ -45,6 +45,21 @@ with sync_playwright() as p:
     hover_check(page,'#qily-project-stack .qily-home-project-visual>a:nth-child(1)','home image entry',caption=True)
     hover_check(page,'#qily-project-stack .qily-home-project-visual>a:nth-child(2)','home second image entry',caption=True)
     hover_check(page,'#qily-project-stack .qily-home-project-visual>a:nth-child(3)','home third image entry',caption=True)
+    # Owner portrait and resource pair: fixed layout and original destinations.
+    def owner_layout():
+        return page.evaluate("""()=>{const q=s=>document.querySelector(s),box=e=>e.getBoundingClientRect(),l=box(q('.qily-home-collaboration__left')),r=box(q('.qily-home-collaboration__roles')),i=box(q('.qily-home-collaboration__portrait')),g=box(q('#qily-secondary-assets')),a=[...q('#qily-secondary-assets').querySelectorAll('a')];return {count:document.querySelectorAll('#qily-secondary-assets').length,links:a.map(e=>e.getAttribute('href')),left:{x:l.x,w:l.width,b:l.bottom},right:{x:r.x,y:r.y,b:r.bottom},portrait:{x:i.x,w:i.width,b:i.bottom},group:{x:g.x,w:g.width,y:g.y,b:g.bottom},cards:a.map(e=>({x:box(e).x,w:box(e).width,y:box(e).y,b:box(e).bottom,overflow:e.scrollWidth>e.clientWidth+2}))}}""")
+    v=owner_layout()
+    require(v['count']==1 and v['links']==['/archive/records/','/resources/'],'resource summaries moved once; both original destinations retained')
+    require(abs(v['left']['b']-v['right']['b'])<=2 and abs(v['group']['b']-v['right']['b'])<=2,'desktop resource cards and adjacent roles share bottom axis')
+    require(v['group']['y']>=v['portrait']['b'] and abs(v['group']['x']-v['portrait']['x'])<=2 and abs(v['group']['w']-v['portrait']['w'])<=2 and not any(c['overflow'] for c in v['cards']),'desktop resource cards under portrait and no label clipping')
+    hover_check(page,'#qily-secondary-assets a[href="/archive/records/"]','walking records entry')
+    hover_check(page,'#qily-secondary-assets a[href="/resources/"]','industry directory entry')
+    for width in (390,320):
+        page.set_viewport_size({'width':width,'height':844})
+        page.goto(base+'/',wait_until='domcontentloaded')
+        v=owner_layout()
+        require(v['group']['y']>=v['portrait']['b'] and v['right']['y']>=v['group']['b'] and not any(c['overflow'] for c in v['cards']),f'mobile {width}: portrait, resources and role cards stack without clipping')
+    page.set_viewport_size({'width':1363,'height':936})
     page.goto(base+'/archive/profile/tools/',wait_until='domcontentloaded')
     toc=page.locator('.hero-inner>.toc>a');require(toc.count()==7,'seven method entries present')
     require(len(set(toc.evaluate_all('els=>els.map(e=>Math.round(e.getBoundingClientRect().y))')))==1,'seven method entries one desktop row')
