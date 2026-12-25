@@ -1,0 +1,18 @@
+/* QilyLean COM only: preserve original typography and readable gold / dark ink
+   for the existing lecture-follow states, across the public lecture pages. */
+@layer qilyComLectureContrast {
+  :is(h1,h2,h3,h4,h5,h6) .lec-art-sen {
+    display:inline!important;font:inherit!important;line-height:inherit!important;
+    white-space:normal!important;color:inherit!important;-webkit-text-fill-color:inherit!important;
+    background:transparent!important;border:0!important;margin:0!important;padding:0!important;
+    box-shadow:none!important;outline:none!important;
+  }
+  .lec-art-sen:is(.on,.qily-v2-on),
+  #qily-lecture .lec-sen.on,
+  #qilyLecPlayer .s-cur {
+    background:#ffe39b!important;color:#15222e!important;-webkit-text-fill-color:#15222e!important;
+    border-radius:4px!important;box-decoration-break:clone;-webkit-box-decoration-break:clone;
+  }
+  .lec-art-sen:is(.on,.qily-v2-on) {outline:none!important;}
+  .lec-art-sen:is(.on,.qily-v2-on) .lec-art-sen {color:#15222e!important;-webkit-text-fill-color:#15222e!important;background:transparent!important;}
+}
