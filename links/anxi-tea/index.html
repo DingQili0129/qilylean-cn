@@ -1,7 +1,7 @@
 <!doctype html>
 <html data-qily-vi-version="4.0" lang="zh-CN">
 <head><link rel="stylesheet" href="/assets/qily-com-content-action-v1.css?v=20261225-1">
-<link rel="stylesheet" href="/assets/qily-com-public-shell-v1.css?v=20261225-1">
+<link rel="stylesheet" href="/assets/qily-com-public-shell-v1.css?v=20261225-nav-top-v3">
 <!-- QILY-CN-DEPLOY-TRIGGER-20261114: deploy merged #845 + #846 -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -468,7 +468,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 <script id="qilyHomeCopyActionV1">
 (function(){function cp(v){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(v);return new Promise(function(r,j){var t=document.createElement('textarea');t.value=v;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');r();}catch(e){j(e);}finally{t.remove();}});}document.querySelectorAll('.qily-copy-action[data-qily-copy]').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.qilyCopy,l=b.dataset.qilyCopyLabel||'内容',f=b.nextElementSibling;cp(v).then(function(){if(f){f.textContent='已复制'+l;f.classList.add('is-visible');setTimeout(function(){f.classList.remove('is-visible');},1800);}if(confirm(l+' '+v+' 已复制。是否现在打开网页？'))window.open(v,'_blank','noopener,noreferrer');});});});})();
 </script>
-<script defer src="/assets/cn-translate-baidu-v1.js?v=20261017-cn-mainland-nmt-v2&header_sha=63f95edd14c0"></script>
+<script defer src="/assets/cn-translate-baidu-v1.js?v=20261225-nav-top-v3"></script>
 <script defer src="/assets/cn-footer-actions-v1.js?v=20261225-com-axis-v1"></script>
 <script defer src="/assets/cn-nav-rail-v1.js?v=20261224src1"></script>
 <script defer data-cn-native-prefetch="v2" src="/assets/site-native-prefetch-v1.js?v=ea5701e39d92"></script>
