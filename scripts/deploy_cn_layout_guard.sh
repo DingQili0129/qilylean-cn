@@ -87,4 +87,4 @@ echo "SWITCHED current -> $REL (rollback: $CUR)"
 curl -fsS https://qilylean.cn/archive/profile/ai/ | grep -o 'class="chat"' | head -1
 curl -fsS https://qilylean.cn/ | grep -o '先看与您决策' | head -1
 echo "CN DEPLOY OK"
-# ai-entry-remove-20261219 cn sync trigger dual-fix-v42
+# home-dual-layout-20261219-v42 cn sync trigger dual-fix-v42
