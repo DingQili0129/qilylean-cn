@@ -1,0 +1,24 @@
+name: QilyLean International Release Guard
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: qily-international-release-guard-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  accepted-site-integrity:
+    name: accepted-site-integrity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout proposed site source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check accepted international release and prevent route loss
+        run: python3 .github/scripts/international_release_guard.py
