@@ -1,0 +1,12 @@
+name: cn sync trigger v48
+on:
+  push:
+    paths:
+      - '.github/workflows/cn-sync-trigger-v48-20261220.yml'
+  workflow_dispatch:
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request CN sync v47 v48
+        run: echo "cmd synchronizeCN v48 remove plane image keep video plus v47 bottom dual filing contact card overflow"

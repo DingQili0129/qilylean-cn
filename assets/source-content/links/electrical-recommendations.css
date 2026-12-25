@@ -1,0 +1,30 @@
+:where(main[data-cn-source-content]) .qily-electrical-recommendations{margin:0 0 28px;padding:24px;border:1px solid #b9d9d4;border-radius:12px;background:#f7fbfa}
+:where(main[data-cn-source-content]) .qily-electrical-recommendations__head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
+:where(main[data-cn-source-content]) .qily-electrical-recommendations__head h2{margin:0;color:#0f4b5a;font-size:26px;line-height:1.35}
+:where(main[data-cn-source-content]) .qily-electrical-recommendations__badge{flex:none;padding:5px 10px;border:1px solid #d8bf8a;border-radius:999px;background:#fff4d6;color:#755414;font-size:15px;line-height:1.5}
+:where(main[data-cn-source-content]) .qily-electrical-recommendations__note{margin:0 0 20px;color:#5f7474;font-size:17px;line-height:1.65}
+:where(main[data-cn-source-content]) .qily-electrical-recommendations__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+:where(main[data-cn-source-content]) .qily-electrical-recommendation{display:flex;flex-direction:column;min-width:0;padding:20px;border:1px solid #d5e4e3;border-radius:10px;background:#fff}
+:where(main[data-cn-source-content]) .qily-electrical-recommendation__brand{margin:0 0 8px;color:#607574;font-size:14px;font-weight:750;line-height:1.5;letter-spacing:.04em;overflow-wrap:anywhere}
+:where(main[data-cn-source-content]) .qily-electrical-recommendation h3{margin:0 0 12px;color:#0f4b5a;font-size:22px;line-height:1.4}
+:where(main[data-cn-source-content]) .qily-electrical-recommendation__overview{margin:0 0 20px;color:#244c4e;font-size:17px;line-height:1.7}
+:where(main[data-cn-source-content]) .qily-electrical-recommendation__link{display:inline-flex;align-items:center;align-self:flex-start;gap:6px;min-height:44px;margin-top:auto;padding:8px 12px;border:1px solid #b9d9d4;border-radius:8px;background:#fff;color:#0f4b5a;font-size:17px;font-weight:750;line-height:1.5;text-decoration:none}
+:where(main[data-cn-source-content]) .qily-electrical-recommendation__link:hover{border-color:#178b94;background:#f3faf8}
+:where(main[data-cn-source-content]) .qily-electrical-recommendation__link:focus-visible{outline:3px solid rgba(23,139,148,.25);outline-offset:3px}
+@media(max-width:1000px){:where(main[data-cn-source-content]) .qily-electrical-recommendations__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){:where(main[data-cn-source-content]) .qily-electrical-recommendations{padding:18px}
+:where(main[data-cn-source-content]) .qily-electrical-recommendations__head{align-items:flex-start;flex-wrap:wrap;gap:10px}
+:where(main[data-cn-source-content]) .qily-electrical-recommendations__head h2{font-size:23px}
+:where(main[data-cn-source-content]) .qily-electrical-recommendations__grid{grid-template-columns:1fr}
+:where(main[data-cn-source-content]) .qily-electrical-recommendation{padding:18px}}
+main:where([data-cn-source-content]):is(#main,#qilyResourcePublicDirectory) .qily-electrical-recommendation__link{border:2px solid #0f4b5a!important;background:#f3e5c3!important;color:#17322d!important;padding:14px 28px!important;min-height:52px!important;font-weight:900!important;border-radius:999px!important}
+
+main:where([data-cn-source-content]):is(#main,#qilyResourcePublicDirectory)[data-qily-public-tech-directory="v2"] .qily-electrical-recommendation__link{border:2px solid #0f4b5a!important;background:#f3e5c3!important;color:#17322d!important;padding:14px 28px!important;min-height:52px!important;font-weight:900!important;border-radius:999px!important}
+
+/* 20261212 industry collaboration cards */
+main#main .qily-industry-collaboration__media{display:block;margin:-20px -20px 16px;overflow:hidden;border-radius:10px 10px 0 0}
+main#main .qily-industry-collaboration__media img{display:block;width:100%;height:150px;object-fit:cover}
+main#main .qily-industry-collaboration .qily-electrical-recommendation__link{margin-top:auto}
+main#main .qily-industry-collaboration__card--soon{background:#f7fbfa!important;border-style:dashed!important}
+main#main .qily-industry-collaboration__soon{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border:2px dashed #9db8b5;border-radius:999px;color:#5f7474;background:#fff;font-weight:900}
+@media(max-width:560px){main#main .qily-industry-collaboration__media{margin:-18px -18px 14px}}

@@ -1,8 +1,0 @@
-{
-  "schema": 1,
-  "target": "qilylean.cn",
-  "mode": "probe",
-  "production": false,
-  "reference_commit": "3c955d23f58a12bf0f187e3053ebe2aea949c355",
-  "files": []
-}

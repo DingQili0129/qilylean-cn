@@ -1,0 +1,88 @@
+name: probe52b-20261216
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe52b
+        run: |
+          python3 -u - <<'PY'
+          import os,re,urllib.request,json,collections,difflib
+          UA={'User-Agent':'Mozilla/5.0 probe52b'}
+          def fetch(u):
+            try:
+              r=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=25)
+              return r.status,r.read().decode('utf-8','ignore')
+            except Exception as e: return str(e),''
+          def ctx(s,n,w=200,k=2):
+            o=[];i=0
+            for _ in range(k):
+              j=s.find(n,i)
+              if j<0: break
+              o.append(repr(s[max(0,j-80):j+w]));i=j+len(n)
+            return o
+          # site-data
+          print('LOCAL site-data',open('qilylean/site-data.json',encoding='utf-8').read()[:1500])
+          st,sd=fetch('https://qilylean.cn/qilylean/site-data.json?cb=p52b')
+          print('CN site-data',st,sd[:1500])
+          # repo cross/icp
+          texts={}
+          for root,dirs,files in os.walk('.'):
+            dirs[:]=[d for d in dirs if d not in ('.git','.github')]
+            for f in files:
+              if f.endswith(('.html','.js','.css','.json','.xml')):
+                fp=os.path.join(root,f)
+                texts[fp]=open(fp,encoding='utf-8',errors='ignore').read()
+          for pat in ['湘ICP备','湘公网安备','中国站','国内站','qilylean.cn','beian.miit']:
+            hits=[fp for fp,s in texts.items() if pat in s]
+            print('PAT',pat,'files',len(hits),'sample',hits[:8])
+            if hits: print(' ctx',ctx(texts[hits[0]],pat,220,2))
+          idx=texts.get('./index.html','')
+          print('IDX canonical',re.findall(r'rel="canonical"[^>]*',idx),'hreflang',re.findall(r'hreflang[^>]*',idx))
+          print('IDX 中国 ctx',ctx(idx,'中国',220,3))
+          print('IDX footer ctx',ctx(idx,'</footer>',300,1))
+          # cn pages
+          pages={}
+          for p in ['/','/audience/executives/','/archive/knowledge/terminology/']:
+            st,s=fetch('https://qilylean.cn'+p+'?cb=p52b')
+            pages[p]=s;print('CN',p,st,len(s))
+          home,ex,term=pages['/'],pages['/audience/executives/'],pages['/archive/knowledge/terminology/']
+          print('HOME assets',sorted(set(re.findall(r'(?:href|src)="?(/assets/[^\" >]+\.(?:css|js)[^\" >]*)',home))))
+          print('IDX assets',sorted(set(re.findall(r'(?:href|src)="?(/assets/[^\" >]+\.(?:css|js)[^\" >]*)',idx))))
+          print('EXEC assets',sorted(set(re.findall(r'(?:href|src)="?(/assets/[^\" >]+\.(?:css|js)[^\" >]*)',ex))))
+          def ids(s): return set(re.findall(r'id="?([a-zA-Z0-9_-]+)',s))
+          def classes(s): return set(c for grp in re.findall(r'class="([^"]+)"',s) for c in grp.split())
+          print('HOME only ids',sorted(ids(home)-ids(idx))[:60])
+          print('IDX only ids',sorted(ids(idx)-ids(home))[:60])
+          print('HOME only classes',sorted(classes(home)-classes(idx))[:80])
+          print('IDX only classes',sorted(classes(idx)-classes(home))[:80])
+          rt=texts.get('./archive/knowledge/terminology/index.html','')
+          print('TERM only ids',sorted(ids(term)-ids(rt))[:60])
+          print('TERM only classes',sorted(classes(term)-classes(rt))[:80])
+          secs=re.findall(r'href="?/archive/knowledge/terminology/([a-z-]+)/"?[^>]*>([^<]*\(\d+\))',term)
+          print('SECTIONS',secs,'sum',sum(int(re.search(r'\((\d+)\)',t).group(1)) for _,t in secs))
+          print('DECISION dt labels',collections.Counter(re.findall(r'<dt[^>]*>([^<]+)</dt>',ex)))
+          print('DECISION card count guess',ex.count('decision-card'),ex.count('aud-card'),len(re.findall(r'<article',ex)))
+          for slug in ['st','fat']:
+            m=re.search(r'data-term-slug="?'+slug+r'"?.{0,900}',term,re.S)
+            print('TERM',slug,repr(m.group(0)[:900]) if m else None)
+          print('TERM 自拟 codes ctx',ctx(term,'站内自拟编码',260,4))
+          print('HOME role ctx',ctx(home,'按角色进入',600,1))
+          print('HOME ICP ctx',ctx(home,'湘ICP备',260,2))
+          print('EXEC ICP ctx',ctx(ex,'湘ICP备',260,2))
+          # css diffs
+          for u in ['/assets/destination-shell/assets/qilylean-vi-v2.css','/assets/destination-shell/assets/site.css','/assets/qily-home-conversion-v1.css','/assets/cn-footer-actions-v1.css','/assets/cn-translate-baidu-v1.css']:
+            st,s=fetch('https://qilylean.cn'+u+'?cb=p52b')
+            ls=texts.get('.'+u,'')
+            d=list(difflib.unified_diff(ls.splitlines(),s.splitlines(),lineterm='',n=1))
+            print('CSSDIFF',u,st,'cn',len(s),'repo',len(ls),'difflines',len(d))
+            for line in d[:40]: print(' ',line[:220])
+          # sitemap
+          rsm=texts.get('./sitemap.xml','')
+          print('REPO sitemap loc domains',collections.Counter(re.findall(r'<loc>https://([^/<]+)',rsm)),'audience',[x for x in re.findall(r'<loc>([^<]+)</loc>',rsm) if 'audience' in x])
+          st,sm=fetch('https://qilylean.cn/sitemap.xml?cb=p52b')
+          print('CN sitemap audience/termsec',[x for x in re.findall(r'<loc>([^<]+)</loc>',sm) if 'audience' in x or '/terminology/' in x][:30])
+          PY

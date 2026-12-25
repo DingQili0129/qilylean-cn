@@ -1,0 +1,57 @@
+name: cn-cache-bust-v45-20261219
+on:
+  push:
+    paths:
+      - '.github/workflows/cn-cache-bust-v45-20261219.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch deploy script cache bust
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path('scripts/deploy_cn_layout_guard.sh')
+          t = p.read_text()
+          orig = t
+          t = t.replace('# cn-checklist-20261219-v43 cn sync trigger', '# cn-cache-bust-20261219-v45 server pull fresh scripts')
+          anchor = 'RAW_FALLBACK="https://raw.githubusercontent.com/DingQili0129/qilylean-cn/main"\n'
+          assert anchor in t, 'anchor missing'
+          if 'CB="v45-' not in t:
+              t = t.replace(anchor, anchor + 'CB="v45-$(date +%s)-$$"\necho "CACHE-BUST v45 cb=$CB"\n', 1)
+          t = t.replace('"$RAW/$f"', '"$RAW/$f?cb=$CB"')
+          t = t.replace('"$RAW_FALLBACK/$f"', '"$RAW_FALLBACK/$f?cb=$CB"')
+          t = t.replace('.png" -o park.png', '.png?cb=$CB" -o park.png')
+          t = t.replace('curl --connect-timeout', 'curl -H "Cache-Control: no-cache" -H "Pragma: no-cache" --connect-timeout')
+          t = t.replace('curl -fsSL "$RAW/', 'curl -fsSL -H "Cache-Control: no-cache" -H "Pragma: no-cache" "$RAW/')
+          assert '"$RAW/$f"' not in t and '"$RAW_FALLBACK/$f"' not in t, 'stale url left'
+          assert '# cn-cache-bust-20261219-v45' in t, 'marker missing'
+          n = t.count('?cb=$CB')
+          print('cb urls', n)
+          assert n >= 7, n
+          assert t != orig
+          p.write_text(t)
+          print('patched')
+          PY
+          bash -n scripts/deploy_cn_layout_guard.sh
+          head -20 scripts/deploy_cn_layout_guard.sh
+          grep -n 'cb=$CB' scripts/deploy_cn_layout_guard.sh | head -30
+      - name: commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add scripts/deploy_cn_layout_guard.sh
+          git diff --cached --quiet && echo 'no change' && exit 0
+          git commit -m 'cache bust v45 marker ensure server pulls fresh scripts [skip ci]'
+          git push
+      - name: purge jsdelivr cache
+        run: |
+          for f in scripts/deploy_cn_layout_guard.sh scripts/patch_layout_guard.py scripts/restore_qilylean_ai.py scripts/patch_cn_compliance.py scripts/fix_v20.py scripts/remove_qilylean_ai_entry.py scripts/cn_checklist_patch.py qilylean-ai.js qilylean-ai-paste.js qilylean-ai-speech.js qilylean-ai-export.js index.html; do
+            echo "purge $f"
+            curl -sS -m 20 "https://purge.jsdelivr.net/gh/DingQili0129/qilylean-cn@main/$f" || true
+            echo
+          done

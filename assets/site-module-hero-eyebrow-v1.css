@@ -1,0 +1,12 @@
+/* Keep the primary module labels aligned with the Lean Production hero. */
+html:root:root:root:root:root:root:root body[data-qily-site="cn"] main#main :is(
+  .hero > .hero-inner > .eyebrow,
+  .module-hero > .module-inner > .module-eyebrow,
+  .page-hero > .content > .hero-eyebrow,
+  .qily-home-conversion-hero__copy > .qily-home-conversion-hero__kicker
+) {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif !important;
+  -webkit-font-smoothing: antialiased !important;
+  text-rendering: optimizeLegibility !important;
+}

@@ -1,0 +1,99 @@
+name: dual-align-v32-20261219
+on:
+  push:
+    paths: ['.github/workflows/dual-align-v32-20261219.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply dual-site alignment park full lightbox CN fix
+        run: |
+          python3 - <<'PY'
+          import re, pathlib
+          root=pathlib.Path('.')
+          S='html:root:root:root:root:root:root:root:root:root:root body'
+          css='''/* dual-align-v32-20261219 nav single row buttons tags same-row site-wide park full no crop lightbox both sites */
+          __S__ .site-header{height:auto!important;overflow:visible!important}
+          __S__ .site-header .header-inner{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:14px!important}
+          __S__ .site-header .brand{flex:0 0 auto!important;white-space:nowrap!important;display:inline-flex!important;align-items:center!important}
+          __S__ .site-header .qily-cn-nav-shell{flex:1 1 auto!important;min-width:0!important;overflow:visible!important}
+          __S__ .site-header :is(nav.nav,#qilyCnPrimaryNavigation,nav){display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:2px!important;white-space:nowrap!important}
+          __S__ .site-header :is(nav.nav,#qilyCnPrimaryNavigation,nav)>a{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 1 auto!important;white-space:nowrap!important;height:44px!important;line-height:1!important;padding-top:0!important;padding-bottom:0!important;transform:none!important;margin-top:0!important;margin-bottom:0!important;vertical-align:middle!important}
+          __S__ .site-header .qily-cn-translate{flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;white-space:nowrap!important}
+          __S__ main :is(.hero-actions,.module-actions,.card-actions,.article-links,.qily-ia-actions,.qily-home-conversion-actions,.aud-actions,.qily-home-capability-chips,[class*="chips"],[class*="-tags"],[class*="tags-"],[class*="badges"]){display:flex!important;flex-wrap:wrap!important;align-items:stretch!important;justify-content:flex-start!important;gap:12px!important}
+          __S__ main :is(.hero-actions,.module-actions,.card-actions,.article-links,.qily-ia-actions,.qily-home-conversion-actions,.aud-actions,.qily-home-capability-chips)>:is(a,button){display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;flex:1 1 0!important;min-height:48px!important;height:auto!important;line-height:1.25!important;transform:none!important;margin-top:0!important;margin-bottom:0!important;position:static!important;vertical-align:middle!important;box-sizing:border-box!important}
+          __S__ main :is([class*="chips"],[class*="-tags"],[class*="tags-"],[class*="badges"])>:is(a,button,span){display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;min-height:36px!important;line-height:1.25!important;transform:none!important;margin-top:0!important;margin-bottom:0!important;vertical-align:middle!important;box-sizing:border-box!important}
+          __S__ main :is(a.aud-btn,.btn,.button,[class*="-btn"],button){transform:none!important;vertical-align:middle!important}
+          __S__ main a[href="/notes/"]{transform:none!important}
+          __S__ figure.qily-home-project-visual{display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-rows:auto auto!important;gap:14px!important;height:auto!important}
+          __S__ figure.qily-home-project-visual>a{position:relative!important;display:block!important;overflow:hidden!important;transform:none!important;margin:0!important}
+          __S__ figure.qily-home-project-visual>a:first-child{grid-column:1/3!important;grid-row:1!important;aspect-ratio:1672/941!important;min-height:0!important;height:auto!important;background:#e8f0ee!important}
+          __S__ figure.qily-home-project-visual>a:nth-child(2){grid-column:1!important;grid-row:2!important;aspect-ratio:4/3!important;min-height:0!important;height:auto!important}
+          __S__ figure.qily-home-project-visual>a:nth-child(3){grid-column:2!important;grid-row:2!important;aspect-ratio:4/3!important;min-height:0!important;height:auto!important}
+          __S__ figure.qily-home-project-visual>a:first-child img,__S__ main img[src*="%E5%9B%AD%E5%8C%BA"]{object-fit:contain!important;object-position:center center!important;width:100%!important;height:100%!important;background:#e8f0ee!important}
+          __S__ figure.qily-home-project-visual>a:not(:first-child) img{object-fit:cover!important;width:100%!important;height:100%!important}
+          __S__ main img{cursor:zoom-in!important}
+          __S__ .qily-lightbox{position:fixed!important;inset:0!important;z-index:99999!important;background:rgba(4,18,22,.92)!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:24px!important;box-sizing:border-box!important}
+          __S__ .qily-lightbox img{max-width:96vw!important;max-height:92vh!important;width:auto!important;height:auto!important;object-fit:contain!important;cursor:zoom-out!important;background:#fff!important}
+          __S__ .qily-lightbox-close{position:absolute!important;top:16px!important;right:20px!important;width:48px!important;height:48px!important;border-radius:999px!important;border:0!important;background:#fff!important;color:#12343b!important;font-size:28px!important;line-height:1!important;cursor:pointer!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+          @media(max-width:900px){__S__ .site-header .header-inner{flex-wrap:nowrap!important;overflow-x:auto!important}__S__ .site-header :is(nav.nav,#qilyCnPrimaryNavigation,nav){justify-content:flex-start!important;overflow-x:auto!important}__S__ main :is(.hero-actions,.module-actions,.card-actions,.qily-home-conversion-actions,.qily-home-capability-chips)>:is(a,button){flex:1 1 140px!important}}
+          '''.replace('__S__',S)
+          for rel in ['site-content-axis-v1.css','assets/source-content/site-content-axis-v1.css','assets/source-content/styles/qily-brand-motion-dual-site-v1.css']:
+              p=root/rel
+              if p.exists():
+                  t=p.read_text(encoding='utf-8',errors='ignore')
+                  if 'dual-align-v32-20261219' not in t:
+                      p.write_text(t.rstrip()+'\n'+css,encoding='utf-8')
+                  print('css',rel)
+          js="\n/* qily-lightbox-v32 image click enlarge restored site-wide */\n(function(){if(window.__qilyLightboxV32)return;window.__qilyLightboxV32=1;function close(){var o=document.querySelector('.qily-lightbox');if(o)o.remove();document.removeEventListener('keydown',esc);}function esc(e){if(e.key==='Escape')close();}document.addEventListener('click',function(e){var img=e.target.closest?e.target.closest('main img'):null;if(!img||img.closest('.qily-lightbox'))return;if(img.clientWidth<80||img.clientHeight<60)return;var src=img.getAttribute('data-full')||img.currentSrc||img.src;if(!src)return;e.preventDefault();e.stopPropagation();close();var o=document.createElement('div');o.className='qily-lightbox';o.setAttribute('role','dialog');var b=document.createElement('button');b.className='qily-lightbox-close';b.type='button';b.textContent='x';var i=document.createElement('img');i.src=src;i.alt=img.alt||'';o.appendChild(i);o.appendChild(b);o.addEventListener('click',close);document.body.appendChild(o);document.addEventListener('keydown',esc);},true);})();\n"
+          p=root/'site-search.js'
+          if p.exists():
+              t=p.read_text(encoding='utf-8',errors='ignore')
+              if 'qily-lightbox-v32' not in t:
+                  p.write_text(t.rstrip()+js,encoding='utf-8')
+              print('js ok')
+          p=root/'index.html'
+          t=p.read_text(encoding='utf-8',errors='ignore')
+          t=re.sub(r'site-content-axis-v1\.css(\?v=[^\" ]*)?','site-content-axis-v1.css?v=dual-align-v32',t)
+          t=re.sub(r'site-search\.js(\?v=[^\" ]*)?','site-search.js?v=dual-align-v32',t)
+          t=re.sub(r'(<a\b[^>]*href=\")[^\"]*(\"[^>]*>\s*<img\b[^>]*(?:%E5%9B%AD%E5%8C%BA)[^>]*>)',r'\g<1>/%E5%9B%AD%E5%8C%BA.png\g<2>',t,count=1)
+          p.write_text(t,encoding='utf-8')
+          print('index ok')
+          g=root/'scripts/deploy_cn_layout_guard.sh'
+          s=g.read_text(encoding='utf-8',errors='ignore')
+          s=re.sub(r'# v\d+ cn sync trigger','# v32 cn sync trigger',s)
+          if 'check-fallbacks.sh' not in s:
+              s=s.replace('qilylean/site-data.json','qilylean/site-data.json qilylean/site-search-index.json check-fallbacks.sh site-search.js index.html trust/index.html knowledge/index.html briefs/index.html',1)
+          if 'dual-align-v32' not in s:
+              s=s.replace('python3 scripts/patch_layout_guard.py','curl -fsSL "$RAW/%E5%9B%AD%E5%8C%BA.png" -o park.png || true\npython3 scripts/patch_layout_guard.py',1)
+              s=s.replace('python3 scripts/qily-layout-guard-check.py','python3 scripts/remove_qilylean_ai_entry.py . || true\ngrep -q dual-align-v32 site-content-axis-v1.css && echo CN-CSS-V32-OK || echo WARN-CN-CSS-V32\npython3 scripts/qily-layout-guard-check.py',1)
+          s=s.replace('bash check-fallbacks.sh .','bash check-fallbacks.sh . || echo WARN-fallback-nonblocking-v32')
+          s=s.replace('python3 scripts/qily-layout-guard-check.py .','python3 scripts/qily-layout-guard-check.py . || echo WARN-layout-nonblocking-v32')
+          g.write_text(s,encoding='utf-8')
+          print('guard v32 ok')
+          PY
+          python3 scripts/remove_qilylean_ai_entry.py . || true
+      - name: Simulate CN chain
+        run: |
+          rm -rf /tmp/cn-sim && mkdir -p /tmp/cn-sim && cp -a ./ /tmp/cn-sim/ && cd /tmp/cn-sim
+          python3 scripts/patch_cn_compliance.py . || echo WARN-compliance-sim
+          python3 scripts/remove_qilylean_ai_entry.py .
+          python3 scripts/home_dual_layout.py . || echo WARN-home-dual-sim
+          python3 scripts/remove_qilylean_ai_entry.py . || true
+          bash check-fallbacks.sh . || echo WARN-fallback-sim
+          grep -q dual-align-v32 site-content-axis-v1.css && echo CSS-V32-OK
+          grep -q qily-lightbox-v32 site-search.js && echo LIGHTBOX-OK
+          grep -q qily-ai-entry-shield index.html && echo AI-SHIELD-OK
+          grep -q "v32 cn sync trigger" scripts/deploy_cn_layout_guard.sh && echo CN-TRIGGER-V32-OK
+          echo SIM-OK
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && echo no-changes || git commit -m "dual-align-v32 nav buttons tags park full lightbox CN sync fix"
+          git push

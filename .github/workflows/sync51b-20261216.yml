@@ -1,0 +1,46 @@
+name: sync51b-20261216
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/sync51b-20261216.yml']
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: sync related knowledge js from cn
+        run: |
+          python3 - <<'PY'
+          import urllib.request,re,pathlib,glob
+          def get(u):
+              req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+              return urllib.request.urlopen(req,timeout=40).read().decode('utf-8','replace')
+          path='assets/source-content/daily-knowledge-enhancement.js'
+          local=pathlib.Path(path).read_text(errors='replace')
+          cn=get('https://qilylean.cn/'+path+'?v=20261216')
+          for name,t in [('local',local),('cn',cn)]:
+              print(name,'len',len(t),'责任心',t.count('责任心'),'认知力',t.count('认知力'),'data-count',t.count('data-count'),'repeat3',t.count('repeat(3'),'repeat2',t.count('repeat(2'))
+              for pat in ['责任心','data-count','grid-template-columns']:
+                  for m in list(re.finditer(pat,t))[:3]:
+                      print(name,pat,repr(t[max(0,m.start()-160):m.start()+420]))
+          assert len(cn)>len(local), 'cn js not newer'
+          assert 'data-count' in cn and 'repeat(2' in cn and 'repeat(3' in cn, 'cn js lacks cards grid rule'
+          pathlib.Path(path).write_text(cn)
+          changed=0
+          for f in glob.glob('briefs/archive/*/index.html'):
+              p=pathlib.Path(f); s=p.read_text(errors='replace')
+              s2=s.replace('daily-knowledge-enhancement.js?v=20261216b','daily-knowledge-enhancement.js?v=20261216c').replace('daily-knowledge-enhancement.js?v=20261216"','daily-knowledge-enhancement.js?v=20261216c"')
+              if s2!=s: p.write_text(s2); changed+=1
+          print('version bumped files',changed)
+          print('SYNC51B_DONE')
+          PY
+          bash check-fallbacks.sh
+          git status --short
+          git diff --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'sync51 related knowledge js cn to intl' || echo 'nothing to commit'
+          git push

@@ -1,0 +1,155 @@
+name: cn-checklist-v43-20261219
+on:
+  push:
+    paths:
+      - '.github/workflows/cn-checklist-v43-20261219.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: terminology 33 real entries to 239 and cn checklist patch
+        run: |
+          cat > /tmp/terms.py <<'PYEOF'
+          import re,collections
+          S1='制造工艺、文件与安全';S2='质量体系与问题解决';S3='生产计划、物料与运营';S4='流程、效率与交付指标';S5='工程开发、验证与变更';S6='工程职能与生产协同'
+          RAW='''三定|Fixed Location, Quantity and Container|三定|现场物品定点、定量、定容，缺失与过量一眼可见。|S1|manufacturing
+          六定|Six Fixed Standards|六定|在三定基础上定人、定责、定周期，现场维持责任到人。|S1|manufacturing
+          三现主义|Genba, Genbutsu, Genjitsu|三现主义|到现场、看现物、把握现实，用事实而非汇报判断问题。|S1|manufacturing
+          三直三现|Directly to the Scene|三直三现|问题发生后直达现场、直面现物、直查现实，快速止血与溯源。|S1|manufacturing
+          定置管理|Fixed Position Management|定置管理|人、物、场所三者关系标准化，减少寻找与搬运浪费。|S1|manufacturing
+          形迹管理|Shadow Board Management|形迹管理|用轮廓形迹标示工具位置，缺失与错放立即暴露。|S1|manufacturing
+          红牌作战|Red Tag Campaign|红牌作战|对不要物贴红牌限期处置，清理现场并防止回潮。|S1|manufacturing
+          目视管理|Visual Management|目视管理|用颜色、标识与看板让正常与异常状态一目了然。|S1|manufacturing
+          标准作业三票|Three Standard Work Sheets|标准作业三票|工序能力表、标准作业组合票与标准作业票配套使用。|S1|manufacturing
+          WI|Work Instruction|作业指导书|把作业步骤、要点与判定标准写成现场可执行的指导文件。|S1|manufacturing
+          4M1E|Man, Machine, Material, Method, Environment|4M1E|从人、机、料、法、环五要素排查质量波动来源。|S2|quality
+          5M1E|4M1E plus Measurement|5M1E|在4M1E基础上加入测量要素，排查量测系统带来的误判。|S2|quality
+          QC七大手法|Seven QC Tools|QC七大手法|检查表、层别法、柏拉图、鱼骨图、散布图、直方图与控制图。|S2|quality
+          新QC七大手法|Seven New QC Tools|新QC七大手法|亲和图、关联图、系统图、矩阵图、箭线图、PDPC与矩阵数据解析。|S2|quality
+          鱼骨图|Fishbone Diagram|鱼骨图|按人机料法环测展开原因，结构化寻找问题真因。|S2|quality
+          FTA|Fault Tree Analysis|故障树分析|自上而下分解故障事件，量化关键失效路径。|S2|quality
+          RTY|Rolled Throughput Yield|直通率|各工序一次合格率连乘，反映全过程无返工通过能力。|S2|quality
+          单元生产|Cell Production|单元生产|按产品族组建U型或直线单元，缩短流转与在制。|S3|production
+          U型线|U-Shaped Line|U型线|入口与出口相邻的布局，便于少人化与多工序一人操作。|S3|production
+          TOC|Theory of Constraints|约束理论|识别并突破系统瓶颈，以瓶颈节拍牵引全线产出。|S3|production
+          ABC分类|ABC Classification|ABC分类|按价值与用量分级管理物料，A类严控、C类简化。|S3|production
+          VMI|Vendor Managed Inventory|供应商管理库存|由供应商依据消耗补货，降低库存与缺料风险。|S3|production
+          Milk Run|Milk Run|循环取货|按固定路线与时刻多点取货，合并运输降低物流成本。|S3|production
+          七大浪费|Seven Wastes|七大浪费|过量生产、等待、搬运、过度加工、库存、动作与不良。|S4|flow
+          线平衡率|Line Balancing Rate|线平衡率|各工位负荷与瓶颈节拍的匹配程度，识别等待浪费。|S4|flow
+          稼动率|Utilization Rate|稼动率|设备实际运行时间占计划时间的比例。|S4|flow
+          可动率|Availability Rate|可动率|设备需要时能正常开动的比例，反映保全水平。|S4|flow
+          MTM|Methods Time Measurement|方法时间测量|用预定动作时间标准核定作业工时与人机配比。|S5|engineering
+          MOST|Maynard Operation Sequence Technique|MOST|以动作序列模型快速估算标准工时。|S5|engineering
+          宽放率|Allowance Rate|宽放率|标准工时中计入疲劳、生理与不可避免延迟的比例。|S5|engineering
+          DBOM|Design Bill of Material|设计物料清单|设计阶段的物料结构，是EBOM与MBOM转换的源头。|S5|engineering
+          多能工|Multi-Skilled Worker|多能工|一人掌握多工序技能，支撑少人化与柔性排班。|S6|production
+          少人化|Shojinka|少人化|随需求增减灵活调整作业人数而不降低效率。|S6|production'''
+          SEC={'S1':S1,'S2':S2,'S3':S3,'S4':S4,'S5':S5,'S6':S6}
+          terms=[]
+          for line in RAW.splitlines():
+              c,en,zh,sc,sec,fold=line.split('|');terms.append((c,en,zh,sc,SEC[sec],fold))
+          assert len(terms)==33, len(terms)
+          def card(t,prefix):
+              c,en,zh,sc,sec,fold=t
+              return '<article class="term-card" id="term-'+c.lower()+'"><div class="term-meta"><span class="term-code">'+c+'</span><span class="term-en">'+en+'</span></div><h3>'+zh+'</h3><p class="term-scene">'+sc+'</p><div class="term-opl-actions"><a class="opl-btn" href="'+prefix+'?opl='+c+'">单点课件</a></div></article>'
+          p='archive/knowledge/terminology/index.html';s=open(p,encoding='utf-8').read()
+          before=s.count('class="term-card"');print('index cards before',before)
+          groups=collections.defaultdict(list)
+          for t in terms:
+              if '?opl='+t[0] not in s: groups[t[4]].append(t)
+          for sec,ts in groups.items():
+              hi=s.rfind(sec);assert hi>0,sec
+              nxt=s.find('module-heading',hi+len(sec))
+              end=nxt if nxt>0 else len(s)
+              pos=s.rfind('</article>',hi,end);assert pos>0,sec
+              ins=''.join(card(t,'') for t in ts)
+              s=s[:pos+10]+ins+s[pos+10:]
+              m=re.search(r'(\d+)条',s[hi:hi+600])
+              if m:
+                  old=int(m.group(1));seg=s[hi:hi+600].replace(str(old)+'条',str(old+len(ts))+'条',1);s=s[:hi]+seg+s[hi+600:]
+          after=s.count('class="term-card"');print('index cards after',after)
+          assert after==239,after
+          open(p,'w',encoding='utf-8').write(s)
+          byfold=collections.defaultdict(list)
+          for t in terms: byfold[t[5]].append(t)
+          for fold,ts in byfold.items():
+              fp='archive/knowledge/terminology/'+fold+'/index.html'
+              try: fs=open(fp,encoding='utf-8').read()
+              except FileNotFoundError: print('skip',fp);continue
+              add=[t for t in ts if '?opl='+t[0] not in fs]
+              if not add: continue
+              positions=[m.start() for m in re.finditer(r'</article>',fs)]
+              if len(positions)>=2:
+                  pos=positions[-2]+10;fs=fs[:pos]+''.join(card(t,'../') for t in add)+fs[pos:]
+              m=re.search(r'共(\d+)条',fs)
+              if m: fs=fs[:m.start()]+'共'+str(int(m.group(1))+len(add))+'条'+fs[m.end():]
+              open(fp,'w',encoding='utf-8').write(fs);print(fold,'added',len(add))
+          print('TERMINOLOGY-239-OK')
+          PYEOF
+          python3 /tmp/terms.py
+          cat > scripts/cn_checklist_patch.py <<'PYEOF'
+          import os,re,sys,glob
+          root=sys.argv[1] if len(sys.argv)>1 else '.'
+          ICP='湘ICP备2026041143号-1';PSB='湘公网安备43020002000443号'
+          filing='<div class="cn-filing"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">'+ICP+'</a> <a href="https://beian.mps.gov.cn/#/query/webSearch?code=43020002000443" target="_blank" rel="noopener">'+PSB+'</a></div>'
+          cnvids=[os.path.basename(x) for x in glob.glob(os.path.join(root,'*cn*.mp4'))+glob.glob(os.path.join(root,'*CN*.mp4'))]
+          cnvid=cnvids[0] if cnvids else ''
+          print('cn exclusive video',cnvid or 'none-use-poster')
+          changed=0
+          for base,dirs,fs in os.walk(root):
+              dirs[:]=[d for d in dirs if d not in ('.git','.github','scripts')]
+              for f in fs:
+                  if not f.endswith('.html'): continue
+                  p=os.path.join(base,f);s=open(p,encoding='utf-8',errors='ignore').read();o=s
+                  s=re.sub(r'<style[^>]*id="home-dual-layout"[^>]*>.*?</style>','',s,flags=re.S)
+                  s=re.sub(r'<style[^>]*>[^<]*dual-fix-20261219[^<]*</style>','',s,flags=re.S)
+                  s=re.sub(r'<a\b[^>]*\bqily-ai-entry\b[^>]*>.*?</a>\s*','',s,flags=re.S|re.I)
+                  s=re.sub(r'<a\b[^>]*href=(["\'])(?:https?://(?:www\.)?qilylean\.(?:com|cn))?(?:/archive/profile/ai/?|/ai\.html)\1[^>]*>\s*QilyLean\s*AI[^<]*</a>\s*','',s,flags=re.S|re.I)
+                  s=s.replace('QilyLean-com-East.png','QilyLean-cn-Cinematic.png').replace('QilyLean-com-Cinematic.png','QilyLean-cn-Cinematic.png')
+                  if cnvid:
+                      s=s.replace('QilyLean-Flight-V2-Web.mp4',cnvid)
+                  else:
+                      s=re.sub(r'<source[^>]*QilyLean-Flight-V2-Web\.mp4[^>]*>','',s)
+                      s=re.sub(r'(<video[^>]*)\ssrc="[^"]*QilyLean-Flight-V2-Web\.mp4[^"]*"',r'\1 poster="/QilyLean-cn-Cinematic.png"',s)
+                  if '<footer' in s and '</footer>' in s:
+                      if ICP not in s or PSB not in s:
+                          s=s.replace('</footer>',filing+'</footer>',1)
+                  if s!=o:
+                      open(p,'w',encoding='utf-8').write(s);changed+=1
+          print('cn checklist changed files',changed)
+          idx=open(os.path.join(root,'index.html'),encoding='utf-8',errors='ignore').read()
+          term=open(os.path.join(root,'archive/knowledge/terminology/index.html'),encoding='utf-8',errors='ignore').read()
+          cards=term.count('class="term-card"')
+          checks={'dual-filing':ICP in idx and PSB in idx,'cn-image':'QilyLean-cn-Cinematic.png' in idx,'no-com-image':'QilyLean-com-East.png' not in idx and 'QilyLean-com-Cinematic.png' not in idx,'no-com-video':'QilyLean-Flight-V2-Web.mp4' not in idx,'no-clone-layout':'home-dual-layout' not in idx,'no-ai-entry':'qily-ai-entry' not in idx,'terms-239':cards==239,'cn-image-file':os.path.exists(os.path.join(root,'QilyLean-cn-Cinematic.png'))}
+          print('GATE',checks,'cards',cards)
+          assert all(checks.values()),checks
+          print('CN-CHECKLIST-GATE-OK')
+          PYEOF
+          python3 - <<'PYEOF'
+          import re
+          p='scripts/deploy_cn_layout_guard.sh';s=open(p,encoding='utf-8').read()
+          s=re.sub(r'# [^\n]*cn sync trigger[^\n]*','# cn-checklist-20261219-v43 cn sync trigger',s,count=1)
+          s=s.replace('scripts/home_dual_layout.py ','scripts/cn_checklist_patch.py ')
+          s=s.replace('index.html trust/index.html','index.html archive/knowledge/terminology/index.html trust/index.html')
+          s=re.sub(r'curl -fsSL "\$RAW/QilyLean-com-East\.png[^\n]*\n','',s)
+          s=re.sub(r'curl -fsSL "\$RAW/QilyLean-Flight-V2-Web\.mp4[^\n]*\n','',s)
+          s=s.replace('ls -l QilyLean-com-East.png QilyLean-Flight-V2-Web.mp4 || true','ls -l QilyLean-cn-Cinematic.png')
+          s=re.sub(r'python3 scripts/home_dual_layout\.py \. \|\| echo WARN-script-nonblocking-v35\n','',s)
+          if 'cn_checklist_patch.py .' not in s:
+              s=s.replace('python3 scripts/remove_qilylean_ai_entry.py . || echo WARN-script-nonblocking-v35','python3 scripts/remove_qilylean_ai_entry.py . || echo WARN-script-nonblocking-v35\nmkdir -p "$REL/archive/knowledge/terminology"\npython3 scripts/cn_checklist_patch.py .')
+          open(p,'w',encoding='utf-8').write(s)
+          print('deploy hook v43','cn_checklist_patch.py .' in s,'home_dual run gone','home_dual_layout.py .' not in s)
+          PYEOF
+      - name: commit and push
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          if git diff --cached --quiet; then echo no-changes; exit 0; fi
+          git commit -m 'cn checklist v43 terminology 33 to 239 dual filing gate exclusive assets'
+          git push

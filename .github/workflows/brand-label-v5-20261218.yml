@@ -1,0 +1,100 @@
+name: brand-label-v5-20261218
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/brand-label-v5-20261218.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: brand-label-v5-20261218
+  cancel-in-progress: false
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch second brand label to match first label
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          root = pathlib.Path('.')
+          marker = 'brand-label-v7-20261218'
+          base = '.qily-home-brand-extension .qily-brand-motion-gallery .qily-aircraft-brand-hero figure .qily-brand-motion-gallery__label'
+          decl = '{margin:0 -1px!important;padding:0!important;border-top:12px solid #fff!important;border-bottom:12px solid #fff!important;border-left:0!important;border-right:0!important;box-shadow:none!important;background:#fff!important;color:#0f4b5a!important;-webkit-text-fill-color:#0f4b5a!important;text-align:left!important}'
+          spandecl = '{color:#bd914a!important;-webkit-text-fill-color:#bd914a!important}'
+          def rule(sel, span):
+              return ('\n/* ' + marker + ' second brand label identical to first: white bg, gold BRAND VISION, dark-teal Chinese, equal 12px gaps (mobile 9px), no left/right border lines */\n'
+                      + sel + decl + '\n' + span + spandecl + '\n'
+                      + '@media(max-width:768px){' + sel + '{border-top-width:9px!important;border-bottom-width:9px!important}}\n')
+          plain = rule(base, base + ' span')
+          notsuffix = ':not(:where(main[data-cn-source-content],main[data-cn-source-content] *))'
+          dest = rule(base + notsuffix, base + ' span' + notsuffix)
+          prefix = ':where(main[data-cn-source-content]) '
+          src = rule(prefix + base, prefix + base + ' span')
+          targets = [
+              ('assets/qily-brand-motion-dual-site-v1.css', plain),
+              ('assets/destination-shell/assets/qily-brand-motion-dual-site-v1.css', dest),
+              ('assets/source-content/styles/qily-brand-motion-dual-site-v1.css', src),
+          ]
+          for rel, text in targets:
+              p = root / rel
+              assert p.exists(), rel
+              cur = p.read_text(encoding='utf-8')
+              if marker not in cur:
+                  p.write_text(cur.rstrip() + '\n' + text, encoding='utf-8')
+                  print('patched', rel)
+          index = (root / 'index.html').read_text(encoding='utf-8')
+          assert 'qily-brand-motion-gallery__label' in index
+          pat = re.compile(r"(qily-brand-motion-dual-site-v1\.css)\?v=[^\"' ]*")
+          for html in root.rglob('*.html'):
+              if '.git' in html.parts:
+                  continue
+              cur = html.read_text(encoding='utf-8', errors='ignore')
+              new, n = pat.subn(r'\1?v=' + marker, cur)
+              if n and new != cur:
+                  html.write_text(new, encoding='utf-8')
+                  print('version bump', html, n)
+          script_path = root / 'scripts/deploy_cn_layout_guard.sh'
+          script = script_path.read_text(encoding='utf-8')
+          script = script.replace('brand-label-v5-20261218', marker).replace('brand-label-v6-20261218', marker)
+          if marker not in script:
+              anchor = 'python3 scripts/qily-layout-guard-check.py .'
+              assert anchor in script, 'deploy script anchor missing'
+              block = (
+                  '# ' + marker + ' sync corrected dual-site CSS from repo\n'
+                  'for f in assets/qily-brand-motion-dual-site-v1.css assets/destination-shell/assets/qily-brand-motion-dual-site-v1.css assets/source-content/styles/qily-brand-motion-dual-site-v1.css; do\n'
+                  '  mkdir -p "$REL/$(dirname "$f")"\n'
+                  '  curl -fsSL "$RAW/$f" -o "$REL/$f"\n'
+                  'done\n'
+                  "find \"$REL\" -name '*.html' -type f -exec sed -i -E 's#(qily-brand-motion-dual-site-v1\\.css)\\?v=[^\"]*#\\1?v=" + marker + "#g' {} +\n"
+                  'grep -q \'' + marker + '\' "$REL/assets/source-content/styles/qily-brand-motion-dual-site-v1.css"\n'
+                  'grep -q \'' + marker + '\' "$REL/index.html"\n'
+              )
+              script = script.replace(anchor, block + anchor, 1)
+              print('patched deploy script')
+          retry = 'curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors --connect-timeout 10 --max-time 60 '
+          script2 = script.replace('curl -fsSL "$RAW/', retry + '"$RAW/')
+          script2 = script2.replace('curl -fsSL "https://qilylean.cn', retry + '"https://qilylean.cn')
+          script2 = script2.replace('--retry 10 --retry-delay 3 --retry-all-errors --connect-timeout 15 --max-time 120', '--retry 5 --retry-delay 3 --retry-all-errors --connect-timeout 10 --max-time 60')
+          script2 = script2.replace('RAW="https://raw.githubusercontent.com/DingQili0129/qilylean-cn/main"', 'RAW="https://qilylean.com"')
+          if script2 != script:
+              print('deploy script source/retry updated')
+          script_path.write_text(script2, encoding='utf-8')
+          PY
+      - name: Commit patch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'No changes to commit'
+            exit 0
+          fi
+          git commit -m '第二品牌标题去左右边框线与第一标题一致（双站）'
+          git push

@@ -1,0 +1,25 @@
+name: fix park leader lines v49
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-park-leader-v49-20261220.yml'
+      - 'scripts/fix_park_leader_v49.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Pillow
+        run: pip install --quiet pillow
+      - name: Extend park leader lines to buildings
+        run: python3 scripts/fix_park_leader_v49.py
+      - name: Commit park leader fix
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "v49 park leader lines point to buildings [skip ci]" && git push; fi
+          echo "cmd synchronizeCN v49 park leader lines plus v47 v48"

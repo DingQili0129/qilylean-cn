@@ -1,0 +1,54 @@
+name: cn-sync-trigger-v40-20261219
+on:
+  push:
+    paths:
+      - '.github/workflows/cn-sync-trigger-v40-20261219.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  cn-sync-v40:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: bump cn sync marker v40
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          p=pathlib.Path('scripts/deploy_cn_layout_guard.sh')
+          t=p.read_text(encoding='utf-8')
+          print('east lines:')
+          for ln in t.splitlines():
+              if 'QilyLean-com-East' in ln or 'QilyLean-Flight' in ln: print(ln)
+          t2=re.sub(r'# home-dual-layout-20261219-v37 cn sync trigger.*', '# home-dual-layout-20261219-v40 cn sync trigger dual-fix-v40', t)
+          if 'cn sync trigger dual-fix-v40' not in t2:
+              t2=t2+'\n# home-dual-layout-20261219-v40 cn sync trigger dual-fix-v40\n'
+          p.write_text(t2,encoding='utf-8')
+          PY
+          bash -n scripts/deploy_cn_layout_guard.sh && echo 'bash syntax OK'
+          grep -n 'cn sync trigger' scripts/deploy_cn_layout_guard.sh
+      - name: commit marker
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add scripts/deploy_cn_layout_guard.sh
+          if git diff --cached --quiet; then echo 'no changes'; else git commit -m 'CN sync trigger v40 dual fix'; git push; fi
+      - name: purge jsdelivr
+        shell: bash
+        run: |
+          for f in scripts/deploy_cn_layout_guard.sh index.html site-content-axis-v1.css QilyLean-com-East.png QilyLean-Flight-V2-Web.mp4 assets/source-content/styles/qily-brand-motion-dual-site-v1.css; do echo "purge $f"; curl -fsSL "https://purge.jsdelivr.net/gh/DingQili0129/qilylean-cn@main/$f" || true; echo; done
+          echo 'jsdelivr script marker:'
+          curl -fsSL 'https://cdn.jsdelivr.net/gh/DingQili0129/qilylean-cn@main/scripts/deploy_cn_layout_guard.sh' | grep -E 'cn sync trigger|QilyLean-com-East' | head -5 || true
+      - name: verify cn live
+        shell: bash
+        run: |
+          for i in $(seq 1 40); do
+            echo "try $i $(date -u +%H:%M:%S)"
+            if curl -fsSL 'https://qilylean.cn/?v=dual-fix-v40' | grep -q 'dual-fix-20261219v39' && curl -fsSI 'https://qilylean.cn/QilyLean-com-East.png?v=20261219-v40' | head -1 | grep -q '200'; then echo 'CN v40 plane image OK'; break; fi
+            if [ "$i" = 40 ]; then echo 'CN not updated'; exit 1; fi
+            sleep 15
+          done
+          curl -fsSI 'https://qilylean.cn/QilyLean-Flight-V2-Web.mp4?v=20261219-v40' | head -5

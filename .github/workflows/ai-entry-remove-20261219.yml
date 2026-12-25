@@ -1,0 +1,52 @@
+name: ai-entry-remove-20261219
+on:
+  push:
+    paths:
+      - '.github/workflows/ai-entry-remove-20261219.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: remove and shield QilyLean AI button entry site-wide
+        run: |
+          python3 - <<'PY'
+          import os, re
+          changed = removed = files = 0
+          shield = '<style id="qily-ai-entry-shield-20261219">#floatDock a[href*="/archive/profile/ai/"],#floatDock a[href="/ai.html"],.footer-actions a[href*="/archive/profile/ai/"],.footer-actions a[href="/ai.html"],a.qily-ai-entry{display:none!important;visibility:hidden!important;pointer-events:none!important}</style>'
+          pat_class = re.compile(r'<a\b[^>]*\bqily-ai-entry\b[^>]*>.*?</a>\s*', re.S | re.I)
+          pat_btn = re.compile(r'<a\b[^>]*href=(["\'])(?:https?://(?:www\.)?qilylean\.(?:com|cn))?(?:/archive/profile/ai/?|/ai\.html)\1[^>]*>\s*QilyLean\s*AI[^<]*</a>\s*', re.S | re.I)
+          for root, dirs, fs in os.walk('.'):
+              dirs[:] = [d for d in dirs if d not in ('.git', '.github')]
+              for f in fs:
+                  if not f.endswith('.html'):
+                      continue
+                  p = os.path.join(root, f)
+                  s = open(p, encoding='utf-8', errors='ignore').read()
+                  o = s
+                  s, n1 = pat_class.subn('', s)
+                  s, n2 = pat_btn.subn('', s)
+                  removed += n1 + n2
+                  if 'qily-ai-entry-shield-20261219' not in s and '</head>' in s:
+                      s = s.replace('</head>', shield + '</head>', 1)
+                  if s != o:
+                      open(p, 'w', encoding='utf-8').write(s)
+                      changed += 1
+                  files += 1
+          print('html files', files, 'changed', changed, 'anchors removed', removed)
+          PY
+      - name: commit and push
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          if git diff --cached --quiet; then
+            echo no-changes
+          else
+            git commit -m "全站移除屏蔽QilyLean AI按钮入口（双站部署）"
+            git pull --rebase origin main
+            git push
+          fi

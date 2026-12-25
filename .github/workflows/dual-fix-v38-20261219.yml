@@ -1,0 +1,114 @@
+name: dual-fix-v38-20261219
+on:
+  push:
+    paths:
+      - '.github/workflows/dual-fix-v38-20261219.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: dual-fix-v38
+  cancel-in-progress: false
+jobs:
+  dual-fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: patch plane media case tag language nav globe
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          MARK='dual-fix-20261219v38'
+          P='html'+':root'*40+' body'
+          rules=[
+           ("header", "z-index:1000!important"),
+           ("#qilyCnPrimaryNavigation", "display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:2px!important;min-width:0!important;position:relative!important;z-index:3!important"),
+           ("#qilyCnPrimaryNavigation a", "white-space:nowrap!important;font-size:15px!important;padding:8px 9px!important;line-height:1.2!important;flex:0 1 auto!important"),
+           (".qily-cn-translate", "display:flex!important;align-items:center!important;gap:8px!important;width:auto!important;min-width:0!important;flex:0 0 auto!important;position:relative!important;z-index:4!important;margin-left:10px!important"),
+           (".qily-cn-translate__icon", "position:static!important;flex:0 0 20px!important;width:20px!important;height:20px!important;margin:0!important;transform:none!important;pointer-events:none!important"),
+           (".qily-cn-translate::before", "position:static!important;flex:0 0 auto!important;transform:none!important;margin:0!important"),
+           (".qily-cn-translate__select", "width:118px!important;min-width:118px!important;max-width:118px!important;height:38px!important;min-height:38px!important;flex:0 0 118px!important;font-size:14px!important;line-height:1.2!important;white-space:nowrap!important;padding:0 26px 0 10px!important;box-sizing:border-box!important;position:relative!important;z-index:1!important"),
+           (".qily-cn-translate__provider", "white-space:nowrap!important;font-size:12px!important;flex:0 0 auto!important"),
+           (".qily-home-card__evidence", "font-size:12.5px!important;line-height:1.35!important;white-space:nowrap!important;padding:6px 10px!important;letter-spacing:0!important;max-width:100%!important;box-sizing:border-box!important"),
+           ("section[id]", "scroll-margin-top:96px!important"),
+           ("div[id]", "scroll-margin-top:96px!important"),
+          ]
+          css='/*'+MARK+'*/'+''.join(f"{P} {s}{{{d}}}" for s,d in rules)
+          css+=f"@media(max-width:1280px){{{P} #qilyCnPrimaryNavigation a{{font-size:13.5px!important;padding:7px 6px!important}}{P} .qily-cn-translate__provider{{display:none!important}}}}"
+          css+=f"@media(max-width:860px){{{P} #qilyCnPrimaryNavigation{{overflow-x:auto!important}}{P} .qily-cn-translate__select{{width:104px!important;min-width:104px!important;max-width:104px!important;flex-basis:104px!important}}{P} .qily-home-card__evidence{{font-size:11.5px!important;padding:5px 8px!important}}}}"
+          changed=0
+          for f in pathlib.Path('.').rglob('*.html'):
+              if '.github' in f.parts: continue
+              t=f.read_text(encoding='utf-8',errors='ignore'); o=t
+              t=re.sub(r'QilyLean-com-East\.png(\?v=[^"\' )]+)?', 'QilyLean-com-East.png?v=20261219-v38', t)
+              t=re.sub(r'QilyLean-Flight-V2-Web\.mp4(\?v=[^"\' )]+)?', 'QilyLean-Flight-V2-Web.mp4?v=20261219-v38', t)
+              t=re.sub(r'site-content-axis-v1\.css\?v=[^"\']+', 'site-content-axis-v1.css?v=dual-fix-v38', t)
+              if MARK not in t and '</head>' in t:
+                  t=t.replace('</head>', f'<style id="{MARK}">{css}</style></head>', 1)
+              if t!=o:
+                  f.write_text(t,encoding='utf-8'); changed+=1
+          print('html changed',changed)
+          c=pathlib.Path('site-content-axis-v1.css')
+          if c.exists():
+              t=c.read_text(encoding='utf-8',errors='ignore')
+              if MARK not in t: c.write_text(t+'\n'+css+'\n',encoding='utf-8')
+          s=pathlib.Path('scripts/deploy_cn_layout_guard.sh')
+          t=s.read_text(encoding='utf-8')
+          t=t.replace('dual-align-v37','dual-fix-v38')
+          t=t.replace('curl -fsSL "$RAW/index.html"','curl -fsSL "$RAW/index.html?v=dual-fix-v38"')
+          t=t.replace('curl -fsSL "$RAW/site-content-axis-v1.css"','curl -fsSL "$RAW/site-content-axis-v1.css?v=dual-fix-v38"')
+          if 'QilyLean-com-East.png" -o QilyLean-com-East.png' not in t:
+              add='curl -fsSL "$RAW/QilyLean-com-East.png?v=dual-fix-v38" -o QilyLean-com-East.png || curl -fsSL "$RAW_FALLBACK/QilyLean-com-East.png" -o QilyLean-com-East.png || true\n'
+              add+='curl -fsSL "$RAW/QilyLean-Flight-V2-Web.mp4?v=dual-fix-v38" -o QilyLean-Flight-V2-Web.mp4 || curl -fsSL "$RAW_FALLBACK/QilyLean-Flight-V2-Web.mp4" -o QilyLean-Flight-V2-Web.mp4 || true\n'
+              add+='ls -l QilyLean-com-East.png QilyLean-Flight-V2-Web.mp4 || true\n'
+              lines=t.splitlines(True); out=[]; done=False
+              for ln in lines:
+                  out.append(ln)
+                  if not done and 'park.png' in ln and 'curl' in ln:
+                      out.append(add); done=True
+              t=''.join(out); print('deploy script media added',done)
+          s.write_text(t,encoding='utf-8')
+          PY
+          grep -c dual-fix-20261219v38 index.html site-content-axis-v1.css || true
+          grep -n QilyLean-com-East scripts/deploy_cn_layout_guard.sh | head
+      - name: commit patch for com pages
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then echo 'no patch changes'; else git commit -m 'dual fix v38 plane case language nav globe'; git push; fi
+      - name: sync cn via ssh
+        shell: bash
+        env:
+          CN_HOST: ${{ secrets.CN_HOST }}
+          CN_USER: ${{ secrets.CN_USER }}
+          CN_PORT: ${{ secrets.CN_PORT }}
+          CN_SSH_KEY: ${{ secrets.CN_SSH_KEY }}
+          CN_KNOWN_HOSTS: ${{ secrets.CN_KNOWN_HOSTS }}
+        run: |
+          set -e
+          sleep 20
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$CN_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          if [ -n "$CN_KNOWN_HOSTS" ]; then printf '%s\n' "$CN_KNOWN_HOSTS" > ~/.ssh/known_hosts; else ssh-keyscan -p "${CN_PORT:-22}" "$CN_HOST" > ~/.ssh/known_hosts; fi
+          ssh -i ~/.ssh/id_ed25519 -p "${CN_PORT:-22}" -o StrictHostKeyChecking=yes "$CN_USER@$CN_HOST" 'curl -fsSL "https://cdn.jsdelivr.net/gh/DingQili0129/qilylean-cn@main/scripts/deploy_cn_layout_guard.sh?v=dual-fix-v38" -o /tmp/deploy_cn_layout_guard.sh || curl -fsSL "https://raw.githubusercontent.com/DingQili0129/qilylean-cn/main/scripts/deploy_cn_layout_guard.sh?v=dual-fix-v38" -o /tmp/deploy_cn_layout_guard.sh; bash /tmp/deploy_cn_layout_guard.sh'
+      - name: verify dual sites
+        shell: bash
+        run: |
+          sleep 30
+          echo 'CN index v38'
+          curl -fsSL 'https://qilylean.cn/?v=dual-fix-v38' | grep -o 'dual-fix-20261219v38' | head -1
+          echo 'CN plane image'
+          curl -fsSI 'https://qilylean.cn/QilyLean-com-East.png?v=20261219-v38' | head -5
+          echo 'CN plane video'
+          curl -fsSI 'https://qilylean.cn/QilyLean-Flight-V2-Web.mp4?v=20261219-v38' | head -5
+          echo 'COM index v38'
+          curl -fsSL 'https://qilylean.com/?v=dual-fix-v38' | grep -o 'dual-fix-20261219v38' | head -1 || echo 'COM pages pending'
+          echo 'COM plane image'
+          curl -fsSI 'https://qilylean.com/QilyLean-com-East.png?v=20261219-v38' | head -5

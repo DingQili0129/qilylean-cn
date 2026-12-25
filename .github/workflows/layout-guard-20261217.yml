@@ -1,0 +1,39 @@
+name: layout-guard-20261217
+# Institutional layout guard (Hunter 2026-12-17): PDCA connector-line
+# reset + content-axis pinning for audience/core-delivery modules.
+# Idempotent patch; guard check + fallback gate must pass before commit.
+on:
+  push:
+    paths:
+      - '.github/workflows/layout-guard-20261217.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: layout-guard-20261217
+  cancel-in-progress: false
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply layout guard patch
+        run: |
+          python3 scripts/patch_layout_guard.py .
+          python3 scripts/restore_qilylean_ai.py .
+      - name: Layout guard check (must pass)
+        run: python3 scripts/qily-layout-guard-check.py .
+      - name: Fallback gate (must pass)
+        run: |
+          if [ -f check-fallbacks.sh ]; then bash check-fallbacks.sh; else echo 'check-fallbacks.sh not in repo, skipped'; fi
+      - name: Commit patched tree
+        run: |
+          git config user.name 'qilylean-layout-guard'
+          git config user.email 'layout-guard@qilylean.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'No changes: already guarded.'
+          else
+            git commit -m 'layout-guard 20261217: PDCA connector reset + content-axis pinning (aud/core modules) + guard check'
+            git push
+          fi

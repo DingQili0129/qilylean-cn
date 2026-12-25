@@ -1,0 +1,11 @@
+name: cn sync trigger v47
+on:
+  push:
+    paths:
+      - '.github/workflows/cn-sync-trigger-v47-20261220.yml'
+  workflow_dispatch:
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'cmd synchronizeCN v47 bottom dual filing contact card overflow intl filing removed'

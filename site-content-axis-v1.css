@@ -1,0 +1,994 @@
+/* QilyLean 全站内容窗口统一轴 V8｜2026-09-16
+ * 目标：国际站、中国站全部公共网页统一采用 1180px 内容轴；斗地主游戏界面保持独立游戏布局，不纳入本文件治理。
+ * 原则：统一的是网页主内容框/首屏/正文/卡片区/页脚轴线，不粗暴改写弹窗、二维码、单个媒体对象和游戏舞台尺寸。
+ * V8：补齐精益生产、资源协调、友情链接、资源网络、独立文档、NDA预览、AI、英文页等历史壳层，封堵 1080/1220/1240/1560px 回退。
+ */
+:root{
+  --qily-content-axis:1180px!important;
+  --qily-container:1180px!important;
+  --qily-wide-content:1180px!important;
+  --qily-site-content-width:1180px!important;
+  --qily-r8-axis:1180px!important;
+  --qv2-axis:1180px!important;
+  --qily-redline-axis:1180px!important;
+  --qily-content-axis-gutter:clamp(18px,2.2vw,56px);
+  --qily-cn-axis:var(--qily-content-axis)!important;
+  --qily-gutter:var(--qily-content-axis-gutter)!important;
+  --qily-content-surface:#ffffff;
+  --qily-content-surface-alt:#f3f8f7;
+  --qily-content-heading:#0f4b5a;
+  --qily-content-copy:#526967;
+}
+
+/* 01｜所有公共内容区统一水平 gutter。 */
+html body main>section{
+  padding-left:var(--qily-content-axis-gutter)!important;
+  padding-right:var(--qily-content-axis-gutter)!important;
+  box-sizing:border-box!important;
+}
+
+html body main> :is(
+  .module-hero,.module-section,.qily-asset-section,.qily-system-axis,
+  .qily-ia-section,.daily-hero,.daily-index-section,.daily-single-section,
+  .daily-section,.article-hub,.tool-hero,.tool-section,.section,
+  .qily-resource-network,.qtc-section,.qily-home-conversion-section,
+  .qily-home-launch-section,.qily-home-brand-extension,.document-hero
+){
+  padding-left:var(--qily-content-axis-gutter)!important;
+  padding-right:var(--qily-content-axis-gutter)!important;
+  box-sizing:border-box!important;
+}
+
+/* 02｜国际站/中国站公共内容壳层统一 1180px。
+ * 注意：斗地主游戏未加载此公共内容轴作为游戏舞台尺寸来源；其 game/css 独立治理。
+ */
+html body :is(
+  .qily-asset-inner,
+  .qily-system-axis__inner,
+  .qily-ia-inner,
+  .qily-home-conversion-inner,
+  .qily-home-brand-extension__inner,
+  .qily-home-launch,
+  .module-inner,
+  .article-hub-inner,
+  .section-inner,
+  .page-inner,
+  .content-inner,
+  .archive-inner,
+  .knowledge-inner,
+  .project-inner,
+  .tool-inner,
+  .daily-inner,
+  .main-inner,
+  .footer-inner,
+  .header-inner,
+  .hero-inner,
+  .document-inner,
+  .preview-inner,
+  .qily-resource-network__inner,
+  .qtc-inner,
+  .qily-footer-v31-inner,
+  .ql-trust-strip-inner,
+  .en-shell
+){
+  width:min(var(--qily-content-axis),100%)!important;
+  max-width:var(--qily-content-axis)!important;
+  min-width:0!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  box-sizing:border-box!important;
+}
+
+/* 历史独立页：这些壳层不一定采用 main>section 结构，单独收口。 */
+html body :is(
+  .authority-strip,
+  .viewer-tip,
+  .viewer-shell
+){
+  width:min(var(--qily-content-axis),calc(100% - (var(--qily-content-axis-gutter) * 2)))!important;
+  max-width:var(--qily-content-axis)!important;
+  min-width:0!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  box-sizing:border-box!important;
+}
+
+/* 首页 Hero 与 AI 工作区也必须跟随同一内容轴。 */
+html body :is(.hero-grid,.qily-home-balanced .hero-grid){
+  width:min(var(--qily-content-axis),100%)!important;
+  max-width:var(--qily-content-axis)!important;
+  min-width:0!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  box-sizing:border-box!important;
+}
+html body main.main:has(>.chat),
+html body main.main:has(>.chat)>.chat{
+  width:min(var(--qily-content-axis),100%)!important;
+  max-width:var(--qily-content-axis)!important;
+  min-width:0!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  box-sizing:border-box!important;
+}
+
+/* 精选简报旧视觉层曾把正文锁为1080px；最终轴必须覆盖。 */
+html body.daily-single-page .daily-single-section article.post.detailed>.content{
+  width:min(var(--qily-content-axis),100%)!important;
+  max-width:var(--qily-content-axis)!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  box-sizing:border-box!important;
+}
+
+/* 旧页面常用“外层类 > 内层类”并带 !important；提高精确度封堵回退。 */
+html body main> :is(
+  .module-hero,.module-section,.qily-asset-section,.qily-system-axis,
+  .qily-ia-section,.daily-hero,.daily-index-section,.daily-single-section,
+  .daily-section,.article-hub,.tool-hero,.tool-section,.section,
+  .qily-resource-network,.qtc-section,.qily-home-conversion-section,
+  .qily-home-launch-section,.qily-home-brand-extension,.document-hero
+)> :is(
+  .qily-asset-inner,.qily-system-axis__inner,.qily-ia-inner,
+  .qily-home-conversion-inner,.qily-home-brand-extension__inner,.qily-home-launch,
+  .module-inner,.article-hub-inner,.section-inner,.daily-inner,
+  .tool-inner,.qily-resource-network__inner,.qtc-inner,
+  .page-inner,.content-inner,.archive-inner,.knowledge-inner,
+  .project-inner,.main-inner,.hero-inner,.document-inner,.inner,.wrap,.container
+){
+  width:min(var(--qily-content-axis),100%)!important;
+  max-width:var(--qily-content-axis)!important;
+  min-width:0!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  box-sizing:border-box!important;
+}
+
+/* 通用 .inner 仅在公共主内容/首屏内接管，避免弹窗与功能组件被误拉宽。 */
+html body main>section>:is(.inner,.wrap,.container),
+html body main>.hero>:is(.inner,.hero-inner),
+html body .hero>:is(.hero-inner){
+  width:min(var(--qily-content-axis),100%)!important;
+  max-width:var(--qily-content-axis)!important;
+  min-width:0!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  box-sizing:border-box!important;
+}
+
+/* 03｜首页资产卡、制造运营轴与商业内容模块必须同宽。 */
+html body :is(
+  .qily-principle-grid,
+  .qily-six-grid,
+  .qily-proof-strip,
+  .qily-secondary-links,
+  .qily-system-axis__steps,
+  .qily-ia-grid,
+  .qily-ia-delivery-summary,
+  .qily-home-card-grid,
+  .qily-home-method-grid,
+  .qily-home-deliverable-grid,
+  .qily-home-launch__route,
+  .module-grid
+){
+  width:100%!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+}
+
+/* 04｜标题/说明窗口跟随所在内容轴。 */
+html body :is(
+  .qily-asset-heading,
+  .qily-ia-heading,
+  .qily-home-conversion-heading,
+  .qily-home-brand-extension__head,
+  .qily-north-heading,
+  .module-heading,
+  .section-heading,
+  .page-heading,
+  .section-head
+){
+  width:100%!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+
+/* 05｜首页首屏只统一左右边界，不改变人物列比例。 */
+html body.qily-home-v3 main :is(
+  .hero-grid,
+  .qily-asset-inner,
+  .qily-system-axis__inner,
+  .qily-ia-inner,
+  .qily-home-conversion-inner,
+  .qily-home-brand-extension__inner,
+  .qily-home-launch
+){
+  width:min(var(--qily-content-axis),100%)!important;
+  max-width:var(--qily-content-axis)!important;
+}
+
+/* 06｜网格子项允许自然换行，避免长中英文撑破1180px内容框。 */
+html body main :is(
+  .qily-six-grid,.qily-principle-grid,.qily-proof-strip,.qily-secondary-links,
+  .qily-system-axis__steps,.qily-ia-grid,.module-grid,.project-grid,
+  .qily-home-card-grid,.qily-home-method-grid,.qily-home-deliverable-grid,.qily-home-launch__route,
+  .career-full-grid,.service-grid,.brief-highlight-grid,.brief-one-point-grid,
+  .formula-grid,.owner-grid,.status-grid,.brief-learning-grid
+)>*{
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+
+html body main :is(
+  .qily-value-card,.qily-principle,.qily-proof-item,.qily-secondary-links>a,
+  .qily-system-axis__step,.qily-home-card,.qily-home-method-step,.qily-home-deliverable,
+  .qily-home-launch__step,.module-card,.project-card,.career-full-card,.service-card,
+  .brief-card,.paper,.post,.article,.record,.contact-card
+) :is(h1,h2,h3,h4,h5,h6,p,li,a,span,strong,small,td,th){
+  min-width:0!important;
+  max-width:100%!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
+
+html body main>section :is(
+  .module-inner,.article-hub-inner,.section-inner,.daily-inner,.tool-inner,
+  .qily-system-axis__inner,.qily-ia-inner,.qily-home-conversion-inner,
+  .qily-home-brand-extension__inner,.qily-home-launch,
+  .qily-resource-network__inner,.qtc-inner,.page-inner,.content-inner,.archive-inner,.knowledge-inner,
+  .project-inner,.main-inner,.hero-inner,.document-inner,.inner,.wrap,.container
+) :is(h1,h2,h3,h4,h5,h6,p,li,dd,dt,a,button,span,strong,small,th,td,label):not(.qily-no-break){
+  min-width:0!important;
+  max-width:100%!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
+
+html body main>section :is(
+  .module-inner,.article-hub-inner,.section-inner,.daily-inner,.tool-inner,
+  .qily-system-axis__inner,.qily-ia-inner,.qily-home-conversion-inner,
+  .qily-home-brand-extension__inner,.qily-home-launch,
+  .qily-resource-network__inner,.qtc-inner,.page-inner,.content-inner,.archive-inner,.knowledge-inner,
+  .project-inner,.main-inner,.hero-inner,.document-inner,.inner,.wrap,.container
+) :is(h1,h2,h3,h4,h5,h6,p,li,dd,dt,a,button,span,strong,small,label):not(.qily-no-break){
+  white-space:normal!important;
+}
+
+html body main :is(
+  .article-links,.module-subnav,.hero-actions,.module-actions,.card-actions,
+  .brief-adjacent,.daily-index-heading,.qily-ia-actions,.qily-home-conversion-actions
+){
+  max-width:100%!important;
+  min-width:0!important;
+  flex-wrap:wrap!important;
+  box-sizing:border-box!important;
+}
+
+/* 07｜轻色内容模块统一底色和文字色；深色 Hero/图表由各自语义样式控制。 */
+html body main> :is(.module-section,.qily-asset-section,.qily-ia-section,.daily-section,.section){
+  color:var(--qily-ink,#182420)!important;
+  background-color:var(--qily-content-surface)!important;
+}
+html body main> :is(.module-section,.qily-asset-section,.qily-ia-section,.daily-section,.section).alt{
+  background-color:var(--qily-content-surface-alt)!important;
+}
+html body main :is(.module-section,.qily-asset-section,.qily-ia-section,.daily-section,.section) :is(h1,h2,h3,h4){
+  color:var(--qily-content-heading)!important;
+}
+html body main :is(.module-section,.qily-asset-section,.qily-ia-section,.daily-section,.section) :is(p,li,dd,td){
+  color:var(--qily-content-copy);
+}
+
+/* 07A｜编号徽章最终保险层。 */
+html:root body main :is(
+  .service-number,.step-number,.step-index,.sequence-number,.process-number,
+  .number-badge,.workflow-number,.timeline-number
+),
+html:root body main :is(.process,.process-grid,.steps,.workflow,.workflow-grid,.timeline,.flow-grid)
+  :is(.step,.process-step,.workflow-step,.timeline-step)>b:first-child{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:#0f6570!important;
+  background-color:#0f6570!important;
+  background-image:none!important;
+  border-color:#fff!important;
+  box-shadow:0 0 0 2px #caa15f,0 5px 13px rgba(7,60,71,.22)!important;
+  opacity:1!important;
+  filter:none!important;
+  mix-blend-mode:normal!important;
+  text-shadow:none!important;
+}
+
+html:root body.cooperation-page main :is(#services,#engineering-enablers) .service-card .service-number{
+  width:48px!important;
+  height:48px!important;
+  min-width:48px!important;
+  min-height:48px!important;
+  padding:0!important;
+  border:2px solid #fff!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:#0f6570!important;
+  background-color:#0f6570!important;
+  background-image:none!important;
+  box-shadow:0 0 0 2px #caa15f,0 5px 13px rgba(7,60,71,.22)!important;
+  font-size:18px!important;
+  line-height:1!important;
+}
+
+html:root body main :is(a[href],button,[role="button"],[role="link"])> :is(
+  .service-number,.step-number,.step-index,.sequence-number,.process-number,
+  .number-badge,.workflow-number,.timeline-number
+),
+html:root body main :is(
+  .service-number,.step-number,.step-index,.sequence-number,.process-number,
+  .number-badge,.workflow-number,.timeline-number
+) *{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+
+/* 08｜平板/手机占满可用宽度，不制造额外窄框。 */
+@media(max-width:900px){
+  html body :is(
+    .qily-asset-inner,.qily-system-axis__inner,.qily-ia-inner,
+    .qily-home-conversion-inner,.qily-home-brand-extension__inner,.qily-home-launch,
+    .module-inner,.article-hub-inner,.section-inner,.page-inner,.content-inner,
+    .archive-inner,.knowledge-inner,.project-inner,.tool-inner,
+    .daily-inner,.main-inner,.footer-inner,.header-inner,.hero-inner,.hero-grid,
+    .document-inner,.preview-inner,.qily-resource-network__inner,.qtc-inner,
+    .qily-footer-v31-inner,.ql-trust-strip-inner,.en-shell
+  ){
+    width:100%!important;
+    max-width:100%!important;
+  }
+  html body :is(.authority-strip,.viewer-tip,.viewer-shell){
+    width:calc(100% - (var(--qily-content-axis-gutter) * 2))!important;
+    max-width:100%!important;
+  }
+}
+
+@media(max-width:620px){
+  :root{--qily-content-axis-gutter:15px;}
+}
+
+/* QILY-OPL-AXIS-CLOSURE-20260828:START */
+html body .opl-shell{
+  width:min(var(--qily-content-axis),calc(100% - (var(--qily-content-axis-gutter) * 2)))!important;
+  max-width:var(--qily-content-axis)!important;
+  min-width:0!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:900px){html body .opl-shell{width:100%!important;max-width:100%!important}}
+/* QILY-OPL-AXIS-CLOSURE-20260828:END */
+
+
+/* QILY-FULLSITE-AXIS-PARITY-V10 | 2026-10-10
+ * One visible content-frame contract for BOTH qilylean.com and qilylean.cn.
+ * CN release pages receive data-qily-site="cn" during materialization.
+ * The rule is deliberately late and narrow: only public shell geometry is governed.
+ */
+html:root:root body[data-qily-site="cn"] :is(
+  .header-inner,.hero-inner,.content,.footer-inner
+){
+  width:min(
+    var(--qily-content-axis,1180px),
+    calc(100% - (var(--qily-content-axis-gutter,clamp(18px,2.2vw,56px))*2))
+  )!important;
+  max-width:var(--qily-content-axis,1180px)!important;
+  min-width:0!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:620px){
+  html:root:root body[data-qily-site="cn"] :is(
+    .header-inner,.hero-inner,.content,.footer-inner
+  ){
+    width:calc(100% - 30px)!important;
+    max-width:calc(100% - 30px)!important;
+  }
+}
+
+
+/* QILY-VI-20261022: 2x2 knowledge facts, title hierarchy and continuous navigation rail. */
+html body #knowledge-stats .module-grid.four.knowledge-stat-grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:16px!important;width:100%!important;max-width:100%!important;
+}
+html body #knowledge-stats .knowledge-stat-card{min-width:0!important;min-height:205px!important}
+html body.qily-home-v3 #qily-core-services .qily-ia-heading h2,
+html body #qily-core-services .qily-ia-heading h2{
+ font-size:clamp(28px,2.4vw,38px)!important;line-height:1.22!important;
+ font-weight:750!important;
+}
+html body input.qily-primary-nav-scroll-rail[type="range"]{
+ display:block!important;box-sizing:border-box!important;
+ border:0!important;border-radius:999px!important;
+}
+@media(max-width:620px){
+ html body #knowledge-stats .module-grid.four.knowledge-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ html body #knowledge-stats .knowledge-stat-card{padding:12px!important;min-height:0!important}
+ html body #knowledge-stats .knowledge-stat-card :is(h3,p,small,.knowledge-stat-jump){overflow-wrap:anywhere!important}
+}
+
+/* QILY-CONTINUOUS-LINK-UNDERLINE-20261024
+ * Both sites: prevent glyph descenders from carving holes in underlines.
+ * Keep existing link colors, weights and button/navigation decoration rules.
+ * Do not force nowrap: mobile layouts may wrap naturally by line.
+ */
+/* Apply to all underlined text, including non-anchor phone/WeChat labels,
+ * URLs, email, registration IDs, inline <u> and nested highlighted spans.
+ * This controls only underline continuity, never whether an element is underlined. */
+html:root:root:root body *,
+html:root:root:root body *::before,
+html:root:root:root body *::after{
+  text-decoration-skip-ink:none!important;
+  -webkit-text-decoration-skip:none!important;
+}
+/* The two About-page domain links share the accepted baseline gap from text. */
+html:root:root:root body main .trust-box p.brand-domain a[href]{
+  text-underline-offset:.22em!important;
+}
+
+
+/* QILY-DUAL-SITE-FOUR-CARD-TIAN-20261026
+ * Strictly the two user-marked four-card modules:
+ * - /projects/ verification structure (mirrored as CN /notes/)
+ * - /projects/lean-improvement-evidence/ professional value
+ *   (mirrored as CN /archive/practice/lean-improvement-evidence/).
+ * Two by two on desktop, one readable column on narrow phones.
+ * Other .module-grid.four consumers must retain their current layout.
+ */
+@media(min-width:720px){
+  html:root:root:root body main #public-verification-structure .module-grid.four,
+  html:root:root:root body main .module-grid.four:has(> .module-card .financial-proof){
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:16px!important;
+    align-items:stretch!important;
+    grid-auto-flow:row!important;
+  }
+}
+@media(max-width:719px){
+  html:root:root:root body main #public-verification-structure .module-grid.four,
+  html:root:root:root body main .module-grid.four:has(> .module-card .financial-proof){
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:14px!important;
+    grid-auto-flow:row!important;
+  }
+}
+html:root:root:root body main #public-verification-structure .module-grid.four > .module-card,
+html:root:root:root body main .module-grid.four:has(> .module-card .financial-proof) > .module-card{
+  box-sizing:border-box!important;
+  min-width:0!important;
+  max-width:100%!important;
+}
+html:root:root:root body main .module-grid.four:has(> .module-card .financial-proof) .financial-proof{
+  overflow-wrap:anywhere!important;
+}
+
+
+/* QILY-UNIFIED-EXACT-CARD-COUNT-GRIDS-20261026
+ * Whole-site visual invariant for both international and CN source mirrors.
+ * Precisely 3 module cards => 3 columns on desktop; precisely 4 => 2x2.
+ * :last-child prevents changing larger grids (6/8/12 cards).
+ * Preserve 2x2 miniature knowledge-stat tiles on small phones.
+ * The shared content axis is materialized to CN from this COM SSOT.
+ */
+@media (min-width:900px){
+  html:root:root:root:root body main .module-grid.three:has(> .module-card:nth-child(3):last-child){
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-auto-flow:row!important;
+    align-items:stretch!important;
+  }
+  html:root:root:root:root body main .module-grid.four:has(> .module-card:nth-child(4):last-child){
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-auto-flow:row!important;
+    align-items:stretch!important;
+  }
+}
+@media (min-width:720px) and (max-width:899px){
+  html:root:root:root:root body main .module-grid:is(.three,.four):has(> .module-card:nth-child(3):last-child),
+  html:root:root:root:root body main .module-grid.four:has(> .module-card:nth-child(4):last-child){
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-auto-flow:row!important;
+    align-items:stretch!important;
+  }
+}
+@media (max-width:719px){
+  html:root:root:root:root body main .module-grid.three:has(> .module-card:nth-child(3):last-child),
+  html:root:root:root:root body main .module-grid.four:not(.knowledge-stat-grid):has(> .module-card:nth-child(4):last-child){
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-auto-flow:row!important;
+  }
+}
+html:root:root:root:root body main .module-grid.three:has(> .module-card:nth-child(3):last-child) > .module-card,
+html:root:root:root:root body main .module-grid.four:has(> .module-card:nth-child(4):last-child) > .module-card{
+  box-sizing:border-box!important;
+  min-width:0!important;
+  max-width:100%!important;
+  align-self:stretch!important;
+}
+
+
+/* QILY-SHARED-LATIN-READABILITY-20261026
+ * Both sites: calm down Latin-only headings without shrinking Chinese text.
+ * Avoid generic h2/p/tag overrides: CN labels, category chips and navigation
+ * retain their approved VI, as do logos and brand lockups.
+ * #companyGrid only contains the 100 ASCII company names rendered by the
+ * international public-technology directory SSOT.
+ * Higher selector specificity is intentional: the cloned source CSS carries
+ * high-specificity !important rules that otherwise restore 950-weight labels.
+ */
+html:root:root body main:is(#main#main#main#main#main#main#main#main#main#main#main#main,#qilyResourcePublicDirectory)[data-qily-public-tech-directory="v2"] #companyGrid > a.card > h2{
+  font-family:"Segoe UI",Arial,Helvetica,sans-serif!important;
+  font-size:clamp(17px,1.15vw,19px)!important;
+  font-weight:680!important;
+  line-height:1.44!important;
+  letter-spacing:0!important;
+  font-stretch:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  text-transform:none!important;
+}
+html:root:root body main:is(#main#main#main#main#main#main#main#main#main#main#main#main,#qilyResourcePublicDirectory)[data-qily-public-tech-directory="v2"] #companyGrid > a.card .mark{
+  font-family:"Segoe UI",Arial,Helvetica,sans-serif!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  line-height:1.25!important;
+  letter-spacing:0!important;
+}
+@media(max-width:560px){
+  html:root:root body main:is(#main#main#main#main#main#main#main#main#main#main#main#main,#qilyResourcePublicDirectory)[data-qily-public-tech-directory="v2"] #companyGrid > a.card > h2{
+    font-size:18px!important;
+    line-height:1.46!important;
+  }
+}
+/* Future explicitly tagged Latin-only content headings use the same optical
+ * weight. Chinese-only and bilingual headings are deliberately excluded. */
+html:root:root:root body main :is(h2,h3,h4)[lang="en"]{
+  font-family:"Segoe UI",Arial,Helvetica,sans-serif!important;
+  font-weight:680!important;
+  letter-spacing:0!important;
+  line-height:1.44!important;
+}
+
+
+/* QILY-DUAL-SITE-CARD-BALANCE-REDLINE-20261026
+ * Whole-site VI (COM master, CN mirror): all conventional information-card
+ * grids follow a consistent 2/3/4 card layout. Controls, process diagrams,
+ * carousel strips and dense metric tiles are intentionally excluded.
+ *
+ * 2 cards: equal-width independent intrinsic heights; never stretch a sparse
+ * information panel to the tall neighbor and leave a giant empty surface.
+ * 3 cards: one desktop row.
+ * 4 cards: desktop 2x2, including trust/privacy cards; never skinny 4-in-row.
+ * Mobile: one readable column for these content cards.
+ */
+@media(min-width:900px){
+  html:root:root:root:root body main .matrix:has(> .panel:nth-child(2):last-child),
+  html:root:root:root:root body main :is(
+    .trust-grid,.module-grid,.paper-grid,.project-grid,.project-list-grid,
+    .service-grid,.resource-grid,.knowledge-grid,.career-full-grid,
+    .qily-ia-grid,.qily-proof-strip,.qily-principle-grid
+  ):not(.knowledge-stat-grid):has(> :nth-child(2):last-child),
+  html:root:root:root:root body main [data-qily-card-count="2"]{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:clamp(14px,1.35vw,22px)!important;
+    align-items:start!important;
+    grid-auto-rows:auto!important;
+    grid-auto-flow:row!important;
+  }
+  html:root:root:root:root body main :is(
+    .trust-grid,.module-grid,.paper-grid,.project-grid,.project-list-grid,
+    .service-grid,.resource-grid,.knowledge-grid,.career-full-grid,
+    .qily-ia-grid,.qily-proof-strip,.qily-principle-grid
+  ):has(> :nth-child(3):last-child),
+  html:root:root:root:root body main [data-qily-card-count="3"]{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-auto-flow:row!important;
+  }
+  html:root:root:root:root body main :is(
+    .trust-grid,.module-grid,.paper-grid,.project-grid,.project-list-grid,
+    .service-grid,.resource-grid,.knowledge-grid,.career-full-grid,
+    .qily-ia-grid,.qily-proof-strip,.qily-principle-grid
+  ):has(> :nth-child(4):last-child),
+  html:root:root:root:root body main [data-qily-card-count="4"]{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:clamp(14px,1.35vw,22px)!important;
+    align-items:stretch!important;
+    grid-auto-flow:row!important;
+    grid-auto-rows:auto!important;
+  }
+}
+@media(min-width:720px) and (max-width:899px){
+  html:root:root:root:root body main .matrix:has(> .panel:nth-child(2):last-child),
+  html:root:root:root:root body main :is(.trust-grid,.module-grid,.paper-grid,.project-grid,.project-list-grid,.service-grid,.resource-grid,.knowledge-grid,.career-full-grid,.qily-ia-grid):not(.knowledge-stat-grid):has(> :nth-child(2):last-child),
+  html:root:root:root:root body main [data-qily-card-count="2"],
+  html:root:root:root:root body main :is(.trust-grid,.module-grid,.paper-grid,.project-grid,.project-list-grid,.service-grid,.resource-grid,.knowledge-grid,.career-full-grid,.qily-ia-grid):has(> :nth-child(3):last-child),
+  html:root:root:root:root body main :is(.trust-grid,.module-grid,.paper-grid,.project-grid,.project-list-grid,.service-grid,.resource-grid,.knowledge-grid,.career-full-grid,.qily-ia-grid):has(> :nth-child(4):last-child){
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-items:start!important;
+    grid-auto-flow:row!important;
+  }
+}
+@media(max-width:719px){
+  html:root:root:root:root body main .matrix:has(> .panel:nth-child(2):last-child),
+  html:root:root:root:root body main :is(.trust-grid,.module-grid,.paper-grid,.project-grid,.project-list-grid,.service-grid,.resource-grid,.knowledge-grid,.career-full-grid,.qily-ia-grid):not(.knowledge-stat-grid):has(> :nth-child(2):last-child),
+  html:root:root:root:root body main [data-qily-card-count="2"],
+  html:root:root:root:root body main :is(.trust-grid,.module-grid,.paper-grid,.project-grid,.project-list-grid,.service-grid,.resource-grid,.knowledge-grid,.career-full-grid,.qily-ia-grid):has(> :nth-child(3):last-child),
+  html:root:root:root:root body main :is(.trust-grid,.module-grid,.paper-grid,.project-grid,.project-list-grid,.service-grid,.resource-grid,.knowledge-grid,.career-full-grid,.qily-ia-grid):has(> :nth-child(4):last-child){
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    align-items:start!important;
+    grid-auto-flow:row!important;
+  }
+}
+html:root:root:root:root body main .matrix:has(> .panel:nth-child(2):last-child) > .panel,
+html:root:root:root:root body main :is(.trust-grid,.module-grid,.paper-grid,.project-grid,.project-list-grid,.service-grid,.resource-grid,.knowledge-grid,.career-full-grid,.qily-ia-grid):not(.knowledge-stat-grid):has(> :nth-child(2):last-child) > :is(.panel,.module-card,.trust-card,.paper-card,.service-card,.project-card,.project-list-card,.resource-card,.knowledge-card),
+html:root:root:root:root body main [data-qily-card-count="2"] > :is(.panel,.module-card,.trust-card,.paper-card,.service-card,.project-card,.project-list-card,.resource-card,.knowledge-card){
+  min-width:0!important;
+  max-width:100%!important;
+  min-height:0!important;
+  height:auto!important;
+  align-self:start!important;
+}
+html:root:root:root:root body main :is(.matrix,.trust-grid,.module-grid,.paper-grid,.project-grid,.project-list-grid,.service-grid,.resource-grid,.knowledge-grid) > :is(.panel,.trust-card,.module-card,.paper-card,.project-card,.project-list-card,.service-card,.resource-card,.knowledge-card){
+  min-width:0!important;
+  max-width:100%!important;
+  overflow-wrap:anywhere;
+}
+
+/* QILY-SITEWIDE-CARD-GEOMETRY-20261026
+ * Explicit SINGLE and PAIR content grids share the enclosing content axis.
+ * A single card is not a one-third-width column; a pair fills equal halves.
+ * Only these established card collections qualify: no change to navigation,
+ * editorial prose, forms, aircraft, equipment figures or custom diagrams.
+ */
+html:root:root:root:root:root body main :is(
+  .qily-six-grid,.qily-ia-delivery-summary,.qily-principle-grid,.qily-proof-strip,
+  .qily-secondary-links,.module-grid,.paper-grid,.project-grid,.project-list-grid,
+  .career-full-grid,.service-grid,.resource-grid,.knowledge-grid,.trust-grid,.qily-ia-grid
+):has(> :only-child),
+html:root:root:root:root:root body main :is(
+  .qily-six-grid,.qily-ia-delivery-summary,.qily-principle-grid,.qily-proof-strip,
+  .qily-secondary-links,.module-grid,.paper-grid,.project-grid,.project-list-grid,
+  .career-full-grid,.service-grid,.resource-grid,.knowledge-grid,.trust-grid,.qily-ia-grid
+)[data-qily-card-count="1"]{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-auto-flow:row!important;
+  grid-auto-rows:auto!important;
+  align-items:stretch!important;
+  gap:clamp(14px,1.35vw,22px)!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+}
+html:root:root:root:root:root body main :is(
+  .qily-six-grid,.qily-ia-delivery-summary,.qily-principle-grid,.qily-proof-strip,
+  .qily-secondary-links,.module-grid,.paper-grid,.project-grid,.project-list-grid,
+  .career-full-grid,.service-grid,.resource-grid,.knowledge-grid,.trust-grid,.qily-ia-grid
+):has(> :only-child)>*{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  height:auto!important;
+  min-height:0!important;
+  box-sizing:border-box!important;
+}
+@media(min-width:720px){
+  html:root:root:root:root:root body main :is(
+    .qily-six-grid,.qily-ia-delivery-summary,.qily-principle-grid,.qily-proof-strip,
+    .qily-secondary-links,.module-grid,.paper-grid,.project-grid,.project-list-grid,
+    .career-full-grid,.service-grid,.resource-grid,.knowledge-grid,.trust-grid,.qily-ia-grid
+  ):has(> :nth-child(2):last-child),
+  html:root:root:root:root:root body main :is(
+    .qily-six-grid,.qily-ia-delivery-summary,.qily-principle-grid,.qily-proof-strip,
+    .qily-secondary-links,.module-grid,.paper-grid,.project-grid,.project-list-grid,
+    .career-full-grid,.service-grid,.resource-grid,.knowledge-grid,.trust-grid,.qily-ia-grid
+  )[data-qily-card-count="2"]{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-auto-flow:row!important;
+    grid-auto-rows:auto!important;
+    align-items:stretch!important;
+    gap:clamp(14px,1.35vw,22px)!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+  }
+}
+html:root:root:root:root:root body main :is(
+  .qily-six-grid,.qily-ia-delivery-summary,.qily-principle-grid,.qily-proof-strip,
+  .qily-secondary-links,.module-grid,.paper-grid,.project-grid,.project-list-grid,
+  .career-full-grid,.service-grid,.resource-grid,.knowledge-grid,.trust-grid,.qily-ia-grid
+):has(> :nth-child(2):last-child)>*,
+html:root:root:root:root:root body main :is(
+  .qily-six-grid,.qily-ia-delivery-summary,.qily-principle-grid,.qily-proof-strip,
+  .qily-secondary-links,.module-grid,.paper-grid,.project-grid,.project-list-grid,
+  .career-full-grid,.service-grid,.resource-grid,.knowledge-grid,.trust-grid,.qily-ia-grid
+)[data-qily-card-count="2"]>*{
+  min-width:0!important;
+  max-width:100%!important;
+  min-height:0!important;
+  height:auto!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  overflow-wrap:anywhere!important;
+}
+@media(max-width:719px){
+  html:root:root:root:root:root body main :is(
+    .qily-six-grid,.qily-ia-delivery-summary,.qily-principle-grid,.qily-proof-strip,
+    .qily-secondary-links,.module-grid,.paper-grid,.project-grid,.project-list-grid,
+    .career-full-grid,.service-grid,.resource-grid,.knowledge-grid,.trust-grid,.qily-ia-grid
+  ):has(> :nth-child(2):last-child){grid-template-columns:minmax(0,1fr)!important}
+}
+
+/* QILY-LAYOUT-GUARD-20261217 | institutional guard, do not remove.
+ * Rule: every content module lives inside the 1180px content axis.
+ * New modules must reuse an axis inner class or register their inner
+ * class here; padding in vw (e.g. 48px 5vw) is NOT a content frame.
+ * Audience band / core-delivery were added 2026-12-16 outside the axis
+ * and exceeded the frame on qilylean.com; this block pins them in. */
+html body section.aud-band,
+html main:where([data-cn-source-content]) section.aud-band{
+  padding-left:var(--qily-content-axis-gutter,clamp(18px,2.2vw,56px))!important;
+  padding-right:var(--qily-content-axis-gutter,clamp(18px,2.2vw,56px))!important;
+  box-sizing:border-box!important;
+}
+html body .aud-in,html body .aud-main,
+html main:where([data-cn-source-content]) :is(.aud-in,.aud-main){
+  width:min(var(--qily-content-axis,1180px),100%)!important;
+  max-width:var(--qily-content-axis,1180px)!important;
+  min-width:0!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  box-sizing:border-box!important;
+}
+/* English labels in new modules use the existing eyebrow standard
+ * (INDUSTRY SCENES model): 21px, #b88b45 on light, #ffe39b on dark,
+ * weight 400, letter-spacing .035em. Never invent a smaller label. */
+html body .aud-k,
+html main:where([data-cn-source-content]) .aud-k{
+  font-size:21px!important;
+  color:#b88b45!important;
+  -webkit-text-fill-color:#b88b45!important;
+  font-weight:400!important;
+  letter-spacing:.035em!important;
+  line-height:1.45!important;
+}
+html body .aud-hero .aud-k,
+html main:where([data-cn-source-content]) .aud-hero .aud-k{
+  color:#ffe39b!important;
+  -webkit-text-fill-color:#ffe39b!important;
+}
+html body section.core-delivery-compact,
+html body main section:has(>.aud-grid),
+html main:where([data-cn-source-content]) section.core-delivery-compact,
+html main:where([data-cn-source-content]) section:has(>.aud-grid){
+  width:min(var(--qily-content-axis,1180px),calc(100% - (var(--qily-content-axis-gutter,clamp(18px,2.2vw,56px)) * 2)))!important;
+  max-width:var(--qily-content-axis,1180px)!important;
+  min-width:0!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  padding-left:0!important;
+  padding-right:0!important;
+  box-sizing:border-box!important;
+}
+
+/* dual-fix-20261218v11 */
+@media (min-width:1024px){
+  header .qily-cn-nav-shell,header nav{display:flex!important;flex-wrap:nowrap!important;gap:0!important;overflow:visible!important;max-width:none!important;width:auto!important;flex:1 1 auto!important;min-width:0!important;justify-content:center!important;align-items:center!important;transform:none!important}
+  .qily-primary-nav-scroll-rail{display:none!important}
+  header nav a[data-qily-nav-key]{display:inline-flex!important;visibility:visible!important;opacity:1!important;transform:none!important;position:static!important;flex:0 0 auto!important;white-space:nowrap!important;padding:8px 7px!important;font-size:15px!important}
+  header nav a[data-qily-nav-key]:not(:first-child){color:#12343b!important;background-color:transparent!important}
+  main a[href="/notes/"]{transform:translateY(23px)!important}
+}
+a.aud-btn{transition:background-color .25s ease,color .25s ease!important}
+a.aud-btn:hover,a.aud-btn:focus-visible{background:#f7e7bd!important;background-color:#f7e7bd!important;color:#12343b!important;animation:qily-role-shake .45s ease-in-out!important}
+@keyframes qily-role-shake{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-3px) rotate(-1deg)}50%{transform:translateX(3px) rotate(1deg)}75%{transform:translateX(-2px) rotate(-.5deg)}}
+.qily-brand-motion-gallery__label,.qily-brand-motion-label{background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;text-align:left!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important;width:auto!important}
+
+          /* dual-fix-20261218v12 */
+          @media (min-width:1024px){
+            header .qily-cn-nav-shell,header nav{display:flex!important;flex-wrap:nowrap!important;gap:0!important;overflow:visible!important;max-width:none!important;width:auto!important;flex:1 1 auto!important;min-width:0!important;justify-content:center!important;align-items:center!important;transform:none!important}
+            .qily-primary-nav-scroll-rail{display:none!important}
+            header nav a[data-qily-nav-key]{display:inline-flex!important;visibility:visible!important;opacity:1!important;transform:none!important;position:static!important;flex:0 0 auto!important;white-space:nowrap!important;padding:8px 7px!important;font-size:15px!important}
+            header nav a[data-qily-nav-key]:not(:first-child){color:#12343b!important;background-color:transparent!important}
+            main a[href="/notes/"]{transform:translateY(23px)!important}
+          }
+          a.aud-btn{transition:background-color .25s ease,color .25s ease!important}
+          a.aud-btn:hover,a.aud-btn:focus-visible{background:#f7e7bd!important;background-color:#f7e7bd!important;color:#12343b!important;animation:qily-role-shake .45s ease-in-out!important}
+          @keyframes qily-role-shake{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-3px) rotate(-1deg)}50%{transform:translateX(3px) rotate(1deg)}75%{transform:translateX(-2px) rotate(-.5deg)}}
+          .qily-brand-motion-gallery__label,.qily-brand-motion-label{background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;text-align:left!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important;width:auto!important}
+
+/*dual-fix-20261219v18: translated nav/long text wrap, tags/buttons not truncated, hero button+images 14px gaps, second title transparent*/
+html:root:root:root:root:root:root:root body :is(h1,h2,h3,h4,p,li,a,button,span,strong,small,label){overflow-wrap:break-word}
+html:root:root:root:root:root:root:root body .site-header{height:auto!important;min-height:0!important;overflow:visible!important}
+html:root:root:root:root:root:root:root body .site-header .header-inner{display:flex!important;flex-wrap:wrap!important;align-items:center!important;column-gap:14px!important;row-gap:8px!important;height:auto!important;min-height:64px!important;padding-top:8px!important;padding-bottom:8px!important;box-sizing:border-box!important;overflow:visible!important}
+html:root:root:root:root:root:root:root body .site-header .brand{flex:0 1 auto!important;min-width:0!important;white-space:normal!important}
+html:root:root:root:root:root:root:root body .site-header .qily-cn-nav-shell{flex:1 1 520px!important;min-width:min(100%,300px)!important;max-width:100%!important;overflow:visible!important}
+html:root:root:root:root:root:root:root body .site-header :is(nav.nav,#qilyCnPrimaryNavigation){display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:stretch!important;column-gap:2px!important;row-gap:4px!important;overflow:visible!important;max-width:100%!important;height:auto!important}
+html:root:root:root:root:root:root:root body .site-header :is(nav.nav,#qilyCnPrimaryNavigation)>a{flex:0 1 auto!important;white-space:normal!important;overflow-wrap:break-word!important;text-overflow:clip!important;text-align:center!important;line-height:1.25!important;height:auto!important;min-height:36px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:6px 8px!important;box-sizing:border-box!important;max-width:100%!important}
+html:root:root:root:root:root:root:root body .site-header .qily-cn-translate{flex:0 1 auto!important;margin-left:auto!important;max-width:100%!important;position:static!important}
+html:root:root:root:root:root:root:root body .site-header .qily-cn-translate select{max-width:100%!important;white-space:normal!important;text-overflow:clip!important}
+html:root:root:root:root:root:root:root body :is(.btn,.button,.chip,.tag,.badge,[class*="-tag"],[class*="tag-"],[class*="chip"],[class*="badge"],a[class*="btn"],a[class*="button"]){white-space:normal!important;text-overflow:clip!important;overflow-wrap:break-word!important;height:auto!important;line-height:1.3!important;max-width:100%!important;box-sizing:border-box!important}
+html:root:root:root:root:root:root:root body :is([class*="chips"],[class*="tags"],[class*="badges"]){display:flex!important;flex-wrap:wrap!important;height:auto!important;max-width:100%!important}
+html:root:root:root:root:root:root:root body button{white-space:normal!important;text-overflow:clip!important;overflow-wrap:break-word!important;line-height:1.3!important;max-width:100%!important}
+html:root:root:root:root:root:root:root body .qily-home-conversion-inner{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)!important;column-gap:14px!important;row-gap:14px!important;align-items:stretch!important}
+html:root:root:root:root:root:root:root body .qily-home-conversion-copy{min-width:0!important;max-width:100%!important}
+html:root:root:root:root:root:root:root body .qily-home-conversion-copy h1{width:auto!important;max-width:100%!important;white-space:normal!important;text-wrap:balance;overflow-wrap:break-word!important;background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;text-decoration:none!important}
+html:root:root:root:root:root:root:root body .qily-home-conversion-copy h1 *{background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;border-color:transparent!important;box-shadow:none!important;text-decoration:none!important;outline:0!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;white-space:normal!important}
+html:root:root:root:root:root:root:root body .qily-home-conversion-copy h1::before,html:root:root:root:root:root:root:root body .qily-home-conversion-copy h1::after,html:root:root:root:root:root:root:root body .qily-home-conversion-copy h1 *::before,html:root:root:root:root:root:root:root body .qily-home-conversion-copy h1 *::after{content:none!important;background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important}
+html:root:root:root:root:root:root:root body .qily-home-conversion-lead{max-width:100%!important;white-space:normal!important;overflow-wrap:break-word!important}
+html:root:root:root:root:root:root:root body .qily-home-capability-chips{display:flex!important;flex-wrap:wrap!important;gap:14px!important;height:auto!important;width:100%!important;max-width:100%!important}
+html:root:root:root:root:root:root:root body .qily-home-capability-chips a{flex:1 1 120px!important;min-width:min(100%,110px)!important;max-width:100%!important;height:auto!important;min-height:44px!important;white-space:normal!important;text-overflow:clip!important;overflow:visible!important;overflow-wrap:break-word!important;line-height:1.3!important;padding:10px 12px!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+html:root:root:root:root:root:root:root body .qily-home-conversion-actions{display:flex!important;flex-wrap:wrap!important;gap:14px!important;position:static!important;width:100%!important;max-width:100%!important;margin-top:14px!important;height:auto!important}
+html:root:root:root:root:root:root:root body .qily-home-conversion-actions a,html:root:root:root:root:root:root:root body .qily-home-conversion-actions a.primary{position:static!important;inset:auto!important;transform:none!important;flex:1 1 200px!important;min-width:min(100%,180px)!important;max-width:100%!important;width:auto!important;height:auto!important;min-height:48px!important;white-space:normal!important;text-overflow:clip!important;overflow-wrap:break-word!important;line-height:1.3!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;box-sizing:border-box!important;margin:0!important;padding:12px 16px!important}
+html:root:root:root:root:root:root:root body .qily-home-conversion-media{min-width:0!important;max-width:100%!important;height:100%!important}
+html:root:root:root:root:root:root:root body figure.qily-home-project-visual{display:grid!important;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important;gap:14px!important;column-gap:14px!important;row-gap:14px!important;height:100%!important;min-height:340px!important;aspect-ratio:auto!important;margin:0!important;min-width:0!important;max-width:100%!important}
+html:root:root:root:root:root:root:root body figure.qily-home-project-visual>a{position:relative!important;inset:auto!important;transform:none!important;margin:0!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;overflow:hidden!important;display:block!important}
+html:root:root:root:root:root:root:root body figure.qily-home-project-visual>a:first-child{grid-row:1/3!important;grid-column:1!important}
+html:root:root:root:root:root:root:root body figure.qily-home-project-visual>a:nth-child(2){grid-row:1!important;grid-column:2!important}
+html:root:root:root:root:root:root:root body figure.qily-home-project-visual>a:nth-child(3){grid-row:2!important;grid-column:2!important}
+html:root:root:root:root:root:root:root body figure.qily-home-project-visual img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:100%!important;object-fit:cover!important;display:block!important;margin:0!important}
+html:root:root:root:root:root:root:root body figure.qily-home-project-visual span{white-space:normal!important;text-overflow:clip!important;overflow-wrap:break-word!important;max-width:calc(100% - 24px)!important;height:auto!important;line-height:1.3!important}
+@media(max-width:900px){html:root:root:root:root:root:root:root body .qily-home-conversion-inner{grid-template-columns:minmax(0,1fr)!important}html:root:root:root:root:root:root:root body figure.qily-home-project-visual{height:min(72vw,430px)!important;min-height:260px!important}}
+
+/*dual-fix-20261219v19: translated nav/long text wrap no overlap, tags/buttons not truncated, hero button+big/small images 14px, second title transparent*/
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(h1,h2,h3,h4,p,li,a,button,span,strong,small,label){overflow-wrap:break-word}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header{height:auto!important;min-height:0!important;overflow:visible!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header .header-inner{display:flex!important;flex-wrap:wrap!important;align-items:center!important;column-gap:14px!important;row-gap:8px!important;height:auto!important;min-height:64px!important;padding-top:8px!important;padding-bottom:8px!important;box-sizing:border-box!important;overflow:visible!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header .brand{flex:0 1 auto!important;min-width:0!important;white-space:normal!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header .qily-cn-nav-shell{flex:1 1 520px!important;min-width:min(100%,300px)!important;max-width:100%!important;overflow:visible!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header :is(nav.nav,#qilyCnPrimaryNavigation){display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:stretch!important;column-gap:2px!important;row-gap:4px!important;overflow:visible!important;max-width:100%!important;height:auto!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header :is(nav.nav,#qilyCnPrimaryNavigation)>a{flex:0 1 auto!important;white-space:normal!important;overflow-wrap:break-word!important;text-overflow:clip!important;text-align:center!important;line-height:1.25!important;height:auto!important;min-height:36px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:6px 8px!important;box-sizing:border-box!important;max-width:100%!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header .qily-cn-translate{flex:0 1 auto!important;margin-left:auto!important;max-width:100%!important;position:static!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header .qily-cn-translate select{max-width:100%!important;white-space:normal!important;text-overflow:clip!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(.btn,.button,.chip,.tag,.badge,[class*="-tag"],[class*="tag-"],[class*="chip"],[class*="badge"],a[class*="btn"],a[class*="button"]){white-space:normal!important;text-overflow:clip!important;overflow-wrap:break-word!important;height:auto!important;line-height:1.3!important;max-width:100%!important;box-sizing:border-box!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body :is([class*="chips"],[class*="tags"],[class*="badges"]){display:flex!important;flex-wrap:wrap!important;height:auto!important;max-width:100%!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body button{white-space:normal!important;text-overflow:clip!important;overflow-wrap:break-word!important;line-height:1.3!important;max-width:100%!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion{overflow:visible!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-inner{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)!important;column-gap:14px!important;row-gap:14px!important;align-items:stretch!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-copy{min-width:0!important;max-width:100%!important;overflow:visible!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-copy h1{width:auto!important;max-width:100%!important;white-space:normal!important;text-wrap:balance;overflow-wrap:break-word!important;background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;text-decoration:none!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-copy h1 *{background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;border-color:transparent!important;box-shadow:none!important;text-decoration:none!important;outline:0!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;white-space:normal!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-copy h1::before,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-copy h1::after,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-copy h1 *::before,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-copy h1 *::after{content:none!important;background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-lead{max-width:100%!important;white-space:normal!important;overflow-wrap:break-word!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-capability-chips{display:flex!important;flex-wrap:wrap!important;gap:14px!important;height:auto!important;width:100%!important;max-width:100%!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-capability-chips a{flex:1 1 120px!important;min-width:min(100%,110px)!important;max-width:100%!important;height:auto!important;min-height:44px!important;white-space:normal!important;text-overflow:clip!important;overflow:visible!important;overflow-wrap:break-word!important;line-height:1.3!important;padding:10px 12px!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-actions{display:flex!important;flex-wrap:wrap!important;gap:14px!important;position:static!important;width:100%!important;max-width:100%!important;margin-top:14px!important;margin-bottom:14px!important;height:auto!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-actions a,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-actions a.primary,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-copy>a.primary{position:static!important;inset:auto!important;transform:none!important;flex:1 1 200px!important;min-width:min(100%,180px)!important;max-width:100%!important;width:auto!important;height:auto!important;min-height:48px!important;white-space:normal!important;text-overflow:clip!important;overflow-wrap:break-word!important;line-height:1.3!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;box-sizing:border-box!important;margin:0!important;padding:12px 16px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-media{min-width:0!important;max-width:100%!important;height:100%!important;margin:0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual{display:grid!important;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important;gap:14px!important;column-gap:14px!important;row-gap:14px!important;height:100%!important;min-height:340px!important;aspect-ratio:auto!important;margin:0!important;min-width:0!important;max-width:100%!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual>a{position:relative!important;inset:auto!important;transform:none!important;margin:0!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;overflow:hidden!important;display:block!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual>a:first-child{grid-row:1/3!important;grid-column:1!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual>a:nth-child(2){grid-row:1!important;grid-column:2!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual>a:nth-child(3){grid-row:2!important;grid-column:2!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:100%!important;object-fit:cover!important;display:block!important;margin:0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual span{white-space:normal!important;text-overflow:clip!important;overflow-wrap:break-word!important;max-width:calc(100% - 24px)!important;height:auto!important;line-height:1.3!important}
+@media(max-width:900px){html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-inner{grid-template-columns:minmax(0,1fr)!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual{height:min(72vw,430px)!important;min-height:260px!important}}
+
+/*dual-fix-20261219v20: exact hero classes; translated nav/long text wrap, tags/buttons not truncated, button+big/small images 14px, second title transparent*/
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(h1,h2,h3,h4,p,li,a,button,span,strong,small,label,figcaption){overflow-wrap:break-word}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header{height:auto!important;min-height:0!important;overflow:visible!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header .header-inner{display:flex!important;flex-wrap:wrap!important;align-items:center!important;column-gap:14px!important;row-gap:8px!important;height:auto!important;min-height:64px!important;padding-top:8px!important;padding-bottom:8px!important;box-sizing:border-box!important;overflow:visible!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header .brand{flex:0 1 auto!important;min-width:0!important;white-space:normal!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header .qily-cn-nav-shell{flex:1 1 520px!important;min-width:min(100%,300px)!important;max-width:100%!important;overflow:visible!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header :is(nav.nav,#qilyCnPrimaryNavigation){display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:stretch!important;column-gap:2px!important;row-gap:4px!important;overflow:visible!important;max-width:100%!important;height:auto!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header :is(nav.nav,#qilyCnPrimaryNavigation)>a{flex:0 1 auto!important;white-space:normal!important;overflow-wrap:break-word!important;text-overflow:clip!important;text-align:center!important;line-height:1.25!important;height:auto!important;min-height:36px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:6px 8px!important;box-sizing:border-box!important;max-width:100%!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header .qily-cn-translate{flex:0 1 auto!important;margin-left:auto!important;max-width:100%!important;position:static!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header .qily-cn-translate select{max-width:100%!important;white-space:normal!important;text-overflow:clip!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(.btn,.button,.chip,.tag,.badge,[class*="-tag"],[class*="tag-"],[class*="chip"],[class*="badge"],a[class*="btn"],a[class*="button"]){white-space:normal!important;text-overflow:clip!important;overflow-wrap:break-word!important;height:auto!important;line-height:1.3!important;max-width:100%!important;box-sizing:border-box!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body :is([class*="chips"],[class*="tags"],[class*="badges"]){display:flex!important;flex-wrap:wrap!important;height:auto!important;max-width:100%!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body button{white-space:normal!important;text-overflow:clip!important;overflow-wrap:break-word!important;line-height:1.3!important;max-width:100%!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section.qily-home-conversion-hero{overflow:visible!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-hero__inner{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)!important;column-gap:14px!important;row-gap:14px!important;align-items:stretch!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-hero__copy{min-width:0!important;max-width:100%!important;overflow:visible!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-hero__copy h1,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-copy h1{width:auto!important;max-width:100%!important;white-space:normal!important;text-wrap:balance;overflow-wrap:break-word!important;margin-top:14px!important;margin-bottom:14px!important;background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;text-decoration:none!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-hero__copy h1 *,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-copy h1 *{background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;border-color:transparent!important;box-shadow:none!important;text-decoration:none!important;outline:0!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;white-space:normal!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-hero__copy h1::before,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-hero__copy h1::after,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-hero__copy h1 *::before,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-hero__copy h1 *::after{content:none!important;background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-hero__copy :is(p,.qily-positioning,.qily-home-conversion-hero__lead){max-width:100%!important;white-space:normal!important;overflow-wrap:break-word!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-hero__chips,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-capability-chips{display:flex!important;flex-wrap:wrap!important;gap:14px!important;height:auto!important;width:100%!important;max-width:100%!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-hero__chips>span,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-capability-chips a{flex:1 1 120px!important;min-width:min(100%,110px)!important;max-width:100%!important;height:auto!important;min-height:44px!important;white-space:normal!important;text-overflow:clip!important;overflow:visible!important;overflow-wrap:break-word!important;line-height:1.3!important;padding:10px 12px!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-actions{display:flex!important;flex-wrap:wrap!important;gap:14px!important;position:static!important;width:100%!important;max-width:100%!important;margin-top:14px!important;margin-bottom:14px!important;height:auto!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-actions a,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-actions a.primary{position:static!important;inset:auto!important;transform:none!important;flex:1 1 200px!important;min-width:min(100%,180px)!important;max-width:100%!important;width:auto!important;height:auto!important;min-height:48px!important;white-space:normal!important;text-overflow:clip!important;overflow-wrap:break-word!important;line-height:1.3!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;box-sizing:border-box!important;margin:0!important;padding:12px 16px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual{display:grid!important;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important;gap:14px!important;column-gap:14px!important;row-gap:14px!important;height:100%!important;min-height:340px!important;aspect-ratio:auto!important;margin:0!important;min-width:0!important;max-width:100%!important;align-self:stretch!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual>a{position:relative!important;inset:auto!important;transform:none!important;margin:0!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;overflow:hidden!important;display:block!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual>a:first-child{grid-row:1/3!important;grid-column:1!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual>a:nth-child(2){grid-row:1!important;grid-column:2!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual>a:nth-child(3){grid-row:2!important;grid-column:2!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:100%!important;object-fit:cover!important;display:block!important;margin:0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual :is(span,figcaption){white-space:normal!important;text-overflow:clip!important;overflow-wrap:break-word!important;max-width:calc(100% - 24px)!important;height:auto!important;line-height:1.3!important}
+@media(max-width:900px){html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-hero__inner{grid-template-columns:minmax(0,1fr)!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual{height:min(72vw,430px)!important;min-height:260px!important}}
+/* home-dual-layout-20261219:start */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-conversion-inner{display:block!important;grid-template-columns:none!important;width:min(1180px,100%)!important;max-width:1180px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-section-heading{max-width:920px!important;width:100%!important;margin:0 0 30px!important;text-align:left!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-card-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:22px!important;width:100%!important;max-width:none!important;margin:0!important;align-items:stretch!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-method-grid{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:16px!important;width:100%!important;max-width:none!important;margin:0!important;align-items:stretch!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-deliverable-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:22px!important;width:100%!important;max-width:none!important;margin:0!important;align-items:stretch!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-card-grid>article,body .qily-home-method-grid>article,body .qily-home-deliverable-grid>article{min-width:0!important;width:auto!important;height:100%!important;box-sizing:border-box!important;overflow-wrap:break-word!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-method-grid>article{padding:22px 18px!important;min-height:168px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-deliverable-grid>article{padding:28px!important;min-height:164px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-card-grid>article{display:flex!important;flex-direction:column!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-card-grid>article>a{display:flex!important;flex-direction:column!important;height:100%!important;box-sizing:border-box!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #qily-home-collaboration .qily-home-collaboration{display:grid!important;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr) minmax(0,1fr)!important;gap:22px!important;width:100%!important;max-width:none!important;margin:0!important;align-items:stretch!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #qily-home-collaboration .qily-home-roles{display:contents!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #qily-home-collaboration figure{margin:0!important;width:100%!important;height:100%!important;min-width:0!important;overflow:hidden!important;border-radius:18px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #qily-home-collaboration figure img{width:100%!important;height:100%!important;min-height:520px!important;object-fit:cover!important;object-position:50% 18%!important;display:block!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #qily-home-collaboration .qily-home-collaboration article{display:flex!important;flex-direction:column!important;height:100%!important;min-width:0!important;width:auto!important;margin:0!important;padding:30px!important;box-sizing:border-box!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #qily-home-collaboration .qily-home-collaboration article a{margin-top:auto!important;width:100%!important;min-height:50px!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;box-sizing:border-box!important;padding:12px 18px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-actions{display:flex!important;flex-wrap:wrap!important;gap:16px!important;width:100%!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-actions>*{flex:1 1 0!important;min-height:50px!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;box-sizing:border-box!important}
+@media(max-width:1024px){html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-card-grid,body .qily-home-deliverable-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-method-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #qily-home-collaboration .qily-home-collaboration{grid-template-columns:repeat(2,minmax(0,1fr))!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #qily-home-collaboration figure{grid-column:1/-1!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #qily-home-collaboration figure img{min-height:0!important;height:340px!important;object-position:50% 22%!important}}
+@media(max-width:680px){html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-card-grid,body .qily-home-deliverable-grid,body #qily-home-collaboration .qily-home-collaboration{grid-template-columns:minmax(0,1fr)!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-method-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #qily-home-collaboration figure img{height:auto!important;aspect-ratio:4/3!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-section-heading{margin-bottom:22px!important}}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #qily-home-collaboration .qily-home-collaboration>div{display:contents!important}
+/* home-dual-layout-20261219:end */
+/* dual-align-v32-20261219 nav single row buttons tags same-row site-wide park full no crop lightbox both sites */
+html:root:root:root:root:root:root:root:root:root:root body .site-header{height:auto!important;overflow:visible!important}
+html:root:root:root:root:root:root:root:root:root:root body .site-header .header-inner{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:14px!important}
+html:root:root:root:root:root:root:root:root:root:root body .site-header .brand{flex:0 0 auto!important;white-space:nowrap!important;display:inline-flex!important;align-items:center!important}
+html:root:root:root:root:root:root:root:root:root:root body .site-header .qily-cn-nav-shell{flex:1 1 auto!important;min-width:0!important;overflow:visible!important}
+html:root:root:root:root:root:root:root:root:root:root body .site-header :is(nav.nav,#qilyCnPrimaryNavigation,nav){display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:2px!important;white-space:nowrap!important}
+html:root:root:root:root:root:root:root:root:root:root body .site-header :is(nav.nav,#qilyCnPrimaryNavigation,nav)>a{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 1 auto!important;white-space:nowrap!important;height:44px!important;line-height:1!important;padding-top:0!important;padding-bottom:0!important;transform:none!important;margin-top:0!important;margin-bottom:0!important;vertical-align:middle!important}
+html:root:root:root:root:root:root:root:root:root:root body .site-header .qily-cn-translate{flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;white-space:nowrap!important}
+html:root:root:root:root:root:root:root:root:root:root body main :is(.hero-actions,.module-actions,.card-actions,.article-links,.qily-ia-actions,.qily-home-conversion-actions,.aud-actions,.qily-home-capability-chips,[class*="chips"],[class*="-tags"],[class*="tags-"],[class*="badges"]){display:flex!important;flex-wrap:wrap!important;align-items:stretch!important;justify-content:flex-start!important;gap:12px!important}
+html:root:root:root:root:root:root:root:root:root:root body main :is(.hero-actions,.module-actions,.card-actions,.article-links,.qily-ia-actions,.qily-home-conversion-actions,.aud-actions,.qily-home-capability-chips)>:is(a,button){display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;flex:1 1 0!important;min-height:48px!important;height:auto!important;line-height:1.25!important;transform:none!important;margin-top:0!important;margin-bottom:0!important;position:static!important;vertical-align:middle!important;box-sizing:border-box!important}
+html:root:root:root:root:root:root:root:root:root:root body main :is([class*="chips"],[class*="-tags"],[class*="tags-"],[class*="badges"])>:is(a,button,span){display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;min-height:36px!important;line-height:1.25!important;transform:none!important;margin-top:0!important;margin-bottom:0!important;vertical-align:middle!important;box-sizing:border-box!important}
+html:root:root:root:root:root:root:root:root:root:root body main :is(a.aud-btn,.btn,.button,[class*="-btn"],button){transform:none!important;vertical-align:middle!important}
+html:root:root:root:root:root:root:root:root:root:root body main a[href="/notes/"]{transform:none!important}
+html:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual{display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-rows:auto auto!important;gap:14px!important;height:auto!important}
+html:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual>a{position:relative!important;display:block!important;overflow:hidden!important;transform:none!important;margin:0!important}
+html:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual>a:first-child{grid-column:1/3!important;grid-row:1!important;aspect-ratio:1672/941!important;min-height:0!important;height:auto!important;background:#e8f0ee!important}
+html:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual>a:nth-child(2){grid-column:1!important;grid-row:2!important;aspect-ratio:4/3!important;min-height:0!important;height:auto!important}
+html:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual>a:nth-child(3){grid-column:2!important;grid-row:2!important;aspect-ratio:4/3!important;min-height:0!important;height:auto!important}
+html:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual>a:first-child img,html:root:root:root:root:root:root:root:root:root:root body main img[src*="%E5%9B%AD%E5%8C%BA"]{object-fit:contain!important;object-position:center center!important;width:100%!important;height:100%!important;background:#e8f0ee!important}
+html:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual>a:not(:first-child) img{object-fit:cover!important;width:100%!important;height:100%!important}
+html:root:root:root:root:root:root:root:root:root:root body main img{cursor:zoom-in!important}
+html:root:root:root:root:root:root:root:root:root:root body .qily-lightbox{position:fixed!important;inset:0!important;z-index:99999!important;background:rgba(4,18,22,.92)!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:24px!important;box-sizing:border-box!important}
+html:root:root:root:root:root:root:root:root:root:root body .qily-lightbox img{max-width:96vw!important;max-height:92vh!important;width:auto!important;height:auto!important;object-fit:contain!important;cursor:zoom-out!important;background:#fff!important}
+html:root:root:root:root:root:root:root:root:root:root body .qily-lightbox-close{position:absolute!important;top:16px!important;right:20px!important;width:48px!important;height:48px!important;border-radius:999px!important;border:0!important;background:#fff!important;color:#12343b!important;font-size:28px!important;line-height:1!important;cursor:pointer!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+@media(max-width:900px){html:root:root:root:root:root:root:root:root:root:root body .site-header .header-inner{flex-wrap:nowrap!important;overflow-x:auto!important}html:root:root:root:root:root:root:root:root:root:root body .site-header :is(nav.nav,#qilyCnPrimaryNavigation,nav){justify-content:flex-start!important;overflow-x:auto!important}html:root:root:root:root:root:root:root:root:root:root body main :is(.hero-actions,.module-actions,.card-actions,.qily-home-conversion-actions,.qily-home-capability-chips)>:is(a,button){flex:1 1 140px!important}}
+/* dual-align-v33-20261219 nav single row buttons tags aligned park full lightbox both sites */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header{height:auto!important;overflow:visible!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header .header-inner{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:14px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header .brand{flex:0 0 auto!important;white-space:nowrap!important;display:inline-flex!important;align-items:center!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header .qily-cn-nav-shell{flex:1 1 auto!important;min-width:0!important;overflow:visible!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header :is(nav.nav,#qilyCnPrimaryNavigation,nav){display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:2px!important;white-space:nowrap!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header :is(nav.nav,#qilyCnPrimaryNavigation,nav)>a{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 1 auto!important;white-space:nowrap!important;height:44px!important;line-height:1!important;padding-top:0!important;padding-bottom:0!important;transform:none!important;margin-top:0!important;margin-bottom:0!important;vertical-align:middle!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header .qily-cn-translate{flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;white-space:nowrap!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main :is(.hero-actions,.module-actions,.card-actions,.article-links,.qily-ia-actions,.qily-home-conversion-actions,.aud-actions,.qily-home-capability-chips,[class*="chips"],[class*="-tags"],[class*="tags-"],[class*="badges"]){display:flex!important;flex-wrap:wrap!important;align-items:stretch!important;justify-content:flex-start!important;gap:12px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main :is(.hero-actions,.module-actions,.card-actions,.article-links,.qily-ia-actions,.qily-home-conversion-actions,.aud-actions,.qily-home-capability-chips)>:is(a,button){display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;flex:1 1 0!important;min-height:48px!important;max-height:64px!important;height:auto!important;line-height:1.25!important;transform:none!important;margin-top:0!important;margin-bottom:0!important;position:static!important;vertical-align:middle!important;box-sizing:border-box!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main :is([class*="chips"],[class*="-tags"],[class*="tags-"],[class*="badges"])>:is(a,button,span){display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;min-height:36px!important;line-height:1.25!important;transform:none!important;margin-top:0!important;margin-bottom:0!important;vertical-align:middle!important;box-sizing:border-box!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main :is(a.aud-btn,.btn,.button,[class*="-btn"],button){transform:none!important;vertical-align:middle!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main a[href="/notes/"]{transform:none!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual{display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-rows:auto auto!important;gap:14px!important;height:auto!important;align-items:stretch!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual>a{position:relative!important;display:block!important;overflow:hidden!important;transform:none!important;margin:0!important;width:auto!important;max-width:none!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual>a:first-child{grid-column:1/3!important;grid-row:1!important;aspect-ratio:1672/941!important;min-height:0!important;height:auto!important;background:#e8f0ee!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual>a:nth-child(2){grid-column:1!important;grid-row:2!important;aspect-ratio:4/3!important;min-height:0!important;height:auto!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual>a:nth-child(3){grid-column:2!important;grid-row:2!important;aspect-ratio:4/3!important;min-height:0!important;height:auto!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual>a:first-child img,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main img[src*="%E5%9B%AD%E5%8C%BA"]{object-fit:contain!important;object-position:center center!important;width:100%!important;height:100%!important;background:#e8f0ee!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body figure.qily-home-project-visual>a:not(:first-child) img{object-fit:cover!important;width:100%!important;height:100%!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main img{cursor:zoom-in!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-lightbox{position:fixed!important;inset:0!important;z-index:99999!important;background:rgba(4,18,22,.92)!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:24px!important;box-sizing:border-box!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-lightbox img{max-width:96vw!important;max-height:92vh!important;width:auto!important;height:auto!important;object-fit:contain!important;cursor:zoom-out!important;background:#fff!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-lightbox-close{position:absolute!important;top:16px!important;right:20px!important;width:48px!important;height:48px!important;border-radius:999px!important;border:0!important;background:#fff!important;color:#12343b!important;font-size:28px!important;line-height:1!important;cursor:pointer!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+@media(max-width:900px){html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header .header-inner{flex-wrap:nowrap!important;overflow-x:auto!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .site-header :is(nav.nav,#qilyCnPrimaryNavigation,nav){justify-content:flex-start!important;overflow-x:auto!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main :is(.hero-actions,.module-actions,.card-actions,.qily-home-conversion-actions,.qily-home-capability-chips)>:is(a,button){flex:1 1 140px!important}}
+
+/*dual-fix-20261219v38*/html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body header{z-index:1000!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #qilyCnPrimaryNavigation{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:2px!important;min-width:0!important;position:relative!important;z-index:3!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #qilyCnPrimaryNavigation a{white-space:nowrap!important;font-size:15px!important;padding:8px 9px!important;line-height:1.2!important;flex:0 1 auto!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-cn-translate{display:flex!important;align-items:center!important;gap:8px!important;width:auto!important;min-width:0!important;flex:0 0 auto!important;position:relative!important;z-index:4!important;margin-left:10px!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-cn-translate__icon{position:static!important;flex:0 0 20px!important;width:20px!important;height:20px!important;margin:0!important;transform:none!important;pointer-events:none!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-cn-translate::before{position:static!important;flex:0 0 auto!important;transform:none!important;margin:0!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-cn-translate__select{width:118px!important;min-width:118px!important;max-width:118px!important;height:38px!important;min-height:38px!important;flex:0 0 118px!important;font-size:14px!important;line-height:1.2!important;white-space:nowrap!important;padding:0 26px 0 10px!important;box-sizing:border-box!important;position:relative!important;z-index:1!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-cn-translate__provider{white-space:nowrap!important;font-size:12px!important;flex:0 0 auto!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-card__evidence{font-size:12.5px!important;line-height:1.35!important;white-space:nowrap!important;padding:6px 10px!important;letter-spacing:0!important;max-width:100%!important;box-sizing:border-box!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body section[id]{scroll-margin-top:96px!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body div[id]{scroll-margin-top:96px!important}@media(max-width:1280px){html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #qilyCnPrimaryNavigation a{font-size:13.5px!important;padding:7px 6px!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-cn-translate__provider{display:none!important}}@media(max-width:860px){html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body #qilyCnPrimaryNavigation{overflow-x:auto!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-cn-translate__select{width:104px!important;min-width:104px!important;max-width:104px!important;flex-basis:104px!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-card__evidence{font-size:11.5px!important;padding:5px 8px!important}}
+
+/*dual-fix-20261219v39*/html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main figure a span{font-size:13px!important;white-space:nowrap!important;line-height:1.3!important;letter-spacing:0!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body main figure figcaption{font-size:13px!important;white-space:nowrap!important;line-height:1.3!important;letter-spacing:0!important}html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .qily-home-card__evidence{font-size:12.5px!important;white-space:nowrap!important;line-height:1.35!important;padding:6px 10px!important}

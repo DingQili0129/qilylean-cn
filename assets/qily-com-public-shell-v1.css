@@ -1,0 +1,156 @@
+/* QilyLean international public components. CSS layer intentionally owns
+   only the shared shell, above legacy unlayered !important page overrides. */
+@layer qilyComPublic {
+  html { --ql-public-axis:1180px; --ql-public-edge:12px; scrollbar-width:auto!important; scrollbar-gutter:stable!important; overflow-y:scroll!important; }
+  html::-webkit-scrollbar {display:block!important;width:15px!important}
+  header.site-header {
+    display:block!important; width:100%!important; max-width:none!important;
+    height:auto!important; min-height:0!important; padding:0!important; margin:0!important;
+    box-sizing:border-box!important; overflow:visible!important;
+    left:auto!important; right:auto!important; transform:none!important;
+  }
+  header.site-header .header-inner {
+    display:grid!important; grid-template-columns:200px minmax(0,1fr) 150px!important;
+    grid-template-rows:auto!important; grid-template-areas:"brand nav language"!important;
+    column-gap:12px!important; row-gap:0!important; align-items:center!important; justify-content:stretch!important;
+    width:min(var(--ql-public-axis),calc(100% - 2 * var(--ql-public-edge)))!important;
+    max-width:none!important; min-width:0!important; margin:0 auto!important; padding:0!important;
+    min-height:80px!important; height:auto!important; box-sizing:border-box!important;
+    position:relative!important; left:auto!important; right:auto!important; transform:none!important;
+    overflow:visible!important;
+  }
+  header.site-header .brand {
+    grid-area:brand!important; display:inline-flex!important; align-items:center!important;
+    justify-self:start!important; align-self:center!important; width:200px!important; height:40px!important; max-width:100%!important;
+    min-width:0!important; white-space:nowrap!important; margin:0!important; padding:0!important;
+    flex:0 0 auto!important; position:relative!important; left:auto!important; right:auto!important; transform:none!important;
+    font-size:24px!important; line-height:1.15!important;
+    background:transparent url("/assets/brand/qilylean-logo.svg?v=e1d2e3634e30bc50") left center/contain no-repeat!important;
+    overflow:hidden!important; border:0!important; color:transparent!important; -webkit-text-fill-color:transparent!important; text-indent:-9999px!important;
+  }
+  header.site-header .brand:is(:hover,:focus-visible) {outline:2px solid #c8a25a!important;outline-offset:1px!important;border-radius:6px!important;}
+  header.site-header .brand::after {content:none!important;display:none!important}
+  header.site-header .qily-cn-nav-shell {
+    grid-area:nav!important; display:block!important; width:100%!important; min-width:0!important;
+    max-width:none!important; margin:0!important; padding:0!important; overflow:visible!important;
+    position:relative!important; left:auto!important; transform:none!important;
+  }
+  header.site-header #qilyCnPrimaryNavigation {
+    display:grid!important; grid-template-columns:repeat(9,minmax(0,1fr))!important;
+    align-items:center!important; gap:4px!important; width:100%!important; min-width:0!important;
+    height:auto!important; max-width:100%!important; padding:0!important; margin:0!important; overflow:visible!important;
+    position:relative!important; left:auto!important; right:auto!important; transform:none!important;
+  }
+  header.site-header #qilyCnPrimaryNavigation > a {
+    box-sizing:border-box!important; display:flex!important; justify-content:center!important;
+    align-items:center!important; text-align:center!important;
+    width:100%!important; min-width:0!important; max-width:100%!important; min-height:44px!important; height:auto!important;
+    padding:5px 3px!important; margin:0!important; font-size:15px!important; line-height:1.2!important;
+    position:static!important; transform:none!important; opacity:1!important; visibility:visible!important;
+    white-space:normal!important; overflow-wrap:anywhere!important; text-overflow:clip!important; overflow:visible!important;
+    color:#12343b!important; -webkit-text-fill-color:#12343b!important;
+    text-decoration:none!important; background:transparent!important; border:0!important; border-radius:999px!important;
+    box-shadow:none!important;
+  }
+  header.site-header #qilyCnPrimaryNavigation > a::before,
+  header.site-header #qilyCnPrimaryNavigation > a::after {content:none!important;display:none!important}
+  header.site-header #qilyCnPrimaryNavigation > a:is([aria-current="page"],[data-ql-current="true"]) {
+    color:#fff!important; -webkit-text-fill-color:#fff!important; background:#0f4b5a!important;
+  }
+  header.site-header #qilyCnPrimaryNavigation > a:is(:hover,:focus-visible) {
+    background:#ffe39b!important; color:#12343b!important; -webkit-text-fill-color:#12343b!important;
+    outline:2px solid #c8a25a!important; outline-offset:-2px!important;
+  }
+  header.site-header .qily-cn-translate {
+    grid-area:language!important; display:flex!important; justify-content:flex-end!important; align-items:center!important;
+    justify-self:end!important; width:150px!important; max-width:100%!important; min-width:0!important;
+    margin:0!important; padding:0!important; gap:6px!important; height:auto!important; min-height:0!important;
+    position:relative!important; left:auto!important; right:auto!important; transform:none!important;
+    overflow:visible!important;
+  }
+  header.site-header .qily-cn-translate__mark {
+    display:inline-flex!important; flex:0 0 auto!important; margin:0!important; font-size:18px!important;
+    position:static!important; transform:none!important;
+  }
+  header.site-header .qily-cn-translate__select {
+    display:block!important; flex:0 0 auto!important; width:120px!important; min-width:0!important; max-width:calc(100% - 24px)!important;
+    box-sizing:border-box!important; margin:0!important; font-size:14px!important; height:38px!important;
+    position:static!important; transform:none!important; white-space:nowrap!important;
+  }
+  header.site-header .qily-cn-translate__provider {display:none!important}
+  header.site-header .qily-cn-language-more[hidden]{display:none!important}
+  header.site-header .qily-cn-language-more:not([hidden]){
+    position:absolute!important; z-index:100!important; right:0!important; left:auto!important; top:100%!important;
+    max-width:min(340px,calc(100vw - 32px))!important; overflow:auto!important;
+  }
+  /* At narrow widths preserve the accepted single horizontal navigation
+     rail; every label stays full-sized and keyboard/touch reachable. */
+  @media(max-width:1100px) {
+    header.site-header .header-inner {
+      grid-template-columns:minmax(0,1fr) 150px!important; grid-template-areas:"brand language" "nav nav"!important;
+      gap:6px 12px!important; min-height:0!important; padding:8px 0 8px!important;
+    }
+    header.site-header .brand {font-size:19px!important;width:126px!important;height:30px!important}
+    header.site-header #qilyCnPrimaryNavigation {
+      display:flex!important; justify-content:flex-start!important; flex-wrap:nowrap!important;
+      align-items:center!important; gap:6px!important; overflow-x:auto!important; overflow-y:hidden!important;
+      white-space:nowrap!important; scrollbar-width:thin!important; scrollbar-color:#c8a25a #f0f4f3!important;
+      padding:0 0 4px!important; scroll-snap-type:none!important;
+    }
+    header.site-header #qilyCnPrimaryNavigation > a {
+      flex:0 0 auto!important; width:auto!important; min-width:76px!important; max-width:none!important;
+      padding:6px 10px!important; white-space:nowrap!important; overflow-wrap:normal!important;
+    }
+    header.site-header .qily-cn-nav-shell{border-bottom:2px solid #d6e4df!important;}
+    header.site-header #qilyCnPrimaryNavigation::-webkit-scrollbar {display:block!important; height:4px!important}
+    header.site-header #qilyCnPrimaryNavigation::-webkit-scrollbar-track {background:#e8f0ed!important}
+    header.site-header #qilyCnPrimaryNavigation::-webkit-scrollbar-thumb {background:#c8a25a!important;border-radius:5px!important}
+  }
+  #floatDock.qily-page-action-nav {padding-left:max(12px,calc((100% - var(--ql-public-axis))/2))!important;padding-right:max(12px,calc((100% - var(--ql-public-axis))/2))!important;}
+  @media(max-width:820px){
+    #floatDock.qily-page-action-nav{padding-left:12px!important;padding-right:12px!important;}
+    #floatDock.qily-page-action-nav .qily-float-btn{flex:1 1 0!important;width:0!important;min-width:0!important;}
+    html::-webkit-scrollbar {width:0!important}
+    html {scrollbar-width:none!important;scrollbar-gutter:auto!important}
+    /* Standardize only top-level content wrappers, retaining interior layouts. */
+    main > section > :is(.hero-inner,.module-inner,.content,.qily-home-conversion-hero__inner,.qily-home-conversion-inner,.qily-home-brand-extension__inner),
+    main > article > section > :is(.module-inner,.content) {
+      width:calc(100vw - 2 * var(--ql-public-edge))!important; max-width:var(--ql-public-axis)!important;
+      box-sizing:border-box!important; margin-left:calc(50% - (100vw - 2 * var(--ql-public-edge))/2)!important; margin-right:calc(50% - (100vw - 2 * var(--ql-public-edge))/2)!important;
+    }
+  }
+  @media(max-width:340px){
+    header.site-header .header-inner{grid-template-columns:minmax(0,1fr) 132px!important;column-gap:6px!important}
+    header.site-header .qily-cn-translate{width:132px!important}
+    header.site-header .qily-cn-translate__select{width:106px!important}
+  }
+}
+
+/* Multilingual desktop navigation: preserve the Chinese/mobile shell; allow
+   natural word boundaries and align the top baseline of every translated item. */
+@layer qilyComPublic {
+ @media(min-width:1101px) {
+  html:is([data-qily-translation-language]:not([data-qily-translation-language="zh-TW"]):not([data-qily-translation-language="zh-CN"]),[lang]:not([lang^="zh"])) header.site-header #qilyCnPrimaryNavigation {
+   align-items:stretch!important;
+  }
+  html:is([data-qily-translation-language]:not([data-qily-translation-language="zh-TW"]):not([data-qily-translation-language="zh-CN"]),[lang]:not([lang^="zh"])) header.site-header #qilyCnPrimaryNavigation>a {
+   /* Block layout deliberately removes any flex vertical centering of anonymous text or browser-inserted spans. */
+   display:block!important;align-self:stretch!important;align-content:start!important;align-items:start!important;justify-content:start!important;
+   min-height:56px!important;height:auto!important;padding:6px 3px!important;border-radius:10px!important;
+   font-size:clamp(12px,1.04vw,15px)!important;line-height:1.2!important;
+   white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important;
+   hyphens:auto!important;text-align:center!important;
+  }
+  html:is([data-qily-translation-language]:not([data-qily-translation-language="zh-TW"]):not([data-qily-translation-language="zh-CN"]),[lang]:not([lang^="zh"])) header.site-header #qilyCnPrimaryNavigation[data-qily-nav-compact="true"]>a {
+   font-size:12px!important;
+  }
+  /* Rare long unbreakable tokens use the existing scrollable navigation rail
+     rather than overlapping neighbouring modules or chopping a word. */
+  html:is([data-qily-translation-language]:not([data-qily-translation-language="zh-TW"]):not([data-qily-translation-language="zh-CN"]),[lang]:not([lang^="zh"])) header.site-header #qilyCnPrimaryNavigation[data-qily-nav-language-rail="true"] {
+   display:flex!important;justify-content:flex-start!important;align-items:stretch!important;overflow-x:auto!important;overflow-y:hidden!important;gap:4px!important;scrollbar-width:thin!important;
+  }
+  html:is([data-qily-translation-language]:not([data-qily-translation-language="zh-TW"]):not([data-qily-translation-language="zh-CN"]),[lang]:not([lang^="zh"])) header.site-header #qilyCnPrimaryNavigation[data-qily-nav-language-rail="true"]>a {
+   flex:1 0 auto!important;width:auto!important;min-width:70px!important;max-width:none!important;white-space:nowrap!important;padding:6px 8px!important;font-size:13px!important;
+  }
+ }
+}

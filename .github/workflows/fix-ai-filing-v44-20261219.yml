@@ -1,0 +1,20 @@
+name: fix AI entry residue and filing confusion v44
+on:
+  push:
+    paths: ['.github/workflows/fix-ai-filing-v44-20261219.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/fix_ai_filing_v44.py
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git diff --cached --stat
+          git commit -m 'fix AI entry residue and filing confusion v44 [skip ci]' || echo nothing
+          git push

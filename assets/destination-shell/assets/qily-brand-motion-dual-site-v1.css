@@ -1,0 +1,123 @@
+.qily-home-brand-extension:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){box-sizing:border-box;width:100%;padding:clamp(26px,3vw,38px) var(--qily-content-axis-gutter,clamp(16px,3vw,42px)) clamp(38px,4vw,58px)!important;background:#fff!important}
+.qily-home-brand-extension__inner:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){width:min(var(--qily-content-axis,1180px),100%)!important;max-width:1180px!important;margin-inline:auto!important}
+.qily-home-brand-extension__head:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){width:100%;max-width:1180px!important;margin:0 0 clamp(24px,2.5vw,32px)!important}
+.qily-home-brand-extension__head h2:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){color:#0f4b5a!important;-webkit-text-fill-color:#0f4b5a!important;font-size:clamp(26px,2.4vw,38px)!important;line-height:1.3!important;text-wrap:balance}
+.qily-home-brand-extension__head p:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){color:#647573!important;-webkit-text-fill-color:#647573!important;font-size:clamp(15px,1.3vw,18px)!important;line-height:1.7!important}
+.qily-brand-motion-gallery:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:clamp(26px,3vw,42px);width:100%}
+.qily-brand-motion-gallery__panel:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){box-sizing:border-box;width:min(980px,100%);min-width:0;margin:0 auto}
+.qily-brand-motion-gallery__label:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:0 0 12px!important;color:#0f4b5a!important;-webkit-text-fill-color:#0f4b5a!important;font-size:clamp(18px,1.65vw,23px)!important;font-weight:750!important;line-height:1.4!important}
+.qily-brand-motion-gallery__label span:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){color:#bd914a!important;-webkit-text-fill-color:#bd914a!important;font-size:clamp(12px,1vw,14px)!important;font-weight:760!important;letter-spacing:.08em}
+.qily-home-brand-extension .qily-brand-motion-gallery .qily-aircraft-brand-hero:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){display:block!important;width:100%!important;margin:0!important;padding:0!important;background:transparent!important;z-index:auto!important}
+.qily-home-brand-extension .qily-brand-motion-gallery .qily-aircraft-brand-hero figure:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){box-sizing:border-box;display:block;width:100%!important;max-width:100%!important;margin:0!important;border:1px solid #c8dad8!important;border-radius:12px!important;overflow:hidden!important;box-shadow:none!important}
+.qily-home-brand-extension .qily-brand-motion-gallery .qily-aircraft-brand-hero picture:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)),.qily-home-brand-extension .qily-brand-motion-gallery .qily-aircraft-brand-hero img:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;aspect-ratio:auto!important}
+.qily-brand-motion-gallery__video-frame:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){box-sizing:border-box;width:100%;margin:0;overflow:hidden;border:1px solid #c8dad8;border-radius:12px;background:#092c40;box-shadow:0 10px 28px rgba(7,60,71,.1)}
+.qily-brand-motion-gallery__video:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){display:block!important;box-sizing:border-box;width:100%!important;height:auto!important;max-width:100%!important;max-height:none!important;aspect-ratio:16/9;object-fit:contain!important;background:#092c40!important}
+.qily-brand-motion-gallery__video:focus-visible:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){outline:3px solid #caa15f;outline-offset:-3px}
+.qily-brand-motion-gallery__video-frame figcaption:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){margin:0!important;padding:9px 13px!important;color:#e8f3f2!important;-webkit-text-fill-color:#e8f3f2!important;background:#0f4b5a!important;font-size:15px!important;line-height:1.5!important;text-align:center}
+@media(max-width:768px){.qily-home-brand-extension:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){padding:22px 10px 35px!important}
+.qily-brand-motion-gallery__label:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){margin-bottom:9px!important}
+.qily-brand-motion-gallery__video-frame:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)),.qily-home-brand-extension .qily-brand-motion-gallery .qily-aircraft-brand-hero figure:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){border-radius:10px!important}}
+#qily-home-brand-extension .qily-brand-motion-gallery__video-frame > figcaption:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)),
+#qily-home-brand-extension .qily-brand-motion-gallery__video-frame > figcaption *:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){
+  color:#F2F6F5!important;
+  -webkit-text-fill-color:#F2F6F5!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+#qily-home-brand-extension .qily-brand-motion-gallery__video-frame > figcaption:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){
+  box-sizing:border-box!important;
+  display:block!important;
+  background:#0F4B5A!important;
+  border-top:2px solid #D8B36A!important;
+  padding:11px 14px!important;
+  font-size:15px!important;
+  font-weight:650!important;
+  line-height:1.55!important;
+  letter-spacing:.02em!important;
+  text-align:center!important;
+  text-shadow:0 1px 1px rgba(0,0,0,.22)!important;
+  filter:none!important;
+  mix-blend-mode:normal!important;
+}
+@media(max-width:768px){#qily-home-brand-extension .qily-brand-motion-gallery__video-frame > figcaption:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){
+    padding:10px 12px!important;
+    font-size:15px!important;
+  }}
+
+/* brand-label-v5-20261218 second brand label: white/light-gold on dark, equal white gaps matching first label (12px, mobile 9px) */
+.qily-home-brand-extension .qily-brand-motion-gallery .qily-aircraft-brand-hero figure .qily-brand-motion-gallery__label:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){margin:0!important;padding:11px 14px!important;border-top:12px solid #fff!important;border-bottom:12px solid #fff!important;background:#0f4b5a!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-align:left!important}
+.qily-home-brand-extension .qily-brand-motion-gallery .qily-aircraft-brand-hero figure .qily-brand-motion-gallery__label span:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){color:#e3c078!important;-webkit-text-fill-color:#e3c078!important}
+@media(max-width:768px){.qily-home-brand-extension .qily-brand-motion-gallery .qily-aircraft-brand-hero figure .qily-brand-motion-gallery__label:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){border-top-width:9px!important;border-bottom-width:9px!important}}
+
+/* brand-label-v6-20261218 second brand label identical to first: white bg, gold BRAND VISION, dark-teal Chinese, equal 12px gaps (mobile 9px) */
+.qily-home-brand-extension .qily-brand-motion-gallery .qily-aircraft-brand-hero figure .qily-brand-motion-gallery__label:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){margin:0!important;padding:0!important;border-top:12px solid #fff!important;border-bottom:12px solid #fff!important;background:#fff!important;color:#0f4b5a!important;-webkit-text-fill-color:#0f4b5a!important;text-align:left!important}
+.qily-home-brand-extension .qily-brand-motion-gallery .qily-aircraft-brand-hero figure .qily-brand-motion-gallery__label span:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){color:#bd914a!important;-webkit-text-fill-color:#bd914a!important}
+@media(max-width:768px){.qily-home-brand-extension .qily-brand-motion-gallery .qily-aircraft-brand-hero figure .qily-brand-motion-gallery__label:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){border-top-width:9px!important;border-bottom-width:9px!important}}
+
+/* brand-label-v7-20261218 second brand label identical to first: white bg, gold BRAND VISION, dark-teal Chinese, equal 12px gaps (mobile 9px), no left/right border lines */
+.qily-home-brand-extension .qily-brand-motion-gallery .qily-aircraft-brand-hero figure .qily-brand-motion-gallery__label:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){margin:0 -1px!important;padding:0!important;border-top:12px solid #fff!important;border-bottom:12px solid #fff!important;border-left:0!important;border-right:0!important;box-shadow:none!important;background:#fff!important;color:#0f4b5a!important;-webkit-text-fill-color:#0f4b5a!important;text-align:left!important}
+.qily-home-brand-extension .qily-brand-motion-gallery .qily-aircraft-brand-hero figure .qily-brand-motion-gallery__label span:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){color:#bd914a!important;-webkit-text-fill-color:#bd914a!important}
+@media(max-width:768px){.qily-home-brand-extension .qily-brand-motion-gallery .qily-aircraft-brand-hero figure .qily-brand-motion-gallery__label:not(:where(main[data-cn-source-content],main[data-cn-source-content] *)){border-top-width:9px!important;border-bottom-width:9px!important}}
+
+/* mobile-fix-20261218: BRAND VISION label left inset + case button static flow on mobile */
+@media(max-width:820px){html:root:root body .qily-home-conversion-hero .qily-home-conversion-actions a.primary{position:static!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;transform:none!important}html:root:root body .qily-home-conversion-hero .qily-home-conversion-actions{margin-bottom:14px!important}}
+@media(max-width:768px){body .qily-home-brand-extension .qily-brand-motion-gallery .qily-aircraft-brand-hero figure .qily-brand-motion-gallery__label{box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;padding-left:14px!important;padding-right:14px!important;flex-wrap:wrap!important;overflow:visible!important}body .qily-home-brand-extension .qily-brand-motion-gallery .qily-aircraft-brand-hero figure .qily-brand-motion-gallery__label span{flex:0 1 auto!important;min-width:0!important;letter-spacing:.04em!important}body .qily-home-brand-extension .qily-brand-motion-gallery__label{box-sizing:border-box!important;max-width:100%!important;flex-wrap:wrap!important;overflow:visible!important;text-indent:0!important}}
+
+/* dual-fix-20261218v9: nav 9 items, hero 14px, role hover, brand label transparent */
+@media (min-width:1024px){
+  header .qily-cn-nav-shell,header nav{display:flex!important;flex-wrap:nowrap!important;gap:0!important;overflow:visible!important;max-width:none!important;width:auto!important;flex:1 1 auto!important;min-width:0!important;justify-content:center!important;align-items:center!important;transform:none!important}
+  .qily-primary-nav-scroll-rail{display:none!important}
+  header nav a[data-qily-nav-key]{display:inline-flex!important;visibility:visible!important;opacity:1!important;transform:none!important;position:static!important;flex:0 0 auto!important;white-space:nowrap!important;padding:8px 7px!important;font-size:15px!important}
+  header nav a[data-qily-nav-key]:not(:first-child){color:#12343b!important;background-color:transparent!important}
+  main a[href="/notes/"]{transform:translateY(23px)!important}
+}
+a.aud-btn{transition:background-color .25s ease,color .25s ease!important}
+a.aud-btn:hover,a.aud-btn:focus-visible{background:#f7e7bd!important;background-color:#f7e7bd!important;color:#12343b!important;animation:qily-role-shake .45s ease-in-out!important}
+@keyframes qily-role-shake{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-3px) rotate(-1deg)}50%{transform:translateX(3px) rotate(1deg)}75%{transform:translateX(-2px) rotate(-.5deg)}}
+.qily-brand-motion-gallery__label,.qily-brand-motion-label{background:transparent!important;background-color:transparent!important;border:0!important;border-top:0!important;border-bottom:0!important;border-left:0!important;border-right:0!important;box-shadow:none!important;text-align:left!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important;width:auto!important}
+/* dual-fix-20261218v10 cache-bust, rules in v9 block above */
+
+/* dual-fix-20261218v11 */
+@media (min-width:1024px){
+  header .qily-cn-nav-shell,header nav{display:flex!important;flex-wrap:nowrap!important;gap:0!important;overflow:visible!important;max-width:none!important;width:auto!important;flex:1 1 auto!important;min-width:0!important;justify-content:center!important;align-items:center!important;transform:none!important}
+  .qily-primary-nav-scroll-rail{display:none!important}
+  header nav a[data-qily-nav-key]{display:inline-flex!important;visibility:visible!important;opacity:1!important;transform:none!important;position:static!important;flex:0 0 auto!important;white-space:nowrap!important;padding:8px 7px!important;font-size:15px!important}
+  header nav a[data-qily-nav-key]:not(:first-child){color:#12343b!important;background-color:transparent!important}
+  main a[href="/notes/"]{transform:translateY(23px)!important}
+}
+a.aud-btn{transition:background-color .25s ease,color .25s ease!important}
+a.aud-btn:hover,a.aud-btn:focus-visible{background:#f7e7bd!important;background-color:#f7e7bd!important;color:#12343b!important;animation:qily-role-shake .45s ease-in-out!important}
+@keyframes qily-role-shake{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-3px) rotate(-1deg)}50%{transform:translateX(3px) rotate(1deg)}75%{transform:translateX(-2px) rotate(-.5deg)}}
+.qily-brand-motion-gallery__label,.qily-brand-motion-label{background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;text-align:left!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important;width:auto!important}
+
+          /* dual-fix-20261218v12 */
+          @media (min-width:1024px){
+            header .qily-cn-nav-shell,header nav{display:flex!important;flex-wrap:nowrap!important;gap:0!important;overflow:visible!important;max-width:none!important;width:auto!important;flex:1 1 auto!important;min-width:0!important;justify-content:center!important;align-items:center!important;transform:none!important}
+            .qily-primary-nav-scroll-rail{display:none!important}
+            header nav a[data-qily-nav-key]{display:inline-flex!important;visibility:visible!important;opacity:1!important;transform:none!important;position:static!important;flex:0 0 auto!important;white-space:nowrap!important;padding:8px 7px!important;font-size:15px!important}
+            header nav a[data-qily-nav-key]:not(:first-child){color:#12343b!important;background-color:transparent!important}
+            main a[href="/notes/"]{transform:translateY(23px)!important}
+          }
+          a.aud-btn{transition:background-color .25s ease,color .25s ease!important}
+          a.aud-btn:hover,a.aud-btn:focus-visible{background:#f7e7bd!important;background-color:#f7e7bd!important;color:#12343b!important;animation:qily-role-shake .45s ease-in-out!important}
+          @keyframes qily-role-shake{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-3px) rotate(-1deg)}50%{transform:translateX(3px) rotate(1deg)}75%{transform:translateX(-2px) rotate(-.5deg)}}
+          .qily-brand-motion-gallery__label,.qily-brand-motion-label{background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;text-align:left!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important;width:auto!important}
+/*dual-fix-20261218v13 nav inline stripped; 9 items visible opaque; role hover light gold shake*/
+@media(min-width:1024px){
+html body header{overflow:visible!important}
+html body header .header-inner{max-width:1680px!important;width:100%!important;padding-left:20px!important;padding-right:20px!important;gap:12px!important;overflow:visible!important}
+html body header .qily-cn-nav-shell,html body header nav#qilyCnPrimaryNavigation, html body header nav{display:flex!important;flex-wrap:nowrap!important;gap:0!important;overflow:visible!important;max-width:none!important;width:auto!important;flex:1 1 auto!important;min-width:0!important;justify-content:center!important;align-items:center!important;transform:none!important;opacity:1!important;visibility:visible!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body header nav#qilyCnPrimaryNavigation a[data-qily-nav-key], html body header nav a[data-qily-nav-key]{display:inline-flex!important;align-items:center!important;justify-content:center!important;visibility:visible!important;opacity:1!important;transform:none!important;position:static!important;flex:0 0 auto!important;white-space:nowrap!important;margin:0!important;padding:8px 7px!important;font-size:15px!important;line-height:1.2!important;text-indent:0!important;clip-path:none!important;filter:none!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body header nav#qilyCnPrimaryNavigation a[data-qily-nav-key]:not([data-qily-nav-key="home"]), html body header nav a[data-qily-nav-key]:not([data-qily-nav-key="home"]){color:#12343b!important;-webkit-text-fill-color:#12343b!important;background:transparent!important;background-color:transparent!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root body header nav#qilyCnPrimaryNavigation a[data-qily-nav-key="home"], html body header nav a[data-qily-nav-key="home"]{padding:8px 14px!important;opacity:1!important;visibility:visible!important}
+html body header .qily-primary-nav-scroll-rail{display:none!important}
+}
+@media(min-width:1024px) and (max-width:1399px){html:root:root:root:root:root:root:root:root:root:root:root:root body header nav#qilyCnPrimaryNavigation a[data-qily-nav-key], html body header nav a[data-qily-nav-key]{font-size:14px!important;padding:8px 5px!important}html:root:root:root:root:root:root:root:root:root:root:root:root body header nav#qilyCnPrimaryNavigation a[data-qily-nav-key="home"], html body header nav a[data-qily-nav-key="home"]{padding:8px 10px!important}}
+@media(min-width:1024px) and (max-width:1199px){html body header .header-inner{padding-left:12px!important;padding-right:12px!important;gap:8px!important}html:root:root:root:root:root:root:root:root:root:root:root:root body header nav#qilyCnPrimaryNavigation a[data-qily-nav-key], html body header nav a[data-qily-nav-key]{font-size:13px!important;padding:8px 4px!important}}
+html body a.aud-btn{display:inline-flex!important;align-items:center!important;opacity:1!important;visibility:visible!important;transition:background-color .2s ease,color .2s ease!important;will-change:transform}
+html body .aud-btn.aud-btn.aud-btn:hover,html body .aud-btn.aud-btn.aud-btn:focus-visible{background:#f7e7bd!important;background-color:#f7e7bd!important;color:#12343b!important;-webkit-text-fill-color:#12343b!important;animation:qily-role-shake-v13 .45s ease-in-out!important}
+@keyframes qily-role-shake-v13{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-3px) rotate(-1deg)}50%{transform:translateX(3px) rotate(1deg)}75%{transform:translateX(-2px) rotate(-.5deg)}}
+main a[href="/notes/"]{transform:translateY(23px)!important}
+.qily-brand-motion-gallery__label,.qily-brand-motion-label{background:transparent!important;background-color:transparent!important;box-shadow:none!important}
+/*dual-fix-v15 normal flow*/@media(min-width:1024px){html body header .header-inner{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap!important}html body header .qily-cn-nav-shell{position:static!important;left:auto!important;right:auto!important;transform:none!important;flex:1 1 auto!important;min-width:0!important;display:flex!important;justify-content:center!important;align-items:center!important;overflow:visible!important;margin:0!important;padding:0!important}html:root:root:root:root:root:root:root:root:root:root:root:root body header nav#qilyCnPrimaryNavigation{position:static!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;display:flex!important;flex-wrap:nowrap!important;flex:0 1 auto!important;width:auto!important;max-width:100%!important;min-width:0!important;justify-content:center!important;align-items:center!important;gap:2px!important;column-gap:2px!important;margin:0!important;padding:0!important;overflow:visible!important}html:root:root:root:root:root:root:root:root:root:root:root:root body header nav#qilyCnPrimaryNavigation a[data-qily-nav-key="home"], html body header nav a[data-qily-nav-key="home"]{color:#fff!important;-webkit-text-fill-color:#fff!important;background:#12343b!important;background-color:#12343b!important;border-radius:999px!important;opacity:1!important;visibility:visible!important}}
+/*dual-fix-v16 min-width zero*/@media(min-width:1024px){html:root:root:root:root:root:root:root:root:root:root:root:root body header nav#qilyCnPrimaryNavigation a[data-qily-nav-key], html body header nav a[data-qily-nav-key]{min-width:0!important;width:auto!important;max-width:none!important}}

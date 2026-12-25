@@ -1,0 +1,46 @@
+name: dual-fix-v12-20261218
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/dual-fix-v12-20261218.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Inject fixes into every index.html
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          marker='dual-fix-20261218v12'
+          src=Path('.github/workflows/dual-fix-v11-20261218.yml').read_text(encoding='utf-8')
+          css=re.search(r"css=r'''(.*?)'''",src,re.S).group(1).replace('dual-fix-20261218v11',marker)
+          style='<style id="'+marker+'-inline">'+css+'</style>'
+          count=0
+          for p in Path('.').rglob('index.html'):
+              if '.git' in p.parts: continue
+              s=p.read_text(encoding='utf-8',errors='ignore');n=s.replace('dual-fix-20261218v11',marker)
+              if marker+'-inline' not in n:
+                  n=n.replace('</head>',style+'</head>',1) if '</head>' in n else n+style;count+=1
+              if n!=s: p.write_text(n,encoding='utf-8')
+          print('index injected',count)
+          for name in ['qily-brand-motion-dual-site-v1.css','site-content-axis-v1.css']:
+              for p in Path('.').rglob(name):
+                  if '.git' in p.parts: continue
+                  s=p.read_text(encoding='utf-8',errors='ignore')
+                  if marker not in s: p.write_text(s.rstrip()+'\n'+css+'\n',encoding='utf-8')
+          d=Path('scripts/deploy_cn_layout_guard.sh')
+          if d.exists(): d.write_text(d.read_text(encoding='utf-8',errors='ignore').replace('dual-fix-20261218v11',marker),encoding='utf-8')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet || git commit -m '双站修复v12：全部index内嵌导航9项/14px/悬停/第二标题样式'
+          git push origin main

@@ -1,0 +1,26 @@
+name: fix screenshot v47 CN dock filing contact overflow intl filing
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-screenshot-v47-20261220.yml'
+      - 'scripts/fix_screenshot_v47.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply v47 screenshot fixes and gate
+        run: python3 scripts/fix_screenshot_v47.py
+      - name: Commit fixes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then echo 'no changes'; exit 0; fi
+          git commit -m 'fix screenshot v47: CN bottom dual filing, contact card overflow, remove intl filing [skip ci]'
+          git push
+      - name: Request CN sync
+        run: echo 'cmd synchronizeCN v47 bottom dual filing contact card overflow'
