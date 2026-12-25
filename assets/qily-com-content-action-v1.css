@@ -196,3 +196,15 @@
     }
   }
 }
+
+/* Seven-entry improvement-method TOC: fit desktop without shrinking type. */
+@layer qilyComActionRule {
+  @media (min-width:1024px) {
+    html body .hero-inner > .toc:has(>a:nth-child(7):last-child) {
+      column-gap:10px!important;
+    }
+    html body .hero-inner > .toc:has(>a:nth-child(7):last-child) > a {
+      white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;
+    }
+  }
+}
