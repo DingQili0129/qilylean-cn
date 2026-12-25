@@ -1,0 +1,29 @@
+/* Only loaded on the five observed content clipping pages.
+   Keep original media and figures intact, responsive without cropping. */
+@layer qilyComContent {
+  @media(max-width:820px) {
+    /* Training certificate */
+    .certificate-detail-grid {display:grid!important;grid-template-columns:minmax(0,1fr)!important;min-width:0!important;max-width:100%!important;}
+    .certificate-detail-grid > * {min-width:0!important;max-width:100%!important;}
+    .certificate-original,.certificate-original > a {width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;margin-inline:0!important;}
+    .certificate-original img {display:block!important;width:100%!important;max-width:100%!important;height:auto!important;object-fit:contain!important;}
+    /* Mold warehouse video, project media cards */
+    .module-inner > figure.module-media {width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;margin-inline:0!important;}
+    figure.module-media video {width:100%!important;max-width:100%!important;height:auto!important;object-fit:contain!important;}
+    figure.module-media:has(.project-media-card-grid) {display:block!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;}
+    .project-media-card-grid {display:grid!important;grid-template-columns:minmax(0,1fr)!important;min-width:0!important;width:100%!important;max-width:100%!important;}
+    .project-media-card {display:grid!important;grid-template-columns:minmax(0,96px) minmax(0,1fr)!important;min-width:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;}
+    .project-media-card > *,.project-media-copy,.project-media-copy p{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important;box-sizing:border-box!important;}
+    /* Two design posters */
+    .design-poster-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;min-width:0!important;width:100%!important;max-width:100%!important;}
+    .design-poster-grid .design-poster {min-width:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin-inline:0!important;}
+    .design-poster-grid .design-poster img {display:block!important;width:100%!important;max-width:100%!important;height:auto!important;object-fit:contain!important;transform:none!important;}
+    /* Historical training article */
+    article.post.detailed {display:block!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;}
+    article.post.detailed > :is(h2,h3,p,figure,div,section,ul,ol) {min-width:0!important;max-width:100%!important;box-sizing:border-box!important;overflow-wrap:anywhere!important;}
+    article.post.detailed .training-figure {width:100%!important;max-width:100%!important;min-width:0!important;margin-inline:0!important;box-sizing:border-box!important;}
+    article.post.detailed .training-figure > a {display:block!important;width:100%!important;max-width:100%!important;}
+    article.post.detailed .training-figure img {width:100%!important;max-width:100%!important;height:auto!important;object-fit:contain!important;}
+    article.post.detailed .qily-table-scroll {width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:auto!important;}
+  }
+}
