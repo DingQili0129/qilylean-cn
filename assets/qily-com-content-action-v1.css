@@ -122,3 +122,25 @@
     }
   }
 }
+
+/* OPL label contract: visible in every state; same accessible control on the total dictionary,
+   category pages and cloned search hits. Scope to term cards only. */
+@layer qilyComActionRule {
+  html main .term-grid .term-card .term-opl-actions{display:flex!important;align-items:stretch!important;gap:8px!important;margin-top:auto!important;padding-top:16px!important;min-width:0!important}
+  html main .term-grid .term-card a.term-opl-open{
+    display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:nowrap!important;gap:8px!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:46px!important;padding:9px 12px!important;box-sizing:border-box!important;
+    font-size:18px!important;font-weight:800!important;line-height:1.3!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;text-decoration:none!important;
+    color:#0f4b5a!important;-webkit-text-fill-color:#0f4b5a!important;background:#fff!important;border:1px solid #caa15f!important;border-radius:8px!important;}
+  html main .term-grid .term-card a.term-opl-open>.term-opl-open-label-v9{
+    display:inline-block!important;position:static!important;visibility:visible!important;opacity:1!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;overflow:visible!important;font-size:18px!important;font-weight:800!important;line-height:1.3!important;color:#0f4b5a!important;-webkit-text-fill-color:#0f4b5a!important;background:transparent!important;text-shadow:none!important;filter:none!important;}
+  html main .term-grid .term-card a.term-opl-open::before{
+    content:"OPL"!important;display:inline-flex!important;flex:none!important;align-items:center!important;justify-content:center!important;min-width:39px!important;height:24px!important;padding:0 5px!important;box-sizing:border-box!important;border-radius:5px!important;font-size:14px!important;font-weight:900!important;line-height:1!important;letter-spacing:.02em!important;color:#fff!important;-webkit-text-fill-color:#fff!important;background:#0f4b5a!important;opacity:1!important;}
+  html main .term-grid .term-card a.term-opl-open:is(:hover,:focus-visible,:active){background:#ffe39b!important;color:#12343b!important;-webkit-text-fill-color:#12343b!important;border-color:#caa15f!important;}
+  html main .term-grid .term-card a.term-opl-open:is(:hover,:focus-visible,:active)>.term-opl-open-label-v9{color:#12343b!important;-webkit-text-fill-color:#12343b!important;opacity:1!important;}
+  @media(max-width:620px){
+    html main .term-grid .term-card a.term-opl-open{gap:5px!important;min-height:44px!important;padding:8px 5px!important;font-size:15px!important}
+    html main .term-grid .term-card a.term-opl-open>.term-opl-open-label-v9{font-size:0!important;line-height:1.3!important}
+    html main .term-grid .term-card a.term-opl-open>.term-opl-open-label-v9::after{content:"培训课件"!important;display:inline!important;font-size:15px!important;font-weight:800!important;color:inherit!important;-webkit-text-fill-color:inherit!important;white-space:nowrap!important}
+    html main .term-grid .term-card a.term-opl-open::before{min-width:30px!important;height:21px!important;padding:0 3px!important;font-size:12px!important;}
+  }
+}

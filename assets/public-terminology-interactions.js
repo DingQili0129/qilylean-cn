@@ -430,7 +430,7 @@ var prevButton=modal.querySelector('[data-opl-prev]'),nextButton=modal.querySele
 cards.forEach(function(card,index){
   card.setAttribute('data-opl-index',index);
   var actions=document.createElement('div'),code=field(card,'.term-code');actions.className='term-opl-actions';
-  actions.innerHTML='<a class="term-opl-open" href="'+location.pathname+'?opl='+encodeURIComponent(code)+'" target="_blank" rel="noopener" data-opl-index="'+index+'"><span class="term-opl-open-label-v9">打开独立培训课件</span></a>';
+  actions.innerHTML='<a class="term-opl-open" aria-label="打开独立培训课件" title="打开独立培训课件" href="'+location.pathname+'?opl='+encodeURIComponent(code)+'" target="_blank" rel="noopener" data-opl-index="'+index+'"><span class="term-opl-open-label-v9">打开独立培训课件</span></a>';
   card.appendChild(actions);
 });
 
