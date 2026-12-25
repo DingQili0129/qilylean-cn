@@ -1,0 +1,48 @@
+{
+ "cn": {
+  "inner": [
+   390,
+   844
+  ],
+  "docW": 390,
+  "button": {
+   "cls": "primary qily-route-action",
+   "text": "查看代表案例",
+   "x": 12,
+   "y": 825.28125,
+   "w": 366,
+   "h": 44,
+   "bottom": 869.28125,
+   "right": 378,
+   "pos": "static",
+   "padL": 8,
+   "marginL": 0,
+   "transform": "none"
+  },
+  "brief": {
+   "cls": "qily-home-brief1208",
+   "text": "图文精选\n精选简报 · 2026-12-16\n责任心、认知力与创造力\n阅读本期简报 →",
+   "x": 12,
+   "y": 664.5,
+   "w": 366,
+   "h": 146.78125,
+   "bottom": 811.28125,
+   "right": 378,
+   "pos": "static",
+   "padL": 18,
+   "marginL": 0,
+   "transform": "none"
+  },
+  "labels": []
+ },
+ "com": {
+  "inner": [
+   390,
+   844
+  ],
+  "docW": 390,
+  "button": null,
+  "brief": null,
+  "labels": []
+ }
+}
