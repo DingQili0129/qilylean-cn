@@ -207,6 +207,837 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 @media(max-width:900px){#qily-w52-article .w52-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){#qily-w52-toc{--w52-toc-cols:repeat(2,minmax(0,1fr));grid-template-columns:repeat(2,minmax(0,1fr))}#qily-w52-article .w52-figure{padding:6px}#qily-w52-article .w52-canvas{padding:9px}#qily-w52-article .w52-cards{gap:8px}#qily-w52-article .w52-tile{padding:10px 6px;gap:7px}#qily-w52-article .w52-tile-copy{font-size:13px}#qily-w52-article .w52-tile strong{font-size:16px}#qily-w52-article .w52-checkpoint div{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:360px){#qily-w52-article .w52-tile strong{font-size:15px}#qily-w52-toc a{font-size:13px}#qily-w52-article .w52-canvas{padding:6px}}
-</style></head><body data-qily-site="cn" data-cn-source-parity="v1" class="module-page qily-pro-v24 qily-knowledge-brief-page qily-value-brief daily-single-page" data-qily-daily-layout="rich" data-qily-brief-parity="v1"><a class="skip" href="#main">跳到主要内容</a><style>.qily-cn-translate__provider{display:none!important}.qily-cn-translate{position:static!important}</style><style>.qily-cn-translate__provider{display:none!important}.qily-cn-translate{position:static!important}</style><header class="site-header"><div class="header-inner"><a class="brand" href="/" aria-label="返回QilyLean首页" title="返回首页">QilyLean | <span>启力精益</span></a><div class="qily-cn-nav-shell"><nav class="nav" id="qilyCnPrimaryNavigation" aria-label="主导航"><a href="/" data-qily-nav-key="home">首页</a><a href="/archive/profile/capabilities/" data-qily-nav-key="capabilities">能力体系</a><a href="/archive/profile/tools/" data-qily-nav-key="tools">改善工具</a><a href="/lean/" data-qily-nav-key="lean">精益生产</a><a href="/notes/" data-qily-nav-key="projects">代表项目</a><a href="/trust/" data-qily-nav-key="trust">信任中心</a><a href="/knowledge/" data-qily-nav-key="knowledge">知识资产</a><a href="/resources/" data-qily-nav-key="resources">资源协同</a><a href="/about/" data-qily-nav-key="contact">关于我们</a></nav></div><div id="qilyCnTranslateV3" class="qily-cn-translate" translate="no" role="group" aria-label="网页翻译"><span class="qily-cn-translate__mark" aria-hidden="true">🌐</span><select class="qily-cn-translate__select" aria-label="选择网站语言"><option value="zh-CN">中文简体</option><option value="zh-TW">中文繁体</option><option value="en">English</option><option value="__more__">其他</option></select><span class="qily-cn-translate__provider" role="status" aria-live="polite"></span></div></div></header><main id="main" data-cn-source-content="qilylean/daily/2026-12-25.html" data-qily-knowledge-brief="manufacturing-operations-20261225" data-cn-source-body-class="module-page qily-pro-v24 qily-knowledge-brief-page qily-value-brief daily-single-page" data-cn-source-from-body="false" data-cn-source-scrollbar-gutter="auto" data-cn-source-body-data-qily-vi-shell="v4-formal" data-cn-source-body-data-qily-daily-layout="rich"><section class="knowledge-brief-top-nav"><div class="module-inner"><nav class="brief-adjacent top" aria-label="简报翻页"><a href="/briefs/archive/2026-12-16/" data-qily-interaction="route" class="qily-route-action">← 上一期</a><a class="directory qily-route-action" href="/briefs/" data-qily-interaction="route">返回精选简报目录</a><span>已是最新一期</span></nav></div></section><section class="module-hero knowledge-brief-hero" aria-labelledby="briefTitle" data-qily-vi-v4-surface="secondary-content"><div class="module-inner"><span class="module-eyebrow">CURATED ENGINEERING BRIEF</span><h1 id="briefTitle">2027｜生产系统设计与制造运营攻坚</h1><p class="module-lead">让排产可兑现、交付可预测、库存可周转、浪费可压缩</p><p class="lean-brief-date"><time datetime="2026-12-25">2026-12-25</time>｜2026年第52周 · 本周精选 · 企业经营管理</p></div></section><nav id="qily-w52-toc" aria-label="本期目录" class="lean-brief-toc module-inner" style="display:grid!important;grid-template-columns:var(--w52-toc-cols,repeat(4,minmax(0,1fr)))!important;gap:10px!important;align-items:stretch!important"><a href="#s0" style="width:100%!important;max-width:none!important;min-width:0!important;margin:0!important">前言</a><a href="#s1" style="width:100%!important;max-width:none!important;min-width:0!important;margin:0!important">01｜PMC排产</a><a href="#s2" style="width:100%!important;max-width:none!important;min-width:0!important;margin:0!important">02｜交付达成</a><a href="#s3" style="width:100%!important;max-width:none!important;min-width:0!important;margin:0!important">03｜库存周转</a><a href="#s4" style="width:100%!important;max-width:none!important;min-width:0!important;margin:0!important">04｜库存浪费</a><a href="#s5" style="width:100%!important;max-width:none!important;min-width:0!important;margin:0!important">05｜现场在制</a><a href="#s6" style="width:100%!important;max-width:none!important;min-width:0!important;margin:0!important">06｜MES协同</a><a href="#s7" style="width:100%!important;max-width:none!important;min-width:0!important;margin:0!important">07｜年度路线</a></nav><article class="post knowledge-brief-article" data-brief-summary="以生产系统设计为主线，贯通PMC有限产能排产、交付达成、库存周转与现场在制品压缩，并以MES协同和2027季度攻坚路线验证经营实绩。" data-brief-theme="企业经营管理" data-brief-title="2027｜生产系统设计与制造运营攻坚" id="qily-w52-article"><section class="module-section knowledge-brief-section w52-section" id="s0"><div class="module-inner lean-brief-copy"><div class="module-heading"><span class="w52-kicker">导言</span><h2>从局部改善转向系统经营</h2></div><figure class="w52-figure"><div class="w52-canvas"><h3>年度攻坚主图｜一套系统、四项攻坚</h3><div class="w52-cards w52-four w52-flow"><div class="w52-tile"><b>01</b><strong>PMC<span class="w52-keep">排产</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">需求与</span><span class="w52-phrase">物料匹配</span></span><span class="w52-copyline"><span class="w52-phrase">有限产能</span><span class="w52-phrase">负荷</span></span></span></div><div class="w52-tile"><b>02</b><strong>交<span class="w52-keep">付达成</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">计划与实际</span><span class="w52-phrase">对照</span></span><span class="w52-copyline"><span class="w52-phrase">周期与</span><span class="w52-phrase">准时率</span></span></span></div><div class="w52-tile"><b>03</b><strong>库<span class="w52-keep">存周转</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">原料·</span><span class="w52-phrase">在制·</span><span class="w52-phrase">成品</span></span><span class="w52-copyline"><span class="w52-phrase">资金占用</span><span class="w52-phrase">与周转</span></span></span></div><div class="w52-tile"><b>04</b><strong>浪<span class="w52-keep">费压缩</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">预防</span><span class="w52-phrase">过量生产</span></span><span class="w52-copyline"><span class="w52-phrase">处置</span><span class="w52-phrase">呆滞与异常</span></span></span></div></div><div class="w52-feedback">以客户交付与财务事实校验</div></div></figure><p class="w52-lead"><span class="w52-keep">2027年</span>制造运营的重点，应从单一工序效率、单项改善项目，转向生产系统的整体设计：以订单需求为起点，以客户交付为终点，以资金占用<span class="w52-keep">为约束。</span></p><div class="checklist brief-terminology-audit" data-daily-terminology-audit="2026-12-25" style="text-wrap:pretty;overflow-wrap:break-word"><strong>本期术语：</strong><span style="display:block;margin:5px 0"><b>计划与排程：</b><a href="/archive/knowledge/terminology/?opl=PMC" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">PMC</span>｜<span style="text-wrap:balance;overflow-wrap:normal">生产与物料控制</span></a>、<a href="/archive/knowledge/terminology/?opl=BOM" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">BOM</span>｜<span style="text-wrap:balance;overflow-wrap:normal">物料清单</span></a>、<a href="/archive/knowledge/terminology/?opl=Routing" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Routing</span>｜<span style="text-wrap:balance;overflow-wrap:normal">工艺路线</span></a>、<a href="/archive/knowledge/terminology/?opl=ST" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">ST</span>｜<span style="text-wrap:balance;overflow-wrap:normal">标准工时</span></a>、<a href="/archive/knowledge/terminology/?opl=MO%2FWO" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">MO/WO</span>｜<span style="text-wrap:balance;overflow-wrap:normal">生产订单／工单</span></a>、<a href="/archive/knowledge/terminology/?opl=APS" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">APS</span>｜<span style="text-wrap:balance;overflow-wrap:normal">高级计划与排程</span></a>、<a href="/archive/knowledge/terminology/?opl=Finite%20Capacity%20Scheduling" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Finite Capacity Scheduling</span>｜<span style="text-wrap:balance;overflow-wrap:normal">有限产能排程</span></a>、<a href="/archive/knowledge/terminology/?opl=Frozen%20Schedule" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Frozen Schedule</span>｜<span style="text-wrap:balance;overflow-wrap:normal">冻结生产计划</span></a>、<a href="/archive/knowledge/terminology/?opl=Material%20Readiness%20Rate" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Material Readiness Rate</span>｜<span style="text-wrap:balance;overflow-wrap:normal">物料齐套率</span></a>、<a href="/archive/knowledge/terminology/?opl=BASELINE" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">BASELINE</span>｜<span style="text-wrap:balance;overflow-wrap:normal">基线／基线数据</span></a></span><span style="display:block;margin:5px 0"><b>交付与周期：</b><a href="/archive/knowledge/terminology/?opl=Plan%20Attainment" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Plan Attainment</span>｜<span style="text-wrap:balance;overflow-wrap:normal">生产计划达成率</span></a>、<a href="/archive/knowledge/terminology/?opl=LT" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">LT</span>｜<span style="text-wrap:balance;overflow-wrap:normal">前置时间／交付周期</span></a>、<a href="/archive/knowledge/terminology/?opl=OTD" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">OTD</span>｜<span style="text-wrap:balance;overflow-wrap:normal">准时交付率</span></a>、<a href="/archive/knowledge/terminology/?opl=OTIF" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">OTIF</span>｜<span style="text-wrap:balance;overflow-wrap:normal">按时足量交付率</span></a>、<a href="/archive/knowledge/terminology/?opl=P50%2FP90" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">P50/P90</span>｜<span style="text-wrap:balance;overflow-wrap:normal">第50／90百分位数</span></a>、<a href="/archive/knowledge/terminology/?opl=Pareto" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Pareto</span>｜<span style="text-wrap:balance;overflow-wrap:normal">柏拉图／二八分析</span></a></span><span style="display:block;margin:5px 0"><b>库存与现场流动：</b><a href="/archive/knowledge/terminology/?opl=Inventory%20Turnover" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Inventory Turnover</span>｜<span style="text-wrap:balance;overflow-wrap:normal">库存周转率</span></a>、<a href="/archive/knowledge/terminology/?opl=Inventory%20Aging" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Inventory Aging</span>｜<span style="text-wrap:balance;overflow-wrap:normal">库存库龄</span></a>、<a href="/archive/knowledge/terminology/?opl=E%26O%20Inventory" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">E&amp;O Inventory</span>｜<span style="text-wrap:balance;overflow-wrap:normal">过量与呆滞库存</span></a>、<a href="/archive/knowledge/terminology/?opl=Safety%20Stock" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Safety Stock</span>｜<span style="text-wrap:balance;overflow-wrap:normal">安全库存</span></a>、<a href="/archive/knowledge/terminology/?opl=WIP" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">WIP</span>｜<span style="text-wrap:balance;overflow-wrap:normal">在制品</span></a>、<a href="/archive/knowledge/terminology/?opl=WIP%20Limit" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">WIP Limit</span>｜<span style="text-wrap:balance;overflow-wrap:normal">在制品上限</span></a>、<a href="/archive/knowledge/terminology/?opl=Little%27s%20Law" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Little&#x27;s Law</span>｜<span style="text-wrap:balance;overflow-wrap:normal">利特尔定律</span></a>、<a href="/archive/knowledge/terminology/?opl=One-piece%20Flow" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">One-piece Flow</span>｜<span style="text-wrap:balance;overflow-wrap:normal">单件流</span></a>、<a href="/archive/knowledge/terminology/?opl=VSM" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">VSM</span>｜<span style="text-wrap:balance;overflow-wrap:normal">价值流图析</span></a>、<a href="/archive/knowledge/terminology/?opl=TT" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">TT</span>｜<span style="text-wrap:balance;overflow-wrap:normal">客户需求节拍</span></a>、<a href="/archive/knowledge/terminology/?opl=Line%20Balancing" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Line Balancing</span>｜<span style="text-wrap:balance;overflow-wrap:normal">生产线平衡</span></a>、<a href="/archive/knowledge/terminology/?opl=Standard%20Work" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Standard Work</span>｜<span style="text-wrap:balance;overflow-wrap:normal">标准作业</span></a>、<a href="/archive/knowledge/terminology/?opl=SMED" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">SMED</span>｜<span style="text-wrap:balance;overflow-wrap:normal">快速换型／快速换模</span></a>、<a href="/archive/knowledge/terminology/?opl=FIFO" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">FIFO</span>｜<span style="text-wrap:balance;overflow-wrap:normal">先进先出</span></a>、<a href="/archive/knowledge/terminology/?opl=Pull%20System" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Pull System</span>｜<span style="text-wrap:balance;overflow-wrap:normal">拉动式生产</span></a>、<a href="/archive/knowledge/terminology/?opl=FPY" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">FPY</span>｜<span style="text-wrap:balance;overflow-wrap:normal">一次通过率／直通率</span></a>、<a href="/archive/knowledge/terminology/?opl=Bottleneck" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Bottleneck</span>｜<span style="text-wrap:balance;overflow-wrap:normal">瓶颈工序</span></a></span><span style="display:block;margin:5px 0"><b>系统与验证：</b><a href="/archive/knowledge/terminology/?opl=ERP" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">ERP</span>｜<span style="text-wrap:balance;overflow-wrap:normal">企业资源计划</span></a>、<a href="/archive/knowledge/terminology/?opl=MES" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">MES</span>｜<span style="text-wrap:balance;overflow-wrap:normal">制造执行系统</span></a>、<a href="/archive/knowledge/terminology/?opl=WMS" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">WMS</span>｜<span style="text-wrap:balance;overflow-wrap:normal">仓储管理系统</span></a>、<a href="/archive/knowledge/terminology/?opl=QMS" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">QMS</span>｜<span style="text-wrap:balance;overflow-wrap:normal">质量管理系统</span></a>、<a href="/archive/knowledge/terminology/?opl=ISA-95" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">ISA-95</span>｜<span style="text-wrap:balance;overflow-wrap:normal">企业与控制系统集成框架</span></a>、<a href="/archive/knowledge/terminology/?opl=Pilot" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Pilot</span>｜<span style="text-wrap:balance;overflow-wrap:normal">试运行／试点项目</span></a></span>点击进入中文诠释与单点培训课件。</div><p>PMC排产不是简单编制计划表，而是联通订单、物料、工程标准、设备产能、现场执行及仓储物流。交付与库存必须在同一事实体系中考核：不能靠堆库存换交付，也不能因盲目压库存造成停线<span class="w52-keep">与缺交。</span></p><p>四项攻坚彼此牵引：可执行的计划减少无效投产，稳定的流动缩短周期；库存周转反映资金使用效率，异常库存治理使改善得以持续。特别是现场非单件流造成的过量在制品，应列为优先调查和整改对象。未来MES与ERP、PMC及相关系统的协同，为四项经营攻坚提供可信的数字<span class="w52-keep">化底座。</span></p><aside class="w52-checkpoint"><strong>关键交付物 / 验收依据</strong><div><span>客户价值</span><span>经营指标</span><span>工程约束</span><span>财务验证</span></div></aside><p class="w52-pull">经营目标：在质量、安全及交付承诺不降级的前提下，提高生产系统的流动性与资<span class="w52-keep">本效率。</span></p></div></section><section class="module-section knowledge-brief-section w52-section" id="s1"><div class="module-inner lean-brief-copy"><div class="module-heading"><span class="w52-kicker">01｜PMC排产</span><h2>以有限产能设计可执行的生产计划</h2></div><figure class="w52-figure"><div class="w52-canvas"><h3>生产系统设计｜需求到反馈的闭环</h3><div class="w52-cards w52-four w52-flow"><div class="w52-tile"><b>输入</b><strong>订单<span class="w52-keep">与承诺</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">订单行、</span><span class="w52-phrase">数量、</span><span class="w52-phrase">交期</span></span><span class="w52-copyline"><span class="w52-phrase">变更记录</span></span></span></div><div class="w52-tile"><b>约束</b><strong>物料<span class="w52-keep">与产能</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">BOM、</span><span class="w52-phrase">工艺路线</span></span><span class="w52-copyline"><span class="w52-phrase">标工、</span><span class="w52-phrase">齐套</span></span><span class="w52-copyline"><span class="w52-phrase">设备、</span><span class="w52-phrase">人力</span></span></span></div><div class="w52-tile"><b>排程</b><strong>有限产<span class="w52-keep">能计划</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">瓶颈负荷、</span><span class="w52-phrase">批量、</span><span class="w52-phrase">换型</span></span><span class="w52-copyline"><span class="w52-phrase">冻结区与</span><span class="w52-phrase">例外审批</span></span></span></div><div class="w52-tile"><b>反馈</b><strong>现<span class="w52-keep">场实际</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">实际开工、</span><span class="w52-phrase">完工、</span><span class="w52-phrase">良品</span></span><span class="w52-copyline"><span class="w52-phrase">缺料、</span><span class="w52-phrase">停机与纠偏</span></span></span></div></div><div class="w52-feedback">需求 → 计划 → 执行 → 实绩 → 再计划 ↺</div></div></figure><p class="w52-lead">建立销售需求、PMC计划、物控采购、工程、生产、品质、仓库之间的统一数据链。先确认BOM、工艺路线、标准工时、可用班次、换型时间与物料齐套率，再按瓶颈资源进行滚动有限产能排程。未经验证的标准工时不能按零工时参<span class="w52-keep">与排产。</span></p><p>按产品族及客户交期设定优先级、批量、在制上限与投产规则；近期计划设冻结窗口，紧急插单须评估对原订单、物料和瓶颈产能的影响，经授权调整并留痕。远期计划滚动更新，但不得通过改计划掩<span class="w52-keep">盖失约。</span></p><p>日计划以工单/批次及承诺完工时间为基础。负荷工时＝Σ（计划数量×单位标准工时＋对应换型工时）；可用工时按实际班次、计划停机与有效资源能力核定，避免重复扣减。同一瓶颈的负荷与产能必须使用一致计<span class="w52-keep">量口径。</span></p><aside class="w52-checkpoint"><strong>关键交付物 / 验收依据</strong><div><span>产能负荷表</span><span>齐套清单</span><span>冻结计划</span><span>异常台账</span></div></aside><p class="w52-pull">验收：排程有真实产能与物料依据，计划变化可追溯，现场能按同一计<span class="w52-keep">划执行。</span></p></div></section><section class="module-section knowledge-brief-section w52-section" id="s2"><div class="module-inner lean-brief-copy"><div class="module-heading"><span class="w52-kicker">02｜交付达成</span><h2>让实际生产交付周期与准时达成率可验证</h2></div><figure class="w52-figure"><div class="w52-canvas"><h3>订单交付时间轴｜计划与实际双轨</h3><div class="w52-cards w52-four w52-flow"><div class="w52-tile"><b>01</b><strong>承<span class="w52-keep">诺基线</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">原始</span><span class="w52-phrase">客户承诺</span></span><span class="w52-copyline"><span class="w52-phrase">内部冻结</span><span class="w52-phrase">完工日</span></span></span></div><div class="w52-tile"><b>02</b><strong>生<span class="w52-keep">产释放</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">齐套合格、</span><span class="w52-phrase">工单下达</span></span><span class="w52-copyline"><span class="w52-phrase">记录实际</span><span class="w52-phrase">释放时间</span></span></span></div><div class="w52-tile"><b>03</b><strong>合<span class="w52-keep">格完工</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">记录</span><span class="w52-phrase">应完工量及</span></span><span class="w52-copyline"><span class="w52-phrase">实际合格</span><span class="w52-phrase">交库时间</span></span></span></div><div class="w52-tile"><b>04</b><strong>客<span class="w52-keep">户交付</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">确认约定</span><span class="w52-phrase">交付事件</span></span><span class="w52-copyline"><span class="w52-phrase">数量及</span><span class="w52-phrase">日期证据</span></span></span></div></div><div class="w52-feedback">以客户交付与财务事实校验</div></div></figure><p class="w52-lead">内部计划准时达成率＝当期应完工工单中按冻结计划日期足量合格完工的工单数÷当期应完工工单数×<span class="w52-keep">100%</span>。到期未完工纳入分母，跨期逾期单保留历史逾期记录；取消或变更须按审批口径单列。不得只统计已完<span class="w52-keep">工工单。</span></p><p>生产实际交付周期＝工单实际释放至足量合格交库的实际历时；统一自然日或工时口径，按产品族跟踪中位数（P50）与P90，另列尚未完工的超期工单。客户订单交付周期则从订单接受到约定交付事件，两者不<span class="w52-keep">得混用。</span></p><p>客户准时足量交付率（OTIF）＝当期应交订单行中按原承诺日期及数量足量完成约定交付的订单行数÷当期应交订单行数×<span class="w52-keep">100%</span>。提前交付需符合客户约定；经双方批准的修改日可另列分析，原承诺表现仍保留。按缺料、换型、故障、质量、计划变更等归因，避免将所有延期归<span class="w52-keep">责生产。</span></p><aside class="w52-checkpoint"><strong>关键交付物 / 验收依据</strong><div><span>冻结基线</span><span>实际时间戳</span><span>未完工清单</span><span>延期帕累托</span></div></aside><p class="w52-pull">验收：按时率提升、实际周期缩短且超期尾部风险下降，而非简单修<span class="w52-keep">改交期。</span></p></div></section><section class="module-section knowledge-brief-section w52-section" id="s3"><div class="module-inner lean-brief-copy"><div class="module-heading"><span class="w52-kicker">03｜库存周转</span><h2>用周转与库存天数衡量资本效率</h2></div><figure class="w52-figure"><div class="w52-canvas"><h3>库存结构｜从物料到客户</h3><div class="w52-cards w52-four w52-flow"><div class="w52-tile"><b>RM</b><strong><span class="w52-keep">原材料</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">供货周期、</span><span class="w52-phrase">齐套与</span></span><span class="w52-copyline"><span class="w52-phrase">安全库存</span></span></span></div><div class="w52-tile"><b>WIP</b><strong><span class="w52-keep">在制品</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">工序等待、</span><span class="w52-phrase">队列与</span></span><span class="w52-copyline"><span class="w52-phrase">瓶颈缓冲</span></span></span></div><div class="w52-tile"><b>FG</b><strong><span class="w52-keep">成品</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">订单消耗、</span><span class="w52-phrase">交付节奏</span></span><span class="w52-copyline"><span class="w52-phrase">及滞销风险</span></span></span></div><div class="w52-tile"><b>FIN</b><strong>财<span class="w52-keep">务复核</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">同一计价口径</span></span><span class="w52-copyline"><span class="w52-phrase">统一期间</span><span class="w52-phrase">与平均余额</span></span></span></div></div><div class="w52-feedback">以客户交付与财务事实校验</div></div></figure><p class="w52-lead">库存周转率（期内次数）＝同期销售成本÷同期平均存货账面价值。平均存货建议以同口径月末余额求平均，波动大时用周/日均；只有期初与期末数据时，可作近似并说明。库存周转天数＝统计期间天数÷同期周转次数；季度与年度必须区分，不把季周转次数直接当年周<span class="w52-keep">转次数。</span></p><p>按原材料、在制品、成品分别做金额、数量、库龄与结构分析；分项天数可按统一成本基础分析，不宜把不同阶段的消耗口径所得周转率简单相加。原料关注采购补货与供应风险，WIP关注节拍及流动，成品关注订单兑现与销<span class="w52-keep">售需求。</span></p><p>教学示例：按同一年度口径，销售成本均为<span class="w52-keep">1,200万元</span>，平均存货由<span class="w52-keep">300万元</span>降至<span class="w52-keep">240万元</span>，则周转由<span class="w52-keep">4次</span>升至<span class="w52-keep">5次</span>，<span class="w52-keep">365天</span>口径由<span class="w52-keep">91.25天</span>降至<span class="w52-keep">73天</span>。平均占用减少<span class="w52-keep">60万元</span>并不等于利润增加<span class="w52-keep">60万元</span>，也不自动代表已经回<span class="w52-keep">收现金。</span></p><aside class="w52-checkpoint"><strong>关键交付物 / 验收依据</strong><div><span>同口径成本</span><span>月均余额</span><span>库龄结构</span><span>准交率联查</span></div></aside><p class="w52-pull">验收：以同口径财务数据确认周转改善，同时客户交付、质量及关键物料保障<span class="w52-keep">不退化。</span></p></div></section><section class="module-section knowledge-brief-section w52-section" id="s4"><div class="module-inner lean-brief-copy"><div class="module-heading"><span class="w52-kicker">04｜库存浪费</span><h2>从源头压缩不创造客户价值的库存</h2></div><figure class="w52-figure"><div class="w52-canvas"><h3>库存浪费治理｜识别、处置、预防</h3><div class="w52-cards w52-four w52-flow"><div class="w52-tile"><b>A</b><strong>过<span class="w52-keep">量库存</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">超过经核定</span><span class="w52-phrase">的需求</span></span><span class="w52-copyline"><span class="w52-phrase">与合理缓冲</span></span></span></div><div class="w52-tile"><b>B</b><strong>呆<span class="w52-keep">滞库存</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">长期无</span><span class="w52-phrase">有效需求</span></span><span class="w52-copyline"><span class="w52-phrase">按产品族</span><span class="w52-phrase">库龄判定</span></span></span></div><div class="w52-tile"><b>C</b><strong>异<span class="w52-keep">常库存</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">不良、</span><span class="w52-phrase">冻结、</span><span class="w52-phrase">返工</span></span><span class="w52-copyline"><span class="w52-phrase">待判定与</span><span class="w52-phrase">过期风险</span></span></span></div><div class="w52-tile"><b>D</b><strong>过<span class="w52-keep">量在制</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">无效投产、</span><span class="w52-phrase">工序堆积</span></span><span class="w52-copyline"><span class="w52-phrase">等待与</span><span class="w52-phrase">批量过大</span></span></span></div></div><div class="w52-feedback">以客户交付与财务事实校验</div></div></figure><p class="w52-lead">先进行库存账实核对，再按物料状态、库龄、需求覆盖、保质期、可替代性及采购约束分类。安全库存、瓶颈保护缓冲及法规要求库存不是当然浪费；需结合需求波动与供应服务能力重<span class="w52-keep">新核定。</span></p><p>治理分两条线：存量由跨部门评审复用、替代、退货、合法处置及减值；增量由齐套投产、批量优化、SMED快速换型、按消耗补货、在制上限、工程变更停购等措施预防。减量不得以拖延确认、转移库位或隐瞒不<span class="w52-keep">良实现。</span></p><p>异常库存金额压缩率＝（可比基准异常库存金额－期末可比异常库存金额）÷可比基准异常库存金额×<span class="w52-keep">100%</span>。在同一分类标准、价格和范围下，同时记录新增、实际消耗、退货、处置、减值及转入转出；单独汇总处置损失和实际资金影响，不把报废或账面减值当现<span class="w52-keep">金收益。</span></p><aside class="w52-checkpoint"><strong>关键交付物 / 验收依据</strong><div><span>异常库存清单</span><span>处置评审</span><span>增量防控</span><span>财务净影响</span></div></aside><p class="w52-pull">验收：异常库存净压缩，新增受控，库存准确率、缺料率与交付表现同<span class="w52-keep">步受审。</span></p></div></section><section class="module-section knowledge-brief-section w52-section" id="s5"><div class="module-inner lean-brief-copy"><div class="module-heading"><span class="w52-kicker">05｜现场在制</span><h2>从批量搬运与等待转向受控连续流</h2></div><figure class="w52-figure"><div class="w52-canvas"><h3>现场库存攻坚｜批量推式与单件流对照</h3><div class="w52-cards w52-four w52-flow"><div class="w52-tile"><b>现状A</b><strong>批<span class="w52-keep">量推式</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">大批量</span><span class="w52-phrase">提前投产</span></span><span class="w52-copyline"><span class="w52-phrase">上游追</span><span class="w52-phrase">局部产量</span></span></span></div><div class="w52-tile"><b>现状B</b><strong>工<span class="w52-keep">序积压</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">等待、</span><span class="w52-phrase">搬运、</span><span class="w52-phrase">盘点</span></span><span class="w52-copyline"><span class="w52-phrase">占用场地</span><span class="w52-phrase">与资金</span></span></span></div><div class="w52-tile"><b>目标A</b><strong>单件<span class="w52-keep">连续流</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">按节拍</span><span class="w52-phrase">平衡工序</span></span><span class="w52-copyline"><span class="w52-phrase">及时发现</span><span class="w52-phrase">异常</span></span></span></div><div class="w52-tile"><b>目标B</b><strong>受控<span class="w52-keep">小批流</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">FIFO、</span><span class="w52-phrase">在制上限</span></span><span class="w52-copyline"><span class="w52-phrase">瓶颈缓冲、</span><span class="w52-phrase">拉动</span></span></span></div></div><div class="w52-feedback">受控投产 → 在制下降 → 流动提速 → 实绩验证</div></div></figure><p class="w52-lead">现场在制品是已经投入却尚未交付的经营资源。非单件流、批量推式生产、工序能力不均衡与无效投产容易形成排队、待转序及线边积压，扩大资金、场地和搬运占用，并延迟质量问题暴露。不能只做搬运或清场，必须通过价值流图（VSM）量化各工序间在制量、等待时间、库龄与账面价值，分清必要缓冲和超<span class="w52-keep">额积压。</span></p><p>优先选择工艺相近、需求相对稳定的产品族，依据客户需求节拍、实测工序周期、品质能力及换型时间实施产线平衡、单件流单元、标准作业和SMED。对注塑、冲压、热处理等受工艺批量或换型约束的场景，不硬性追求全工序零库存；采用最小可行转运批量、FIFO先进先出、超市拉动、在制上限与经验证的瓶颈缓冲，达到限额按规则停止释放<span class="w52-keep">新工单。</span></p><p>教学示例：按同一流程边界、稳定期间长期平均值，Little定律为平均在制量＝平均吞吐率×平均流动时间。若平均产出均为<span class="w52-keep">200件/日</span>，在制量由<span class="w52-keep">1,000件</span>降至<span class="w52-keep">400件</span>，则平均流动时间由<span class="w52-keep">5日</span>降至<span class="w52-keep">2日</span>，在制量下降<span class="w52-keep">60%</span>。如可比的平均单位在制品账面成本均为<span class="w52-keep">20元</span>，平均资金占用由<span class="w52-keep">2万元</span>降至<span class="w52-keep">0.8万元</span>，减少<span class="w52-keep">1.2万元</span>；这不是已回收现金或新增利润。实际以分工序价值、财务复核及准交率、产出和一次合格率验证，不向其他库位转<span class="w52-keep">移积压。</span></p><aside class="w52-checkpoint"><strong>关键交付物 / 验收依据</strong><div><span>工序在制量</span><span>WIP金额/库龄</span><span>流动时间</span><span>产出与准交率</span></div></aside><p class="w52-pull">攻坚原则：降低无效在制，不降低必要缓冲、良品产出和客户交付能力。先验证单件流试点，再按产品<span class="w52-keep">族复制。</span></p></div></section><section class="module-section knowledge-brief-section w52-section" id="s6"><div class="module-inner lean-brief-copy"><div class="module-heading"><span class="w52-kicker">06｜MES协同</span><h2>用MES连接计划、现场与经营数据</h2></div><figure class="w52-figure"><div class="w52-canvas"><h3>数字化协同｜计划下达、实绩回传、异常闭环</h3><div class="w52-cards w52-four w52-flow"><div class="w52-tile"><b>ERP</b><strong>业务与<span class="w52-keep">主数据</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">订单、</span><span class="w52-phrase">BOM、</span><span class="w52-phrase">工单</span></span><span class="w52-copyline"><span class="w52-phrase">库存、</span><span class="w52-phrase">财务账务</span></span></span></div><div class="w52-tile"><b>PMC</b><strong>可执<span class="w52-keep">行计划</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">计划版本、</span><span class="w52-phrase">交期</span></span><span class="w52-copyline"><span class="w52-phrase">产能与</span><span class="w52-phrase">物料约束</span></span></span></div><div class="w52-tile"><b>MES</b><strong>制<span class="w52-keep">造执行</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">工序、</span><span class="w52-phrase">开完工</span></span><span class="w52-copyline"><span class="w52-phrase">良品、</span><span class="w52-phrase">不良、</span><span class="w52-phrase">停机</span></span></span></div><div class="w52-tile"><b>联动</b><strong>仓储<span class="w52-keep">与品质</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">领退料、</span><span class="w52-phrase">入库</span></span><span class="w52-copyline"><span class="w52-phrase">检验、</span><span class="w52-phrase">放行、</span><span class="w52-phrase">追溯</span></span></span></div></div><div class="w52-feedback">计划下达 → 现场执行 → 实绩回传 → 经营复盘</div></div></figure><p class="w52-lead">在未来MES建设中，建议参考ISA-95企业与控制系统集成框架，先定义计划权、执行权、数据归属及接口边界。ERP管理订单、物料与财务主账；PMC负责审核及发布可执行计划，可与APS（高级计划与排程）配合；MES承接工单和工序执行，采集现场实际。仓储、质量由既有模块或WMS、QMS系统协同，具体架构按企业现<span class="w52-keep">状选定。</span></p><p>建立统一物料、工单、工序、版本与批次标识。下达订单、冻结计划、BOM、工艺路线和标准工时；MES回传开完工时间、良品、报废、返工、停机及在制状态，仓储确认领退料与合格入库。财务库存以批准过账为准，明确唯一过账来源，避免MES与ERP重复扣账；实际数据用于PMC重排、交付预警及库<span class="w52-keep">存分析。</span></p><p>先试点再推广：逐项验证工单下达、变更与撤销、数量守恒、质量状态、时间戳与库存账实一致；接口须具备唯一业务键、重复报文防护、失败重试、对账与异常告警。断网或系统异常要有受控补录和恢复流程。MES上线不是改善验收，仍以交付、周转及库存浪费的真实结<span class="w52-keep">果衡量。</span></p><aside class="w52-checkpoint"><strong>关键交付物 / 验收依据</strong><div><span>接口与权限</span><span>数据字典</span><span>对账与追溯</span><span>业务场景验收</span></div></aside><p class="w52-pull">验收：一份计划、一套工单标识、一条可追溯实绩链；系统协同服务生产运营，而非让现场重<span class="w52-keep">复录入。</span></p></div></section><section class="module-section knowledge-brief-section w52-section" id="s7"><div class="module-inner lean-brief-copy"><div class="module-heading"><span class="w52-kicker">07｜年度路线</span><h2>2027攻坚计划与经营层验收</h2></div><figure class="w52-figure"><div class="w52-canvas"><h3>季度路线图｜基线、试点、复制、固化</h3><div class="w52-cards w52-four w52-flow"><div class="w52-tile"><b>Q1</b><strong>基线<span class="w52-keep">与设计</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">现场WIP</span><span class="w52-phrase">基线</span></span><span class="w52-copyline"><span class="w52-phrase">明确</span><span class="w52-phrase">MES接口</span></span></span></div><div class="w52-tile"><b>Q2</b><strong>验证<span class="w52-keep">与试点</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">单件流试点</span></span><span class="w52-copyline"><span class="w52-phrase">MES接口</span><span class="w52-phrase">验证</span></span></span></div><div class="w52-tile"><b>Q3</b><strong>复制<span class="w52-keep">与扩展</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">按验证标准</span><span class="w52-phrase">扩线</span></span><span class="w52-copyline"><span class="w52-phrase">系统协同</span><span class="w52-phrase">复制</span></span></span></div><div class="w52-tile"><b>Q4</b><strong>验收<span class="w52-keep">与固化</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">年度结果复审</span></span><span class="w52-copyline"><span class="w52-phrase">系统与</span><span class="w52-phrase">标准固化</span></span></span></div></div><div class="w52-feedback">以客户交付与财务事实校验</div></div></figure><p class="w52-lead">Q1完成主数据治理、现场分工序WIP数量及金额盘点，建立可比基线，明确MES接口、系统权责及验收场景。经营层批准四项目标、试点边界、资源与退出条件，不预设改<span class="w52-keep">善比例。</span></p><p>Q2以代表产品族验证单件流或受控小批流、有限产能排程和库存交付联动，并按MES建设进度开展接口试点；Q3仅在业务绩效、数据一致性、质量及服务验收后扩展；Q4复核财务影响、系统实绩、岗位职责与异<span class="w52-keep">常机制。</span></p><p>治理节奏：PMC每日核计划与异常，制造、工程每周复盘瓶颈，物控及仓库每周核积压，IT与业务共同复核接口，财务每月核库存与资金占用；经营层每月协调资源，董事会季度审核绩效<span class="w52-keep">与风险。</span></p><aside class="w52-checkpoint"><strong>关键交付物 / 验收依据</strong><div><span>数据基线</span><span>试点证据</span><span>责任分工</span><span>决策/验收</span></div></aside><p class="w52-pull">IE精髓：永远有更好的方法。生产系统的价值，最终要由交付、资金周转及持续经营能力共<span class="w52-keep">同证明。</span></p></div></section><section class="module-section knowledge-brief-section w52-section"><div class="module-inner lean-brief-copy"><div class="module-heading"><h2>参考依据与说明</h2></div><ol class="w52-refs"><li><a href="https://global.toyota/en/company/vision-and-philosophy/production-system/" target="_blank" rel="noopener noreferrer">丰田汽车｜Toyota Production System</a></li><li><a href="https://scor.ascm.org/performance" target="_blank" rel="noopener noreferrer">ASCM｜SCOR Digital Standard：Performance</a></li><li><a href="https://scor.ascm.org/performance/reliability/RL.1.1" target="_blank" rel="noopener noreferrer">ASCM｜SCOR：Perfect Order Fulfillment（RL.1.1）</a></li><li><a href="https://www.nist.gov/mep/value-stream-mapping" target="_blank" rel="noopener noreferrer">美国NIST MEP｜Value Stream Mapping</a></li><li><a href="https://www.isa.org/standards/isa-95-series-of-standards" target="_blank" rel="noopener noreferrer">ISA｜ISA-95企业与控制系统集成</a></li><li><a href="https://news.mit.edu/index.php/2021/unleashing-capacity-heineken-mexico-with-systems-thinking-from-mit-0607" target="_blank" rel="noopener noreferrer">MIT｜Little定律与生产系统流动性</a></li></ol><p class="w52-fine">本简报是通用制造运营攻坚建议，不代表任何企业实际经营数据、既定目标或已实现收益。示例为教学计算，具体目标与统计口径须根据企业基线审批。</p></div></section></article><section class="knowledge-brief-top-nav"><div class="module-inner"><nav class="brief-adjacent bottom" aria-label="简报翻页"><a href="/briefs/archive/2026-12-16/" data-qily-interaction="route" class="qily-route-action">← 上一期</a><a class="directory qily-route-action" href="/briefs/" data-qily-interaction="route">返回精选简报目录</a><span>已是最新一期</span></nav></div></section></main><footer class="footer"><div class="footer-inner"><nav id="floatDock" class="footer-actions qily-float-dock qily-page-action-nav" aria-label="精益制造经验分享页面快捷导航" data-qily-footer-contract="top,previous,search,current" data-qily-standalone-dock="v5.8" data-qily-dock-layout="fixed-bottom-footer-navigation"><button type="button" class="qily-float-btn qily-float-top" data-action="top" data-qily-footer-action="top" aria-label="回到顶部" title="回到顶部" data-qily-label-owner="dock-v5.8-footer"><span class="qily-dock-label" aria-hidden="true"><span>回到顶部</span></span></button><button type="button" class="qily-float-btn qily-float-previous" data-action="previous" data-qily-footer-action="previous" aria-label="上一网页" title="上一网页" data-qily-label-owner="dock-v5.8-footer"><span class="qily-dock-label" aria-hidden="true"><span>上一网页</span></span></button><button type="button" class="qily-float-btn qily-float-search" data-action="search" data-qily-footer-action="search" aria-label="本站搜索" title="本站搜索" data-qily-label-owner="dock-v5.8-footer"><span class="qily-dock-label" aria-hidden="true"><span>本站搜索</span></span></button><button type="button" class="qily-float-btn qily-float-current" data-action="current" data-qily-footer-action="current" aria-label="分享当前" title="分享当前" data-qily-label-owner="dock-v5.8-footer"><span class="qily-dock-label" aria-hidden="true"><span>分享当前</span></span></button></nav><span class="footer-cross-site"><a href="https://qilylean.cn/briefs/">中国站入口</a></span></div></footer><script defer src="/assets/cn-translate-baidu-v1.js?v=20261225-nav-top-v3"></script><script defer src="/assets/cn-footer-actions-v1.js?v=20261225-com-axis-v1"></script><script defer src="/assets/cn-nav-rail-v1.js?v=20261224src1"></script><script defer data-cn-native-prefetch="v2" src="/assets/site-native-prefetch-v1.js?v=ea5701e39d92.20261215"></script>
+</style><style data-cn-lecture-css="v1" data-cn-lecture-source="briefs/archive/2026-12-08/">
+/* QilyLean lecture player for 2026-12-25 briefing. Cloned from 1129 v4 (QL-CN-LECTURE-20261201.1129v4); model 2026-11-08. Scoped to #qily-lecture / #qilyLecPlayer only; does not touch site styles. */
+#qily-lecture, #qilyLecPlayer{
+  --lec-bg:#f2f5f7; --lec-surface:#ffffff; --lec-surface2:#e9eff3; --lec-ink:#15222e; --lec-ink2:#43545f; --lec-line:#d5dee4;
+  --lec-brand:#0f4b5a; --lec-brand-ink:#ffffff; --lec-accent:#178b94; --lec-accent-soft:#e3f0ee;
+  --lec-player-bg:#0f4b5a; --lec-player-ink:#f4f8f7; --lec-player-ink2:#cfe3de; --lec-player-line:#2a6b78; --lec-gold:#c8a25a; --lec-gold-light:#ffe39b;
+}
+#qily-lecture{scroll-margin-top:96px}
+@media (prefers-color-scheme: dark){
+  #qily-lecture, #qilyLecPlayer{
+    --lec-bg:#0c1319; --lec-surface:#141f29; --lec-surface2:#1a2835; --lec-ink:#e7eef3; --lec-ink2:#a7b7c2; --lec-line:#263646;
+    --lec-brand:#8fd0d4; --lec-brand-ink:#073c47; --lec-accent:#8fd0d4; --lec-accent-soft:#14333a;
+    --lec-player-bg:#073c47; --lec-player-ink:#eef4f8; --lec-player-ink2:#bcd6d2; --lec-player-line:#1e5a66;
+  }
+}
+#qilyLectureCta{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;text-decoration:none;border:1px solid #c8a25a;background:#0f4b5a;color:#fff;padding:8px 16px;border-radius:999px}
+#qilyLectureCta:hover{background:#178b94}
+#qily-lecture .qily-lecture-intro{font-size:15.5px;color:var(--lec-ink2)}
+#qily-lecture .chapter{background:var(--lec-surface);border:1px solid var(--lec-line);border-radius:14px;padding:18px 20px;margin-top:12px;transition:border-color .2s}
+#qily-lecture .chapter.active{border-color:var(--lec-accent);box-shadow:0 0 0 1px var(--lec-accent) inset}
+#qily-lecture .chapter-head{display:flex;align-items:center;gap:12px}
+#qily-lecture .ch-num{flex:none;width:40px;height:40px;border-radius:10px;background:var(--lec-surface2);color:var(--lec-brand);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px}
+#qily-lecture .chapter.active .ch-num{background:var(--lec-accent);color:var(--lec-brand-ink)}
+#qily-lecture .chapter h3{margin:0;font-size:17.5px;line-height:1.4;flex:1;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+#qily-lecture .ch-play{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--lec-line);background:var(--lec-surface);color:var(--lec-brand);font:inherit;font-size:13.5px;font-weight:700;padding:7px 13px;border-radius:999px;cursor:pointer}
+#qily-lecture .ch-play:hover{border-color:var(--lec-brand)}
+#qily-lecture .chapter.active .ch-play{background:var(--lec-brand);color:var(--lec-brand-ink);border-color:var(--lec-brand)}
+#qily-lecture .chapter p{margin:10px 0 0;font-size:15.5px;color:var(--lec-ink)}
+#qily-lecture .deliverable{margin-top:12px;background:var(--lec-surface2);border-radius:10px;padding:10px 14px;font-size:13.5px;color:var(--lec-ink2)}
+#qily-lecture .deliverable b{color:var(--lec-brand)}
+#qily-lecture .chapter.sub-flash{box-shadow:0 0 0 2px var(--lec-gold)}
+/* v2.4 follow-the-article: the original section being lectured gets a light-gold background (kept for the whole chapter) plus a gold outline. */
+.lec-follow{background:rgba(255,227,155,.38) !important;outline:2px solid #c8a25a !important;outline-offset:6px;border-radius:10px;transition:background-color .2s ease}
+#qilyLecPlayer .p-follow{display:inline-flex;margin:8px 0 0 0;align-items:center;gap:6px;background:none;border:1px solid var(--lec-player-line);color:var(--lec-player-ink);font:inherit;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer}
+#qilyLecPlayer .p-follow[aria-pressed="false"]{opacity:.6}
+#qilyLecPlayer{position:fixed;left:0;right:0;bottom:var(--qily-dock-footer-h,50px);z-index:50;background:var(--lec-player-bg);color:var(--lec-player-ink);border-top:3px solid var(--lec-gold);box-shadow:0 -10px 34px rgba(5,18,30,.35)}
+#qilyLecPlayer{transition:transform .2s ease,opacity .2s ease}
+#qilyLecPlayer.qily-lec-collapsed{transform:translateY(120%);opacity:0;pointer-events:none}
+#qilyLecPlayer .p-collapse{position:absolute;top:-13px;right:14px;z-index:2;display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 12px;background:var(--lec-player-bg);border:1px solid var(--lec-gold);color:var(--lec-player-ink);font:inherit;font-size:12px;font-weight:700;border-radius:999px;cursor:pointer;box-shadow:0 2px 8px rgba(5,18,30,.25);white-space:nowrap}
+#qilyLecPlayer .p-collapse:hover{border-color:var(--lec-gold-light)}
+#qilyLecMini{position:fixed;right:12px;bottom:calc(var(--qily-dock-footer-h,50px) + 12px);z-index:51;display:none;align-items:center;gap:8px;max-width:min(78vw,340px);background:var(--lec-player-bg);color:var(--lec-player-ink);border:1px solid var(--lec-player-line);border-top:3px solid var(--lec-gold);border-radius:999px;padding:8px 8px 8px 10px;box-shadow:0 8px 24px rgba(5,18,30,.35);cursor:pointer}
+#qilyLecMini.show{display:flex}
+#qilyLecMini .m-play{flex:none;width:34px;height:34px;border-radius:50%;border:none;background:var(--lec-gold);color:#073c47;font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#qilyLecMini .m-title{flex:1;min-width:0;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qilyLecMini .m-expand{flex:none;font-size:13px;color:var(--lec-gold-light);font-weight:900;white-space:nowrap}
+#qilyLecPlayer .player-inner{max-width:880px;margin:0 auto;padding:10px 16px 10px}
+#qilyLecPlayer .p-row{display:flex;align-items:center;gap:10px}
+#qilyLecPlayer .p-now{flex:1;min-width:0}
+#qilyLecPlayer .p-now .k{font-size:11.5px;color:var(--lec-gold-light);font-weight:900;letter-spacing:.12em}
+#qilyLecPlayer .p-now .t{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qilyLecPlayer .p-btn{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--lec-player-line);background:transparent;color:var(--lec-player-ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+#qilyLecPlayer .p-btn:hover{border-color:var(--lec-gold-light)}
+#qilyLecPlayer .p-btn.main{width:48px;height:48px;background:var(--lec-gold);border-color:var(--lec-gold);color:#073c47}
+#qilyLecPlayer .p-btn svg{width:20px;height:20px;fill:currentColor}
+#qilyLecPlayer .p-btn.main svg{width:24px;height:24px}
+#qilyLecPlayer .p-seek{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12.5px;color:var(--lec-player-ink2);font-variant-numeric:tabular-nums}
+#qilyLecPlayer input[type=range]{-webkit-appearance:none;appearance:none;height:6px;border-radius:99px;background:#fff;outline:none;cursor:pointer}
+#qilyLecPlayer input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--lec-gold);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+#qilyLecPlayer input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--lec-gold);border:2px solid #fff}
+#qilyLecPlayer .p-seek input{flex:1}
+#qilyLecPlayer .p-sub{margin-top:8px;padding:7px 10px;background:rgba(255,255,255,.07);border:1px solid var(--lec-player-line);border-radius:10px;cursor:pointer}
+#qilyLecPlayer .p-sub:hover{border-color:var(--lec-gold)}
+#qilyLecPlayer .p-sub .s-cur{font-size:14.5px;line-height:1.5;color:var(--lec-player-ink);min-height:44px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#qilyLecPlayer .p-sub .s-next{font-size:12.5px;line-height:1.4;color:var(--lec-player-ink2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qilyLecPlayer .p-controls{display:none;flex-wrap:wrap;gap:8px 22px;margin-top:10px;align-items:flex-end}
+#qilyLecPlayer .p-controls.open{display:flex}
+/* Settings popover (unified 2026-11-11, user-demanded): the settings panel
+   (.p-controls) floats as a popover directly above the player when open, so
+   the player keeps its collapsed height whether settings are open or closed.
+   Cloned from the visual page v2.4.9 rule; applied to all three lectures. */
+#qilyLecPlayer .p-controls.open{position:absolute!important;bottom:calc(100% + 8px)!important;left:50%!important;transform:translateX(-50%)!important;width:min(880px,calc(100% - 32px))!important;height:186px!important;box-sizing:border-box!important;margin-top:0!important;padding:12px 14px!important;background:var(--lec-player-bg)!important;color:var(--lec-player-ink)!important;border:1px solid var(--lec-player-line)!important;border-top:3px solid var(--lec-gold)!important;border-radius:12px!important;box-shadow:0 -10px 34px rgba(5,18,30,.35)!important;z-index:51!important}
+#qilyLecPlayer .ctl{min-width:150px;flex:1}
+#qilyLecPlayer .ctl label{display:flex;justify-content:space-between;font-size:12px;color:var(--lec-player-ink2);margin-bottom:5px}
+#qilyLecPlayer .ctl label output{color:var(--lec-player-ink);font-weight:700;font-variant-numeric:tabular-nums}
+#qilyLecPlayer .ctl input{width:100%;background:#fff}
+#qilyLecPlayer .chips{display:flex;gap:6px;flex-wrap:wrap}
+#qilyLecPlayer .chip{border:1px solid var(--lec-player-line);background:transparent;color:var(--lec-player-ink);font:inherit;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;cursor:pointer}
+#qilyLecPlayer .chip.on{background:var(--lec-gold);border-color:var(--lec-gold);color:#073c47}
+#qilyLecPlayer .p-toggle{display:inline-flex;margin-top:8px;align-items:center;gap:6px;background:none;border:1px solid var(--lec-player-line);color:var(--lec-player-ink);font:inherit;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer}
+#qilyLecPlayer button:focus-visible,#qilyLecPlayer input:focus-visible,#qilyLecMini:focus-visible{outline:2px solid var(--lec-gold-light);outline-offset:2px}
+@media (max-width:640px){
+  #qilyLecPlayer .ctl{min-width:44%}
+  #qilyLecPlayer .p-sub .s-cur{font-size:14px;min-height:42px}
+}
+
+/* v2.5.0 KTV-style sentence highlight (both lectures), user-approved 2026-11-11.
+   v2.5.2 fix: subtitle .s-cur was rgba(255,227,155,.22) — over the dark-teal
+   player that renders as grey-green, not light gold (browser task 0e0fafea).
+   Use solid #ffe39b + dark ink, same as the chapter-card sentence highlight:
+   Lecture text gets a synchronized background per sentence being spoken,
+   like KTV lyrics — NOT the whole module/card filled.
+   (1) Subtitle current sentence (.s-cur) gets a light-gold tint.
+   (2) Chapter-card text is split into sentence spans; the sentence being
+       spoken gets .on (light-gold bg, dark ink).
+   (3) Follow-the-article (.lec-follow) no longer fills the whole article
+       section — outline only, for location. */
+#qilyLecPlayer .p-sub .s-cur{background:#ffe39b!important;color:#15222e!important;-webkit-text-fill-color:#15222e!important;border-radius:6px!important;padding:2px 6px!important;margin:0 -6px!important}
+#qily-lecture .chapter .lec-sen.on{background:#ffe39b!important;color:#15222e!important;-webkit-text-fill-color:#15222e!important;border-radius:4px!important;padding:1px 3px!important;margin:0 -3px!important}
+/* v2.6.0 article sentence sync (v2.6.1: wrap anchor + following siblings, see JS) (user request 2026-11-11): the sentence being
+   spoken also lights up in the ORIGINAL article text, so the class can follow
+   the lecture from the article alone while the player is collapsed. Same
+   light gold as the subtitle / chapter-card highlight. */
+.lec-art-sen.on{background:#ffe39b!important;color:#15222e!important;-webkit-text-fill-color:#15222e!important;border-radius:4px!important;padding:1px 3px!important;margin:0 -3px!important}
+.lec-follow{background:transparent!important;outline:2px solid #c8a25a!important;outline-offset:6px!important;border-radius:10px!important}
+/* Buttons de-emphasized (2026-11-11, user-demanded): font size matches the
+   subtitle above (~15px), not the oversized 20-21px; smaller padding and no
+   min-height compress the player so the buttons don't stand out. */
+#qilyLecPlayer .p-follow, #qilyLecPlayer .p-toggle{font-size:15px!important;line-height:1.4!important;min-height:0!important;padding:4px 10px!important;font-weight:600!important;margin-top:6px!important}
+
+/* QILY-LECTURE-PLAYER-HARDEN-20261114: pin player / collapse-button / mini-bar
+   geometry. Same proven !important hardening as the visual lecture
+   (improvements/visual/), which Hunter confirmed renders correctly.
+   The model player lacked it, so site-wide CSS could push the "收起" button
+   to the left edge (defect a) and hide the collapsed mini bar (defect b). */
+#qilyLecPlayer{position:fixed!important;left:0!important;right:0!important;bottom:var(--qily-dock-footer-h,50px)!important;z-index:50!important}
+#qilyLecPlayer .p-collapse{position:absolute!important;top:-13px!important;right:14px!important;left:auto!important;z-index:2!important}
+#qilyLecMini{position:fixed!important;right:12px!important;bottom:calc(var(--qily-dock-footer-h,50px) + 12px)!important;z-index:51!important;display:none!important}
+#qilyLecMini.show{display:flex!important}
+/* QILY-LECTURE-DOCKFIX-20261122: player + collapsed mini clear the fixed mainland footer band.
+   The visible bottom bar is the whole footer.footer (position:fixed, z 2147481800), not just #floatDock:
+   footer band height (measured getBoundingClientRect, safe-area=0): 79px at <=820px (dock row 44 + records
+   row 30 + 3px gold border + 2px gaps), 57px at 821-1100px (single row), 49px at >1100px.
+   --qily-cn-footer-space is the dock JS's live-measured footer height (ResizeObserver; includes the
+   safe-area inset when set: 79->113px at safe-area=34). The fallback adds env(safe-area-inset-bottom)
+   for the same growth when the JS value is absent (e.g. waste page at first paint). env() sits INSIDE
+   the fallback only, so a present JS value is never double-counted. Player sits exactly on the footer
+   band (0 gap, same as the 2026-11-08 model); mini keeps the model's 12px gap. Dock itself untouched. */
+#qilyLecPlayer{bottom:var(--qily-cn-footer-space,calc(79px + env(safe-area-inset-bottom,0px)))!important}
+#qilyLecMini{bottom:calc(var(--qily-cn-footer-space,calc(79px + env(safe-area-inset-bottom,0px))) + 12px)!important}
+@media(min-width:821px){
+#qilyLecPlayer{bottom:var(--qily-cn-footer-space,calc(57px + env(safe-area-inset-bottom,0px)))!important}
+#qilyLecMini{bottom:calc(var(--qily-cn-footer-space,calc(57px + env(safe-area-inset-bottom,0px))) + 12px)!important}
+}
+@media(min-width:1101px){
+#qilyLecPlayer{bottom:var(--qily-cn-footer-space,calc(49px + env(safe-area-inset-bottom,0px)))!important}
+#qilyLecMini{bottom:calc(var(--qily-cn-footer-space,calc(49px + env(safe-area-inset-bottom,0px))) + 12px)!important}
+}
+
+/* QILY-LECTURE-MPLAY-20261119 (QL-LECTURE-STD-001 V1.6): mini-bar play key is the bare
+   dark-teal triangle, no circle, no background. Pinned here so it holds even if a
+   site rule later defines --lec-gold in this scope. */
+#qilyLecMini .m-play{background:transparent!important;color:#073c47!important;border-color:#073c47!important;-webkit-text-fill-color:#073c47!important;min-height:0!important}
+</style>
+<style data-cn-lecture-geometry="v1">@media (min-width:821px){#qilyLecPlayer,#qilyLecMini{--qily-dock-footer-h:49px!important}}</style>
+</head><body data-qily-site="cn" data-cn-source-parity="v1" class="module-page qily-pro-v24 qily-knowledge-brief-page qily-value-brief daily-single-page" data-qily-daily-layout="rich" data-qily-brief-parity="v1"><a class="skip" href="#main">跳到主要内容</a><style>.qily-cn-translate__provider{display:none!important}.qily-cn-translate{position:static!important}</style><style>.qily-cn-translate__provider{display:none!important}.qily-cn-translate{position:static!important}</style><header class="site-header"><div class="header-inner"><a class="brand" href="/" aria-label="返回QilyLean首页" title="返回首页">QilyLean | <span>启力精益</span></a><div class="qily-cn-nav-shell"><nav class="nav" id="qilyCnPrimaryNavigation" aria-label="主导航"><a href="/" data-qily-nav-key="home">首页</a><a href="/archive/profile/capabilities/" data-qily-nav-key="capabilities">能力体系</a><a href="/archive/profile/tools/" data-qily-nav-key="tools">改善工具</a><a href="/lean/" data-qily-nav-key="lean">精益生产</a><a href="/notes/" data-qily-nav-key="projects">代表项目</a><a href="/trust/" data-qily-nav-key="trust">信任中心</a><a href="/knowledge/" data-qily-nav-key="knowledge">知识资产</a><a href="/resources/" data-qily-nav-key="resources">资源协同</a><a href="/about/" data-qily-nav-key="contact">关于我们</a></nav></div><div id="qilyCnTranslateV3" class="qily-cn-translate" translate="no" role="group" aria-label="网页翻译"><span class="qily-cn-translate__mark" aria-hidden="true">🌐</span><select class="qily-cn-translate__select" aria-label="选择网站语言"><option value="zh-CN">中文简体</option><option value="zh-TW">中文繁体</option><option value="en">English</option><option value="__more__">其他</option></select><span class="qily-cn-translate__provider" role="status" aria-live="polite"></span></div></div></header><main id="main" data-cn-source-content="qilylean/daily/2026-12-25.html" data-qily-knowledge-brief="manufacturing-operations-20261225" data-cn-source-body-class="module-page qily-pro-v24 qily-knowledge-brief-page qily-value-brief daily-single-page" data-cn-source-from-body="false" data-cn-source-scrollbar-gutter="auto" data-cn-source-body-data-qily-vi-shell="v4-formal" data-cn-source-body-data-qily-daily-layout="rich"><section class="knowledge-brief-top-nav"><div class="module-inner"><nav class="brief-adjacent top" aria-label="简报翻页"><a href="/briefs/archive/2026-12-16/" data-qily-interaction="route" class="qily-route-action">← 上一期</a><a class="directory qily-route-action" href="/briefs/" data-qily-interaction="route">返回精选简报目录</a><span>已是最新一期</span></nav></div></section><section class="module-hero knowledge-brief-hero" aria-labelledby="briefTitle" data-qily-vi-v4-surface="secondary-content"><div class="module-inner"><span class="module-eyebrow">CURATED ENGINEERING BRIEF</span><h1 id="briefTitle">2027｜生产系统设计与制造运营攻坚</h1><p class="module-lead">让排产可兑现、交付可预测、库存可周转、浪费可压缩</p><p class="lean-brief-date"><time datetime="2026-12-25">2026-12-25</time>｜2026年第52周 · 本周精选 · 企业经营管理</p> <p><a id="qilyLectureCta" href="#qily-lecture"><svg class="qily-lecture-icon" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 13v-1a9 9 0 0 1 18 0v1"></path><rect x="3" y="12" width="4" height="8" rx="2"></rect><rect x="17" y="12" width="4" height="8" rx="2"></rect></svg>语音讲课 · 全文二十段，约 25 分钟</a></p></div></section><nav id="qily-w52-toc" aria-label="本期目录" class="lean-brief-toc module-inner" style="display:grid!important;grid-template-columns:var(--w52-toc-cols,repeat(4,minmax(0,1fr)))!important;gap:10px!important;align-items:stretch!important"><a href="#s0" style="width:100%!important;max-width:none!important;min-width:0!important;margin:0!important">前言</a><a href="#s1" style="width:100%!important;max-width:none!important;min-width:0!important;margin:0!important">01｜PMC排产</a><a href="#s2" style="width:100%!important;max-width:none!important;min-width:0!important;margin:0!important">02｜交付达成</a><a href="#s3" style="width:100%!important;max-width:none!important;min-width:0!important;margin:0!important">03｜库存周转</a><a href="#s4" style="width:100%!important;max-width:none!important;min-width:0!important;margin:0!important">04｜库存浪费</a><a href="#s5" style="width:100%!important;max-width:none!important;min-width:0!important;margin:0!important">05｜现场在制</a><a href="#s6" style="width:100%!important;max-width:none!important;min-width:0!important;margin:0!important">06｜MES协同</a><a href="#s7" style="width:100%!important;max-width:none!important;min-width:0!important;margin:0!important">07｜年度路线</a></nav><article class="post knowledge-brief-article" data-brief-summary="以生产系统设计为主线，贯通PMC有限产能排产、交付达成、库存周转与现场在制品压缩，并以MES协同和2027季度攻坚路线验证经营实绩。" data-brief-theme="企业经营管理" data-brief-title="2027｜生产系统设计与制造运营攻坚" id="qily-w52-article"><section class="module-section knowledge-brief-section w52-section" id="s0"><div class="module-inner lean-brief-copy"><div class="module-heading"><span class="w52-kicker">导言</span><h2>从局部改善转向系统经营</h2></div><figure class="w52-figure"><div class="w52-canvas"><h3>年度攻坚主图｜一套系统、四项攻坚</h3><div class="w52-cards w52-four w52-flow"><div class="w52-tile"><b>01</b><strong>PMC<span class="w52-keep">排产</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">需求与</span><span class="w52-phrase">物料匹配</span></span><span class="w52-copyline"><span class="w52-phrase">有限产能</span><span class="w52-phrase">负荷</span></span></span></div><div class="w52-tile"><b>02</b><strong>交<span class="w52-keep">付达成</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">计划与实际</span><span class="w52-phrase">对照</span></span><span class="w52-copyline"><span class="w52-phrase">周期与</span><span class="w52-phrase">准时率</span></span></span></div><div class="w52-tile"><b>03</b><strong>库<span class="w52-keep">存周转</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">原料·</span><span class="w52-phrase">在制·</span><span class="w52-phrase">成品</span></span><span class="w52-copyline"><span class="w52-phrase">资金占用</span><span class="w52-phrase">与周转</span></span></span></div><div class="w52-tile"><b>04</b><strong>浪<span class="w52-keep">费压缩</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">预防</span><span class="w52-phrase">过量生产</span></span><span class="w52-copyline"><span class="w52-phrase">处置</span><span class="w52-phrase">呆滞与异常</span></span></span></div></div><div class="w52-feedback">以客户交付与财务事实校验</div></div></figure><p class="w52-lead"><span class="w52-keep">2027年</span>制造运营的重点，应从单一工序效率、单项改善项目，转向生产系统的整体设计：以订单需求为起点，以客户交付为终点，以资金占用<span class="w52-keep">为约束。</span></p><div class="checklist brief-terminology-audit" data-daily-terminology-audit="2026-12-25" style="text-wrap:pretty;overflow-wrap:break-word"><strong>本期术语：</strong><span style="display:block;margin:5px 0"><b>计划与排程：</b><a href="/archive/knowledge/terminology/?opl=PMC" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">PMC</span>｜<span style="text-wrap:balance;overflow-wrap:normal">生产与物料控制</span></a>、<a href="/archive/knowledge/terminology/?opl=BOM" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">BOM</span>｜<span style="text-wrap:balance;overflow-wrap:normal">物料清单</span></a>、<a href="/archive/knowledge/terminology/?opl=Routing" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Routing</span>｜<span style="text-wrap:balance;overflow-wrap:normal">工艺路线</span></a>、<a href="/archive/knowledge/terminology/?opl=ST" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">ST</span>｜<span style="text-wrap:balance;overflow-wrap:normal">标准工时</span></a>、<a href="/archive/knowledge/terminology/?opl=MO%2FWO" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">MO/WO</span>｜<span style="text-wrap:balance;overflow-wrap:normal">生产订单／工单</span></a>、<a href="/archive/knowledge/terminology/?opl=APS" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">APS</span>｜<span style="text-wrap:balance;overflow-wrap:normal">高级计划与排程</span></a>、<a href="/archive/knowledge/terminology/?opl=Finite%20Capacity%20Scheduling" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Finite Capacity Scheduling</span>｜<span style="text-wrap:balance;overflow-wrap:normal">有限产能排程</span></a>、<a href="/archive/knowledge/terminology/?opl=Frozen%20Schedule" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Frozen Schedule</span>｜<span style="text-wrap:balance;overflow-wrap:normal">冻结生产计划</span></a>、<a href="/archive/knowledge/terminology/?opl=Material%20Readiness%20Rate" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Material Readiness Rate</span>｜<span style="text-wrap:balance;overflow-wrap:normal">物料齐套率</span></a>、<a href="/archive/knowledge/terminology/?opl=BASELINE" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">BASELINE</span>｜<span style="text-wrap:balance;overflow-wrap:normal">基线／基线数据</span></a></span><span style="display:block;margin:5px 0"><b>交付与周期：</b><a href="/archive/knowledge/terminology/?opl=Plan%20Attainment" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Plan Attainment</span>｜<span style="text-wrap:balance;overflow-wrap:normal">生产计划达成率</span></a>、<a href="/archive/knowledge/terminology/?opl=LT" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">LT</span>｜<span style="text-wrap:balance;overflow-wrap:normal">前置时间／交付周期</span></a>、<a href="/archive/knowledge/terminology/?opl=OTD" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">OTD</span>｜<span style="text-wrap:balance;overflow-wrap:normal">准时交付率</span></a>、<a href="/archive/knowledge/terminology/?opl=OTIF" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">OTIF</span>｜<span style="text-wrap:balance;overflow-wrap:normal">按时足量交付率</span></a>、<a href="/archive/knowledge/terminology/?opl=P50%2FP90" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">P50/P90</span>｜<span style="text-wrap:balance;overflow-wrap:normal">第50／90百分位数</span></a>、<a href="/archive/knowledge/terminology/?opl=Pareto" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Pareto</span>｜<span style="text-wrap:balance;overflow-wrap:normal">柏拉图／二八分析</span></a></span><span style="display:block;margin:5px 0"><b>库存与现场流动：</b><a href="/archive/knowledge/terminology/?opl=Inventory%20Turnover" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Inventory Turnover</span>｜<span style="text-wrap:balance;overflow-wrap:normal">库存周转率</span></a>、<a href="/archive/knowledge/terminology/?opl=Inventory%20Aging" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Inventory Aging</span>｜<span style="text-wrap:balance;overflow-wrap:normal">库存库龄</span></a>、<a href="/archive/knowledge/terminology/?opl=E%26O%20Inventory" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">E&amp;O Inventory</span>｜<span style="text-wrap:balance;overflow-wrap:normal">过量与呆滞库存</span></a>、<a href="/archive/knowledge/terminology/?opl=Safety%20Stock" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Safety Stock</span>｜<span style="text-wrap:balance;overflow-wrap:normal">安全库存</span></a>、<a href="/archive/knowledge/terminology/?opl=WIP" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">WIP</span>｜<span style="text-wrap:balance;overflow-wrap:normal">在制品</span></a>、<a href="/archive/knowledge/terminology/?opl=WIP%20Limit" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">WIP Limit</span>｜<span style="text-wrap:balance;overflow-wrap:normal">在制品上限</span></a>、<a href="/archive/knowledge/terminology/?opl=Little%27s%20Law" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Little&#x27;s Law</span>｜<span style="text-wrap:balance;overflow-wrap:normal">利特尔定律</span></a>、<a href="/archive/knowledge/terminology/?opl=One-piece%20Flow" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">One-piece Flow</span>｜<span style="text-wrap:balance;overflow-wrap:normal">单件流</span></a>、<a href="/archive/knowledge/terminology/?opl=VSM" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">VSM</span>｜<span style="text-wrap:balance;overflow-wrap:normal">价值流图析</span></a>、<a href="/archive/knowledge/terminology/?opl=TT" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">TT</span>｜<span style="text-wrap:balance;overflow-wrap:normal">客户需求节拍</span></a>、<a href="/archive/knowledge/terminology/?opl=Line%20Balancing" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Line Balancing</span>｜<span style="text-wrap:balance;overflow-wrap:normal">生产线平衡</span></a>、<a href="/archive/knowledge/terminology/?opl=Standard%20Work" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Standard Work</span>｜<span style="text-wrap:balance;overflow-wrap:normal">标准作业</span></a>、<a href="/archive/knowledge/terminology/?opl=SMED" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">SMED</span>｜<span style="text-wrap:balance;overflow-wrap:normal">快速换型／快速换模</span></a>、<a href="/archive/knowledge/terminology/?opl=FIFO" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">FIFO</span>｜<span style="text-wrap:balance;overflow-wrap:normal">先进先出</span></a>、<a href="/archive/knowledge/terminology/?opl=Pull%20System" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Pull System</span>｜<span style="text-wrap:balance;overflow-wrap:normal">拉动式生产</span></a>、<a href="/archive/knowledge/terminology/?opl=FPY" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">FPY</span>｜<span style="text-wrap:balance;overflow-wrap:normal">一次通过率／直通率</span></a>、<a href="/archive/knowledge/terminology/?opl=Bottleneck" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Bottleneck</span>｜<span style="text-wrap:balance;overflow-wrap:normal">瓶颈工序</span></a></span><span style="display:block;margin:5px 0"><b>系统与验证：</b><a href="/archive/knowledge/terminology/?opl=ERP" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">ERP</span>｜<span style="text-wrap:balance;overflow-wrap:normal">企业资源计划</span></a>、<a href="/archive/knowledge/terminology/?opl=MES" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">MES</span>｜<span style="text-wrap:balance;overflow-wrap:normal">制造执行系统</span></a>、<a href="/archive/knowledge/terminology/?opl=WMS" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">WMS</span>｜<span style="text-wrap:balance;overflow-wrap:normal">仓储管理系统</span></a>、<a href="/archive/knowledge/terminology/?opl=QMS" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">QMS</span>｜<span style="text-wrap:balance;overflow-wrap:normal">质量管理系统</span></a>、<a href="/archive/knowledge/terminology/?opl=ISA-95" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">ISA-95</span>｜<span style="text-wrap:balance;overflow-wrap:normal">企业与控制系统集成框架</span></a>、<a href="/archive/knowledge/terminology/?opl=Pilot" data-qily-interaction="route" class="qily-route-action" style="text-wrap:balance;overflow-wrap:normal"><span style="white-space:nowrap">Pilot</span>｜<span style="text-wrap:balance;overflow-wrap:normal">试运行／试点项目</span></a></span>点击进入中文诠释与单点培训课件。</div><p>PMC排产不是简单编制计划表，而是联通订单、物料、工程标准、设备产能、现场执行及仓储物流。交付与库存必须在同一事实体系中考核：不能靠堆库存换交付，也不能因盲目压库存造成停线<span class="w52-keep">与缺交。</span></p><p>四项攻坚彼此牵引：可执行的计划减少无效投产，稳定的流动缩短周期；库存周转反映资金使用效率，异常库存治理使改善得以持续。特别是现场非单件流造成的过量在制品，应列为优先调查和整改对象。未来MES与ERP、PMC及相关系统的协同，为四项经营攻坚提供可信的数字<span class="w52-keep">化底座。</span></p><aside class="w52-checkpoint"><strong>关键交付物 / 验收依据</strong><div><span>客户价值</span><span>经营指标</span><span>工程约束</span><span>财务验证</span></div></aside><p class="w52-pull">经营目标：在质量、安全及交付承诺不降级的前提下，提高生产系统的流动性与资<span class="w52-keep">本效率。</span></p></div></section><section class="module-section knowledge-brief-section w52-section" id="s1"><div class="module-inner lean-brief-copy"><div class="module-heading"><span class="w52-kicker">01｜PMC排产</span><h2>以有限产能设计可执行的生产计划</h2></div><figure class="w52-figure"><div class="w52-canvas"><h3>生产系统设计｜需求到反馈的闭环</h3><div class="w52-cards w52-four w52-flow"><div class="w52-tile"><b>输入</b><strong>订单<span class="w52-keep">与承诺</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">订单行、</span><span class="w52-phrase">数量、</span><span class="w52-phrase">交期</span></span><span class="w52-copyline"><span class="w52-phrase">变更记录</span></span></span></div><div class="w52-tile"><b>约束</b><strong>物料<span class="w52-keep">与产能</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">BOM、</span><span class="w52-phrase">工艺路线</span></span><span class="w52-copyline"><span class="w52-phrase">标工、</span><span class="w52-phrase">齐套</span></span><span class="w52-copyline"><span class="w52-phrase">设备、</span><span class="w52-phrase">人力</span></span></span></div><div class="w52-tile"><b>排程</b><strong>有限产<span class="w52-keep">能计划</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">瓶颈负荷、</span><span class="w52-phrase">批量、</span><span class="w52-phrase">换型</span></span><span class="w52-copyline"><span class="w52-phrase">冻结区与</span><span class="w52-phrase">例外审批</span></span></span></div><div class="w52-tile"><b>反馈</b><strong>现<span class="w52-keep">场实际</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">实际开工、</span><span class="w52-phrase">完工、</span><span class="w52-phrase">良品</span></span><span class="w52-copyline"><span class="w52-phrase">缺料、</span><span class="w52-phrase">停机与纠偏</span></span></span></div></div><div class="w52-feedback">需求 → 计划 → 执行 → 实绩 → 再计划 ↺</div></div></figure><p class="w52-lead">建立销售需求、PMC计划、物控采购、工程、生产、品质、仓库之间的统一数据链。先确认BOM、工艺路线、标准工时、可用班次、换型时间与物料齐套率，再按瓶颈资源进行滚动有限产能排程。未经验证的标准工时不能按零工时参<span class="w52-keep">与排产。</span></p><p>按产品族及客户交期设定优先级、批量、在制上限与投产规则；近期计划设冻结窗口，紧急插单须评估对原订单、物料和瓶颈产能的影响，经授权调整并留痕。远期计划滚动更新，但不得通过改计划掩<span class="w52-keep">盖失约。</span></p><p>日计划以工单/批次及承诺完工时间为基础。负荷工时＝Σ（计划数量×单位标准工时＋对应换型工时）；可用工时按实际班次、计划停机与有效资源能力核定，避免重复扣减。同一瓶颈的负荷与产能必须使用一致计<span class="w52-keep">量口径。</span></p><aside class="w52-checkpoint"><strong>关键交付物 / 验收依据</strong><div><span>产能负荷表</span><span>齐套清单</span><span>冻结计划</span><span>异常台账</span></div></aside><p class="w52-pull">验收：排程有真实产能与物料依据，计划变化可追溯，现场能按同一计<span class="w52-keep">划执行。</span></p></div></section><section class="module-section knowledge-brief-section w52-section" id="s2"><div class="module-inner lean-brief-copy"><div class="module-heading"><span class="w52-kicker">02｜交付达成</span><h2>让实际生产交付周期与准时达成率可验证</h2></div><figure class="w52-figure"><div class="w52-canvas"><h3>订单交付时间轴｜计划与实际双轨</h3><div class="w52-cards w52-four w52-flow"><div class="w52-tile"><b>01</b><strong>承<span class="w52-keep">诺基线</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">原始</span><span class="w52-phrase">客户承诺</span></span><span class="w52-copyline"><span class="w52-phrase">内部冻结</span><span class="w52-phrase">完工日</span></span></span></div><div class="w52-tile"><b>02</b><strong>生<span class="w52-keep">产释放</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">齐套合格、</span><span class="w52-phrase">工单下达</span></span><span class="w52-copyline"><span class="w52-phrase">记录实际</span><span class="w52-phrase">释放时间</span></span></span></div><div class="w52-tile"><b>03</b><strong>合<span class="w52-keep">格完工</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">记录</span><span class="w52-phrase">应完工量及</span></span><span class="w52-copyline"><span class="w52-phrase">实际合格</span><span class="w52-phrase">交库时间</span></span></span></div><div class="w52-tile"><b>04</b><strong>客<span class="w52-keep">户交付</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">确认约定</span><span class="w52-phrase">交付事件</span></span><span class="w52-copyline"><span class="w52-phrase">数量及</span><span class="w52-phrase">日期证据</span></span></span></div></div><div class="w52-feedback">以客户交付与财务事实校验</div></div></figure><p class="w52-lead">内部计划准时达成率＝当期应完工工单中按冻结计划日期足量合格完工的工单数÷当期应完工工单数×<span class="w52-keep">100%</span>。到期未完工纳入分母，跨期逾期单保留历史逾期记录；取消或变更须按审批口径单列。不得只统计已完<span class="w52-keep">工工单。</span></p><p>生产实际交付周期＝工单实际释放至足量合格交库的实际历时；统一自然日或工时口径，按产品族跟踪中位数（P50）与P90，另列尚未完工的超期工单。客户订单交付周期则从订单接受到约定交付事件，两者不<span class="w52-keep">得混用。</span></p><p>客户准时足量交付率（OTIF）＝当期应交订单行中按原承诺日期及数量足量完成约定交付的订单行数÷当期应交订单行数×<span class="w52-keep">100%</span>。提前交付需符合客户约定；经双方批准的修改日可另列分析，原承诺表现仍保留。按缺料、换型、故障、质量、计划变更等归因，避免将所有延期归<span class="w52-keep">责生产。</span></p><aside class="w52-checkpoint"><strong>关键交付物 / 验收依据</strong><div><span>冻结基线</span><span>实际时间戳</span><span>未完工清单</span><span>延期帕累托</span></div></aside><p class="w52-pull">验收：按时率提升、实际周期缩短且超期尾部风险下降，而非简单修<span class="w52-keep">改交期。</span></p></div></section><section class="module-section knowledge-brief-section w52-section" id="s3"><div class="module-inner lean-brief-copy"><div class="module-heading"><span class="w52-kicker">03｜库存周转</span><h2>用周转与库存天数衡量资本效率</h2></div><figure class="w52-figure"><div class="w52-canvas"><h3>库存结构｜从物料到客户</h3><div class="w52-cards w52-four w52-flow"><div class="w52-tile"><b>RM</b><strong><span class="w52-keep">原材料</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">供货周期、</span><span class="w52-phrase">齐套与</span></span><span class="w52-copyline"><span class="w52-phrase">安全库存</span></span></span></div><div class="w52-tile"><b>WIP</b><strong><span class="w52-keep">在制品</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">工序等待、</span><span class="w52-phrase">队列与</span></span><span class="w52-copyline"><span class="w52-phrase">瓶颈缓冲</span></span></span></div><div class="w52-tile"><b>FG</b><strong><span class="w52-keep">成品</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">订单消耗、</span><span class="w52-phrase">交付节奏</span></span><span class="w52-copyline"><span class="w52-phrase">及滞销风险</span></span></span></div><div class="w52-tile"><b>FIN</b><strong>财<span class="w52-keep">务复核</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">同一计价口径</span></span><span class="w52-copyline"><span class="w52-phrase">统一期间</span><span class="w52-phrase">与平均余额</span></span></span></div></div><div class="w52-feedback">以客户交付与财务事实校验</div></div></figure><p class="w52-lead">库存周转率（期内次数）＝同期销售成本÷同期平均存货账面价值。平均存货建议以同口径月末余额求平均，波动大时用周/日均；只有期初与期末数据时，可作近似并说明。库存周转天数＝统计期间天数÷同期周转次数；季度与年度必须区分，不把季周转次数直接当年周<span class="w52-keep">转次数。</span></p><p>按原材料、在制品、成品分别做金额、数量、库龄与结构分析；分项天数可按统一成本基础分析，不宜把不同阶段的消耗口径所得周转率简单相加。原料关注采购补货与供应风险，WIP关注节拍及流动，成品关注订单兑现与销<span class="w52-keep">售需求。</span></p><p>教学示例：按同一年度口径，销售成本均为<span class="w52-keep">1,200万元</span>，平均存货由<span class="w52-keep">300万元</span>降至<span class="w52-keep">240万元</span>，则周转由<span class="w52-keep">4次</span>升至<span class="w52-keep">5次</span>，<span class="w52-keep">365天</span>口径由<span class="w52-keep">91.25天</span>降至<span class="w52-keep">73天</span>。平均占用减少<span class="w52-keep">60万元</span>并不等于利润增加<span class="w52-keep">60万元</span>，也不自动代表已经回<span class="w52-keep">收现金。</span></p><aside class="w52-checkpoint"><strong>关键交付物 / 验收依据</strong><div><span>同口径成本</span><span>月均余额</span><span>库龄结构</span><span>准交率联查</span></div></aside><p class="w52-pull">验收：以同口径财务数据确认周转改善，同时客户交付、质量及关键物料保障<span class="w52-keep">不退化。</span></p></div></section><section class="module-section knowledge-brief-section w52-section" id="s4"><div class="module-inner lean-brief-copy"><div class="module-heading"><span class="w52-kicker">04｜库存浪费</span><h2>从源头压缩不创造客户价值的库存</h2></div><figure class="w52-figure"><div class="w52-canvas"><h3>库存浪费治理｜识别、处置、预防</h3><div class="w52-cards w52-four w52-flow"><div class="w52-tile"><b>A</b><strong>过<span class="w52-keep">量库存</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">超过经核定</span><span class="w52-phrase">的需求</span></span><span class="w52-copyline"><span class="w52-phrase">与合理缓冲</span></span></span></div><div class="w52-tile"><b>B</b><strong>呆<span class="w52-keep">滞库存</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">长期无</span><span class="w52-phrase">有效需求</span></span><span class="w52-copyline"><span class="w52-phrase">按产品族</span><span class="w52-phrase">库龄判定</span></span></span></div><div class="w52-tile"><b>C</b><strong>异<span class="w52-keep">常库存</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">不良、</span><span class="w52-phrase">冻结、</span><span class="w52-phrase">返工</span></span><span class="w52-copyline"><span class="w52-phrase">待判定与</span><span class="w52-phrase">过期风险</span></span></span></div><div class="w52-tile"><b>D</b><strong>过<span class="w52-keep">量在制</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">无效投产、</span><span class="w52-phrase">工序堆积</span></span><span class="w52-copyline"><span class="w52-phrase">等待与</span><span class="w52-phrase">批量过大</span></span></span></div></div><div class="w52-feedback">以客户交付与财务事实校验</div></div></figure><p class="w52-lead">先进行库存账实核对，再按物料状态、库龄、需求覆盖、保质期、可替代性及采购约束分类。安全库存、瓶颈保护缓冲及法规要求库存不是当然浪费；需结合需求波动与供应服务能力重<span class="w52-keep">新核定。</span></p><p>治理分两条线：存量由跨部门评审复用、替代、退货、合法处置及减值；增量由齐套投产、批量优化、SMED快速换型、按消耗补货、在制上限、工程变更停购等措施预防。减量不得以拖延确认、转移库位或隐瞒不<span class="w52-keep">良实现。</span></p><p>异常库存金额压缩率＝（可比基准异常库存金额－期末可比异常库存金额）÷可比基准异常库存金额×<span class="w52-keep">100%</span>。在同一分类标准、价格和范围下，同时记录新增、实际消耗、退货、处置、减值及转入转出；单独汇总处置损失和实际资金影响，不把报废或账面减值当现<span class="w52-keep">金收益。</span></p><aside class="w52-checkpoint"><strong>关键交付物 / 验收依据</strong><div><span>异常库存清单</span><span>处置评审</span><span>增量防控</span><span>财务净影响</span></div></aside><p class="w52-pull">验收：异常库存净压缩，新增受控，库存准确率、缺料率与交付表现同<span class="w52-keep">步受审。</span></p></div></section><section class="module-section knowledge-brief-section w52-section" id="s5"><div class="module-inner lean-brief-copy"><div class="module-heading"><span class="w52-kicker">05｜现场在制</span><h2>从批量搬运与等待转向受控连续流</h2></div><figure class="w52-figure"><div class="w52-canvas"><h3>现场库存攻坚｜批量推式与单件流对照</h3><div class="w52-cards w52-four w52-flow"><div class="w52-tile"><b>现状A</b><strong>批<span class="w52-keep">量推式</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">大批量</span><span class="w52-phrase">提前投产</span></span><span class="w52-copyline"><span class="w52-phrase">上游追</span><span class="w52-phrase">局部产量</span></span></span></div><div class="w52-tile"><b>现状B</b><strong>工<span class="w52-keep">序积压</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">等待、</span><span class="w52-phrase">搬运、</span><span class="w52-phrase">盘点</span></span><span class="w52-copyline"><span class="w52-phrase">占用场地</span><span class="w52-phrase">与资金</span></span></span></div><div class="w52-tile"><b>目标A</b><strong>单件<span class="w52-keep">连续流</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">按节拍</span><span class="w52-phrase">平衡工序</span></span><span class="w52-copyline"><span class="w52-phrase">及时发现</span><span class="w52-phrase">异常</span></span></span></div><div class="w52-tile"><b>目标B</b><strong>受控<span class="w52-keep">小批流</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">FIFO、</span><span class="w52-phrase">在制上限</span></span><span class="w52-copyline"><span class="w52-phrase">瓶颈缓冲、</span><span class="w52-phrase">拉动</span></span></span></div></div><div class="w52-feedback">受控投产 → 在制下降 → 流动提速 → 实绩验证</div></div></figure><p class="w52-lead">现场在制品是已经投入却尚未交付的经营资源。非单件流、批量推式生产、工序能力不均衡与无效投产容易形成排队、待转序及线边积压，扩大资金、场地和搬运占用，并延迟质量问题暴露。不能只做搬运或清场，必须通过价值流图（VSM）量化各工序间在制量、等待时间、库龄与账面价值，分清必要缓冲和超<span class="w52-keep">额积压。</span></p><p>优先选择工艺相近、需求相对稳定的产品族，依据客户需求节拍、实测工序周期、品质能力及换型时间实施产线平衡、单件流单元、标准作业和SMED。对注塑、冲压、热处理等受工艺批量或换型约束的场景，不硬性追求全工序零库存；采用最小可行转运批量、FIFO先进先出、超市拉动、在制上限与经验证的瓶颈缓冲，达到限额按规则停止释放<span class="w52-keep">新工单。</span></p><p>教学示例：按同一流程边界、稳定期间长期平均值，Little定律为平均在制量＝平均吞吐率×平均流动时间。若平均产出均为<span class="w52-keep">200件/日</span>，在制量由<span class="w52-keep">1,000件</span>降至<span class="w52-keep">400件</span>，则平均流动时间由<span class="w52-keep">5日</span>降至<span class="w52-keep">2日</span>，在制量下降<span class="w52-keep">60%</span>。如可比的平均单位在制品账面成本均为<span class="w52-keep">20元</span>，平均资金占用由<span class="w52-keep">2万元</span>降至<span class="w52-keep">0.8万元</span>，减少<span class="w52-keep">1.2万元</span>；这不是已回收现金或新增利润。实际以分工序价值、财务复核及准交率、产出和一次合格率验证，不向其他库位转<span class="w52-keep">移积压。</span></p><aside class="w52-checkpoint"><strong>关键交付物 / 验收依据</strong><div><span>工序在制量</span><span>WIP金额/库龄</span><span>流动时间</span><span>产出与准交率</span></div></aside><p class="w52-pull">攻坚原则：降低无效在制，不降低必要缓冲、良品产出和客户交付能力。先验证单件流试点，再按产品<span class="w52-keep">族复制。</span></p></div></section><section class="module-section knowledge-brief-section w52-section" id="s6"><div class="module-inner lean-brief-copy"><div class="module-heading"><span class="w52-kicker">06｜MES协同</span><h2>用MES连接计划、现场与经营数据</h2></div><figure class="w52-figure"><div class="w52-canvas"><h3>数字化协同｜计划下达、实绩回传、异常闭环</h3><div class="w52-cards w52-four w52-flow"><div class="w52-tile"><b>ERP</b><strong>业务与<span class="w52-keep">主数据</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">订单、</span><span class="w52-phrase">BOM、</span><span class="w52-phrase">工单</span></span><span class="w52-copyline"><span class="w52-phrase">库存、</span><span class="w52-phrase">财务账务</span></span></span></div><div class="w52-tile"><b>PMC</b><strong>可执<span class="w52-keep">行计划</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">计划版本、</span><span class="w52-phrase">交期</span></span><span class="w52-copyline"><span class="w52-phrase">产能与</span><span class="w52-phrase">物料约束</span></span></span></div><div class="w52-tile"><b>MES</b><strong>制<span class="w52-keep">造执行</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">工序、</span><span class="w52-phrase">开完工</span></span><span class="w52-copyline"><span class="w52-phrase">良品、</span><span class="w52-phrase">不良、</span><span class="w52-phrase">停机</span></span></span></div><div class="w52-tile"><b>联动</b><strong>仓储<span class="w52-keep">与品质</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">领退料、</span><span class="w52-phrase">入库</span></span><span class="w52-copyline"><span class="w52-phrase">检验、</span><span class="w52-phrase">放行、</span><span class="w52-phrase">追溯</span></span></span></div></div><div class="w52-feedback">计划下达 → 现场执行 → 实绩回传 → 经营复盘</div></div></figure><p class="w52-lead">在未来MES建设中，建议参考ISA-95企业与控制系统集成框架，先定义计划权、执行权、数据归属及接口边界。ERP管理订单、物料与财务主账；PMC负责审核及发布可执行计划，可与APS（高级计划与排程）配合；MES承接工单和工序执行，采集现场实际。仓储、质量由既有模块或WMS、QMS系统协同，具体架构按企业现<span class="w52-keep">状选定。</span></p><p>建立统一物料、工单、工序、版本与批次标识。下达订单、冻结计划、BOM、工艺路线和标准工时；MES回传开完工时间、良品、报废、返工、停机及在制状态，仓储确认领退料与合格入库。财务库存以批准过账为准，明确唯一过账来源，避免MES与ERP重复扣账；实际数据用于PMC重排、交付预警及库<span class="w52-keep">存分析。</span></p><p>先试点再推广：逐项验证工单下达、变更与撤销、数量守恒、质量状态、时间戳与库存账实一致；接口须具备唯一业务键、重复报文防护、失败重试、对账与异常告警。断网或系统异常要有受控补录和恢复流程。MES上线不是改善验收，仍以交付、周转及库存浪费的真实结<span class="w52-keep">果衡量。</span></p><aside class="w52-checkpoint"><strong>关键交付物 / 验收依据</strong><div><span>接口与权限</span><span>数据字典</span><span>对账与追溯</span><span>业务场景验收</span></div></aside><p class="w52-pull">验收：一份计划、一套工单标识、一条可追溯实绩链；系统协同服务生产运营，而非让现场重<span class="w52-keep">复录入。</span></p></div></section><section class="module-section knowledge-brief-section w52-section" id="s7"><div class="module-inner lean-brief-copy"><div class="module-heading"><span class="w52-kicker">07｜年度路线</span><h2>2027攻坚计划与经营层验收</h2></div><figure class="w52-figure"><div class="w52-canvas"><h3>季度路线图｜基线、试点、复制、固化</h3><div class="w52-cards w52-four w52-flow"><div class="w52-tile"><b>Q1</b><strong>基线<span class="w52-keep">与设计</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">现场WIP</span><span class="w52-phrase">基线</span></span><span class="w52-copyline"><span class="w52-phrase">明确</span><span class="w52-phrase">MES接口</span></span></span></div><div class="w52-tile"><b>Q2</b><strong>验证<span class="w52-keep">与试点</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">单件流试点</span></span><span class="w52-copyline"><span class="w52-phrase">MES接口</span><span class="w52-phrase">验证</span></span></span></div><div class="w52-tile"><b>Q3</b><strong>复制<span class="w52-keep">与扩展</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">按验证标准</span><span class="w52-phrase">扩线</span></span><span class="w52-copyline"><span class="w52-phrase">系统协同</span><span class="w52-phrase">复制</span></span></span></div><div class="w52-tile"><b>Q4</b><strong>验收<span class="w52-keep">与固化</span></strong><span class="w52-tile-copy"><span class="w52-copyline"><span class="w52-phrase">年度结果复审</span></span><span class="w52-copyline"><span class="w52-phrase">系统与</span><span class="w52-phrase">标准固化</span></span></span></div></div><div class="w52-feedback">以客户交付与财务事实校验</div></div></figure><p class="w52-lead">Q1完成主数据治理、现场分工序WIP数量及金额盘点，建立可比基线，明确MES接口、系统权责及验收场景。经营层批准四项目标、试点边界、资源与退出条件，不预设改<span class="w52-keep">善比例。</span></p><p>Q2以代表产品族验证单件流或受控小批流、有限产能排程和库存交付联动，并按MES建设进度开展接口试点；Q3仅在业务绩效、数据一致性、质量及服务验收后扩展；Q4复核财务影响、系统实绩、岗位职责与异<span class="w52-keep">常机制。</span></p><p>治理节奏：PMC每日核计划与异常，制造、工程每周复盘瓶颈，物控及仓库每周核积压，IT与业务共同复核接口，财务每月核库存与资金占用；经营层每月协调资源，董事会季度审核绩效<span class="w52-keep">与风险。</span></p><aside class="w52-checkpoint"><strong>关键交付物 / 验收依据</strong><div><span>数据基线</span><span>试点证据</span><span>责任分工</span><span>决策/验收</span></div></aside><p class="w52-pull">IE精髓：永远有更好的方法。生产系统的价值，最终要由交付、资金周转及持续经营能力共<span class="w52-keep">同证明。</span></p></div></section><section class="module-section knowledge-brief-section w52-section"><div class="module-inner lean-brief-copy"><div class="module-heading"><h2>参考依据与说明</h2></div><ol class="w52-refs"><li><a href="https://global.toyota/en/company/vision-and-philosophy/production-system/" target="_blank" rel="noopener noreferrer">丰田汽车｜Toyota Production System</a></li><li><a href="https://scor.ascm.org/performance" target="_blank" rel="noopener noreferrer">ASCM｜SCOR Digital Standard：Performance</a></li><li><a href="https://scor.ascm.org/performance/reliability/RL.1.1" target="_blank" rel="noopener noreferrer">ASCM｜SCOR：Perfect Order Fulfillment（RL.1.1）</a></li><li><a href="https://www.nist.gov/mep/value-stream-mapping" target="_blank" rel="noopener noreferrer">美国NIST MEP｜Value Stream Mapping</a></li><li><a href="https://www.isa.org/standards/isa-95-series-of-standards" target="_blank" rel="noopener noreferrer">ISA｜ISA-95企业与控制系统集成</a></li><li><a href="https://news.mit.edu/index.php/2021/unleashing-capacity-heineken-mexico-with-systems-thinking-from-mit-0607" target="_blank" rel="noopener noreferrer">MIT｜Little定律与生产系统流动性</a></li></ol><p class="w52-fine">本简报是通用制造运营攻坚建议，不代表任何企业实际经营数据、既定目标或已实现收益。示例为教学计算，具体目标与统计口径须根据企业基线审批。</p></div></section></article><section id="qily-lecture" class="module-section knowledge-brief-section" aria-labelledby="qilyLectureTitle">
+<div class="module-inner lean-brief-copy"><div class="module-heading"><h2 id="qilyLectureTitle">讲课音频 · 全文重讲版</h2></div>
+<p class="qily-lecture-intro">本篇简报配有全文讲课音频：顺着简报的思路，把关键的地方从头到尾讲清楚，抓重点讲，不照着原文念。全文二十段，约 25 分钟，3 号声音录制，全程中文讲，英文词按英文读、英文字母按字母读。点任意一段可单独收听，播完自动接下一段；用底部播放器可以控制播放、进度、语速和音调。语速调节不改变音调；调音调时播放速度会随之微变。播放时播放器里会同步显示字幕，当前一句在上、下一句在下，点字幕任意一句可跳到该句音频位置并定位原文。播放时原文也会跟着讲课自动滚动到正在讲的那一段，正在讲的那一段会以浅金色底色标出来；点播放器里的“跟随原文”可定位到当前正在讲的原文句子，播放时原文也会跟着讲课自动滚动。语速、音调、音量默认收起来，点“语速 / 音调 / 音量设置”展开。播放器平时固定在页面底部，点播放器右上角的“收起”可以把它收起来，变成右下角一个小按钮，点“展开”随时弹回来。</p>
+<div id="qilyLecChapters"></div>
+<div aria-hidden="true" style="height:200px"></div>
+</div>
+</section>
+
+<div class="player" id="qilyLecPlayer" role="region" aria-label="讲课音频播放器">
+<button class="p-collapse" id="qilyLecCollapseBtn" aria-label="收起播放器">▾ 收起</button>
+<div class="player-inner">
+<div class="p-row">
+<button class="p-btn" id="qilyLecPrevBtn" aria-label="上一段"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
+<button class="p-btn main" id="qilyLecPlayBtn" aria-label="播放或暂停"><svg id="qilyLecPlayIcon" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg><svg id="qilyLecPauseIcon" viewBox="0 0 24 24" style="display:none"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+<button class="p-btn" id="qilyLecNextBtn" aria-label="下一段"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
+<div class="p-now"><div class="k" id="qilyLecNowStep">讲课音频 · 已就绪</div><div class="t" id="qilyLecNowTitle">2027｜生产系统设计与制造运营攻坚 — 全文重讲版</div></div>
+</div>
+<div class="p-seek"><span id="qilyLecCurTime">0:00</span><input type="range" id="qilyLecSeek" min="0" max="100" step="0.1" value="0" aria-label="播放进度" /><span id="qilyLecDurTime">0:00</span></div>
+<div class="p-sub" id="qilyLecSub" role="button" tabindex="0" aria-label="字幕：点一句跳到该句并定位原文"><div class="s-cur" id="qilyLecSubCur">点播放开始，字幕会跟读同步显示。</div><div class="s-next" id="qilyLecSubNext">点字幕可定位到原文段落</div></div>
+<button class="p-follow" id="qilyLecFollowBtn" aria-pressed="true">跟随原文</button>
+<button class="p-toggle" id="qilyLecCtlToggle" aria-expanded="false">语速 / 音调 / 音量设置</button>
+<div class="p-controls" id="qilyLecControls">
+<div class="ctl"><label>语速 <output id="qilyLecSpeedOut">1.00×</output></label><input type="range" id="qilyLecSpeed" min="0.5" max="2" step="0.05" value="1" aria-label="语速" /></div>
+<div class="ctl" style="flex:none"><label>倍速快捷</label><div class="chips" id="qilyLecSpeedChips"><button class="chip" data-speed="0.75">0.75×</button><button class="chip on" data-speed="1">1.0×</button><button class="chip" data-speed="1.25">1.25×</button><button class="chip" data-speed="1.5">1.5×</button><button class="chip" data-speed="2">2.0×</button></div></div>
+<div class="ctl"><label>音调（半音） <output id="qilyLecPitchOut">原调</output></label><input type="range" id="qilyLecPitch" min="-4" max="4" step="0.5" value="0" aria-label="音调" /></div>
+<div class="ctl"><label>音量 <output id="qilyLecVolOut">100%</output></label><input type="range" id="qilyLecVolume" min="0" max="1" step="0.05" value="1" aria-label="音量" /></div>
+<div class="ctl" style="flex:none"><label>&nbsp;</label><button class="chip" id="qilyLecResetBtn">语速 / 音调复位</button></div>
+</div>
+</div>
+</div>
+<div id="qilyLecMini" role="button" tabindex="0" aria-label="展开讲课音频播放器"><button class="m-play" id="qilyLecMiniPlay" aria-label="播放或暂停">▶</button><span class="m-title" id="qilyLecMiniTitle">讲课音频 · 开场</span><span class="m-expand">▴ 展开</span></div>
+<audio id="qilyLecAudio" preload="metadata"></audio>
+<!-- QILY-CN-LECTURE-MODULE:END -->
+<section class="knowledge-brief-top-nav"><div class="module-inner"><nav class="brief-adjacent bottom" aria-label="简报翻页"><a href="/briefs/archive/2026-12-16/" data-qily-interaction="route" class="qily-route-action">← 上一期</a><a class="directory qily-route-action" href="/briefs/" data-qily-interaction="route">返回精选简报目录</a><span>已是最新一期</span></nav></div></section></main><footer class="footer"><div class="footer-inner"><nav id="floatDock" class="footer-actions qily-float-dock qily-page-action-nav" aria-label="精益制造经验分享页面快捷导航" data-qily-footer-contract="top,previous,search,current" data-qily-standalone-dock="v5.8" data-qily-dock-layout="fixed-bottom-footer-navigation"><button type="button" class="qily-float-btn qily-float-top" data-action="top" data-qily-footer-action="top" aria-label="回到顶部" title="回到顶部" data-qily-label-owner="dock-v5.8-footer"><span class="qily-dock-label" aria-hidden="true"><span>回到顶部</span></span></button><button type="button" class="qily-float-btn qily-float-previous" data-action="previous" data-qily-footer-action="previous" aria-label="上一网页" title="上一网页" data-qily-label-owner="dock-v5.8-footer"><span class="qily-dock-label" aria-hidden="true"><span>上一网页</span></span></button><button type="button" class="qily-float-btn qily-float-search" data-action="search" data-qily-footer-action="search" aria-label="本站搜索" title="本站搜索" data-qily-label-owner="dock-v5.8-footer"><span class="qily-dock-label" aria-hidden="true"><span>本站搜索</span></span></button><button type="button" class="qily-float-btn qily-float-current" data-action="current" data-qily-footer-action="current" aria-label="分享当前" title="分享当前" data-qily-label-owner="dock-v5.8-footer"><span class="qily-dock-label" aria-hidden="true"><span>分享当前</span></span></button></nav><span class="footer-cross-site"><a href="https://qilylean.cn/briefs/">中国站入口</a></span></div></footer><script defer src="/assets/cn-translate-baidu-v1.js?v=20261225-nav-top-v3"></script><script defer src="/assets/cn-footer-actions-v1.js?v=20261225-com-axis-v1"></script><script defer src="/assets/cn-nav-rail-v1.js?v=20261224src1"></script><script defer data-cn-native-prefetch="v2" src="/assets/site-native-prefetch-v1.js?v=ea5701e39d92.20261215"></script>
 <script defer data-cn-source-actions="v1" src="/assets/source-content/daily-knowledge-enhancement.js?v=20261216c"></script><script defer data-cn-source-runtime="v1" src="/assets/public-content-interactions.js?v=dual-align-v35"></script>
+<script data-cn-lecture-runtime="v1" data-qily-lecture-version="QL-CN-LECTURE-20261225.1225v1" data-cn-lecture-source="briefs/archive/2026-12-08/">
+var CHAPTERS = [
+        { step:"开场", title:"开场：课题与讲法", src:"/assets/public-media/qilylean/daily/assets/audio/2026-12-25/full01.mp3.b64?v=d6e684813fcb", anchor:"briefTitle",
+          text:"大家好，我是丁启利。今天我们一起学习，课题叫《2027｜生产系统设计与制造运营攻坚》。接下来，我们就顺着这篇简报的思路，把关键的地方从头到尾讲清楚。先说总纲：二零二七年制造运营的重点，要从单一工序的效率、单项改善项目，转向生产系统的整体设计。什么意思呢？过去我们常常盯着某一道工序快不快、某台设备忙不忙，局部看起来很努力，整体却交不出货、压着库存。系统设计换一个起点：以订单需求为起点，以客户交付为终点，以资金占用为约束。目标就一句话，让排产可兑现、交付可预测、库存可周转、浪费可压缩。这一讲我们就围绕四项攻坚展开：P M C排产、交付达成、库存周转，再加上库存浪费的压缩，现场在制和M E S协同是支撑，最后落到年度路线。",
+          deliverable:"" },
+        { step:"先把四项攻坚的关系理顺", title:"先把四项攻坚的关系理顺，它们不是四张互不相干的报表", src:"/assets/public-media/qilylean/daily/assets/audio/2026-12-25/full02.mp3.b64?v=75cefcc73676", anchor:"s0",
+          text:"先把四项攻坚的关系理顺，它们不是四张互不相干的报表，而是互相牵引的一套系统。可执行的计划能减少无效投产，稳定的流动能缩短交付周期；库存周转反映资金使用效率，异常库存治理能让改善持续下去，不至于今年清掉、明年又堆回来。这里有一条硬规矩：交付与库存必须在同一事实体系中考核。不能靠堆库存换交付，表面上准时了，仓库里却压着一大笔钱；也不能盲目压库存，把安全缓冲砍光，结果停线、缺交，客户那边先出问题。特别是现场非单件流造成的过量在制品，要列为优先调查和整改对象。经营目标也要说在前面：在质量、安全和交付承诺不降级的前提下，提高生产系统的流动性与资本效率。客户价值、经营指标、工程约束、财务验证，这四样就是验收的依据。",
+          deliverable:"" },
+        { step:"正式开讲之前", title:"正式开讲之前，先把几个术语的地基打牢，后面听起来就不费劲", src:"/assets/public-media/qilylean/daily/assets/audio/2026-12-25/full03.mp3.b64?v=2d2b34c64745", anchor:"s0",
+          text:"正式开讲之前，先把几个术语的地基打牢，后面听起来就不费劲。P M C是生产与物料控制，管的是计划和物料两条线。B O M是物料清单，告诉我们一个产品由哪些物料组成、各用多少。工艺路线告诉我们产品要经过哪些工序、先后顺序怎么走。S T是标准工时，一件产品在标准状态下应该花多少时间。M O和W O是生产订单，也就是工单，是现场执行的最小指令。A P S是高级计划与排程，有限产能排程的意思是排计划时必须承认设备和人力是有限的，不能假设产能无限。冻结生产计划，是近期计划一旦定下来就不轻易改。物料齐套率，看的是开工需要的物料到底备齐了几成。这些词不是装饰，它们每一个都对应着后面的一道关口。",
+          deliverable:"" },
+        { step:"第一项攻坚", title:"第一项攻坚，P M C排产", src:"/assets/public-media/qilylean/daily/assets/audio/2026-12-25/full04.mp3.b64?v=23696d880b32", anchor:"s1",
+          text:"第一项攻坚，P M C排产。先纠正一个误解：排产不是简单编制一张计划表，而是联通订单、物料、工程标准、设备产能、现场执行和仓储物流的一条链。做法上，先建立销售需求、P M C计划、物控采购、工程、生产、品质、仓库之间的统一数据链，大家看同一份事实说话。排之前先确认五件事：B O M对不对、工艺路线对不对、标准工时准不准、可用班次有多少、换型时间多长，再加上物料齐套率够不够。确认完，再按瓶颈资源做滚动的有限产能排程。瓶颈就是全线最卡脖子的那道工序，整条线的产出由它决定，排产先排它，其他工序跟着它走。还有一条底线：未经验证的标准工时，不能按零工时参与排产。零工时等于假装这道工序不花时间，排出来的计划从第一天就是假的。",
+          deliverable:"" },
+        { step:"排产还要定规则", title:"排产还要定规则", src:"/assets/public-media/qilylean/daily/assets/audio/2026-12-25/full05.mp3.b64?v=129af288802c", anchor:"s1",
+          text:"排产还要定规则。按产品族和客户交期设定优先级、批量、在制上限和投产规则，先生产什么、一次生产多少、现场最多压多少货，都要有章法。近期计划设冻结窗口，冻结区里的计划不轻易动，现场才能安心备料、排人。紧急插单不是不可以，但必须评估它对原订单、物料和瓶颈产能的影响，经授权调整，并且留痕，谁批准的、影响了谁，都要查得到。远期计划可以滚动更新，但不得通过改计划掩盖失约，改来改去，报表好看，信誉难看。日计划以工单、批次和承诺完工时间为基础。负荷怎么算？负荷工时等于计划数量乘以单位标准工时，再加上对应的换型工时，逐项加总。可用工时按实际班次、计划停机和有效资源能力核定，避免重复扣减。同一瓶颈的负荷与产能，必须使用一致的计量口径，一个按小时、一个按班次，没法比。这一节的验收标准是：排程有真实产能与物料依据，计划变化可追溯，现场能按同一计划执行。交付物就是产能负荷表、齐套清单、冻结计划和异常台账。",
+          deliverable:"" },
+        { step:"第二项攻坚", title:"第二项攻坚，交付达成", src:"/assets/public-media/qilylean/daily/assets/audio/2026-12-25/full06.mp3.b64?v=8a05004ebcec", anchor:"s2",
+          text:"第二项攻坚，交付达成。核心是让实际生产交付周期与准时达成率可验证，先讲内部计划准时达成率的口径。它等于当期应完工工单中，按冻结计划日期足量合格完工的工单数，除以当期应完工工单数，再乘以百分之百。这里有三个容易作弊的地方，要逐个堵住。第一，分母是当期应完工的全部工单，到期未完工的也要纳入分母，不能只统计已完工的工单，只算做完的，达成率永远好看。第二，跨期逾期单要保留历史逾期记录，这个月拖到下个月，不能一跨月就清零重来。第三，取消或变更的工单，要按审批口径单列，不能悄悄从分母里拿掉。足量合格四个字也关键：数量不够不算完工，质量不合格也不算完工。把这几个口径守住，达成率才反映真实的管理水平。",
+          deliverable:"" },
+        { step:"再讲两个周期和一个客户指标", title:"再讲两个周期和一个客户指标", src:"/assets/public-media/qilylean/daily/assets/audio/2026-12-25/full07.mp3.b64?v=286f3e72bc7b", anchor:"s2",
+          text:"再讲两个周期和一个客户指标。生产实际交付周期，是工单实际释放到足量合格交库的实际历时，统一用自然日或工时口径，按产品族跟踪中位数P五十和P九十。为什么看P九十？中位数告诉我们一半工单的水平，P九十告诉我们尾部最差的那一成拖到什么程度，客户的投诉往往就来自这个尾部。另外还要单列尚未完工的超期工单，它们还没交库，不能在统计里消失。客户订单交付周期则是从订单接受到约定交付事件，和生产周期不是一回事，两者不得混用。客户准时足量交付率，也就是O T I F，等于当期应交订单行中按原承诺日期及数量足量完成约定交付的订单行数，除以当期应交订单行数。提前交付要符合客户约定，经双方批准的修改日可以另列分析，但原承诺表现仍要保留。延期归因要分清缺料、换型、故障、质量、计划变更，不能把所有延期都归责生产。验收看三件事：按时率提升、实际周期缩短、超期尾部风险下降，而不是简单修改交期。",
+          deliverable:"" },
+        { step:"第三项攻坚", title:"第三项攻坚，库存周转，用周转与库存天数衡量资本效率", src:"/assets/public-media/qilylean/daily/assets/audio/2026-12-25/full08.mp3.b64?v=ba9c5dfdb918", anchor:"s3",
+          text:"第三项攻坚，库存周转，用周转与库存天数衡量资本效率。先把公式讲透。库存周转率，也就是期内的周转次数，等于同期销售成本除以同期平均存货账面价值。注意分子是销售成本，不是销售额，销售额里含利润，拿来算周转会把数字算虚。分母是平均存货，建议以同口径的月末余额求平均；波动大的时候用周均或日均；只有期初和期末数据时可以作近似，但要说明这是近似。库存周转天数等于统计期间天数除以同期周转次数，告诉我们一批库存平均要在仓库里躺多少天。季度与年度必须区分，季度的周转次数不能直接当成年度的周转次数，期间不同，数字不可比。还有一条：原材料、在制品、成品要分别做金额、数量、库龄与结构分析，分项天数按统一成本基础分析，不同阶段消耗口径算出的周转率不宜简单相加，硬加在一起没有经营含义。",
+          deliverable:"" },
+        { step:"下面用一个教学示例把账算给大家看", title:"下面用一个教学示例把账算给大家看，先声明，这是演示数据", src:"/assets/public-media/qilylean/daily/assets/audio/2026-12-25/full09.mp3.b64?v=a4b3f409ed86", anchor:"s3",
+          text:"下面用一个教学示例把账算给大家看，先声明，这是演示数据，不是任何企业的真实经营数据。按同一年度口径，销售成本都是壹仟贰佰万元，平均存货由叁佰万元降至贰佰肆拾万元，那么周转次数就由四次升至五次；按叁佰陆拾伍天口径折算，周转天数由九十一点二五天降至七十三天。平均占用减少了陆拾万元，这里面要提醒两句：占用减少陆拾万元，并不等于利润增加陆拾万元，也不自动代表已经回收了现金。库存降下来，只是少占了资金，现金要等产品卖出去、货款收回来才算数。分项上各有各的关注点：原材料关注采购补货与供应风险，在制品关注节拍及流动，成品关注订单兑现与销售需求。验收时要用同口径财务数据确认周转改善，同时客户交付、质量及关键物料保障不退化。周转上去了、交付垮了，那不叫改善，叫拆东墙补西墙。",
+          deliverable:"" },
+        { step:"第四项攻坚", title:"第四项攻坚，库存浪费，从源头压缩不创造客户价值的库存", src:"/assets/public-media/qilylean/daily/assets/audio/2026-12-25/full10.mp3.b64?v=c58b11e2e88f", anchor:"s4",
+          text:"第四项攻坚，库存浪费，从源头压缩不创造客户价值的库存。先分清四类：过量库存，是超过经核定的需求与合理缓冲的部分；呆滞库存，是长期没有有效需求的存货，按产品族和库龄判定；异常库存，包括不良、冻结、返工、待判定和有过期风险的物料；过量在制，是无效投产、工序堆积、等待与批量过大造成的现场积压。治理的第一步不是急着处置，而是先做库存账实核对，账上写的和仓库里实际有的先对上。再按物料状态、库龄、需求覆盖、保质期、可替代性及采购约束分类。这里要替合理库存说句公道话：安全库存、瓶颈保护缓冲、法规要求库存，不是当然的浪费，要结合需求波动与供应服务能力重新核定，核定之后该留多少留多少。把保命的缓冲当浪费砍掉，省下的是账面，赔上的是停线。",
+          deliverable:"" },
+        { step:"库存浪费治理分两条线", title:"库存浪费治理分两条线，一条治存量，一条防增量", src:"/assets/public-media/qilylean/daily/assets/audio/2026-12-25/full11.mp3.b64?v=ed46bf4344d2", anchor:"s4",
+          text:"库存浪费治理分两条线，一条治存量，一条防增量。存量这边，由跨部门评审决定复用、替代、退货、合法处置及减值，该用的用起来，该退的退回去，该认的损失认下来。增量这边靠预防：齐套才投产、优化批量、S M E D快速换型、按消耗补货、设在制上限、工程变更时及时停购，从源头不让新浪费产生。有一条红线：减量不得以拖延确认、转移库位或隐瞒不良来实现，把货从这个仓挪到那个仓，报表干净了，浪费一分没少。效果怎么量？异常库存金额压缩率，等于可比基准异常库存金额减去期末可比异常库存金额，再除以可比基准异常库存金额，乘以百分之百。必须在同一分类标准、价格和范围下比较，同时记录新增、实际消耗、退货、处置、减值及转入转出。处置损失和实际资金影响要单独汇总，不把报废或账面减值当现金收益。验收是异常库存净压缩、新增受控，库存准确率、缺料率与交付表现同步受审。",
+          deliverable:"" },
+        { step:"接下来讲现场在制", title:"接下来讲现场在制，这是库存攻坚里最该优先调查的一块", src:"/assets/public-media/qilylean/daily/assets/audio/2026-12-25/full12.mp3.b64?v=7ddcf69be076", anchor:"s5",
+          text:"接下来讲现场在制，这是库存攻坚里最该优先调查的一块。现场在制品，是已经投入却尚未交付的经营资源，钱已经花出去了，货还没交到客户手里。非单件流、批量推式生产、工序能力不均衡、无效投产，容易形成排队、待转序及线边积压，扩大资金、场地和搬运占用，还会延迟质量问题暴露。道理很简单：一批货压在工序之间，前面做错了，要等整批流到检验才发现，返工的量就大了。所以不能只做搬运或清场，把现场扫干净不等于流动变快。正确做法是通过价值流图，也就是V S M，量化各工序间的在制量、等待时间、库龄与账面价值，分清哪些是必要缓冲、哪些是超额积压。先量清楚，再动手整改，这是工程做事的顺序。美国国家标准与技术研究院的制造业扩展伙伴计划推广价值流图析，用的正是这个思路：先把流动画出来、量出来，再谈改善。",
+          deliverable:"" },
+        { step:"在制怎么降", title:"在制怎么降", src:"/assets/public-media/qilylean/daily/assets/audio/2026-12-25/full13.mp3.b64?v=64520ce265fe", anchor:"s5",
+          text:"在制怎么降？优先选择工艺相近、需求相对稳定的产品族，依据客户需求节拍、实测工序周期、品质能力及换型时间，实施产线平衡、单件流单元、标准作业和S M E D快速换型。单件流就是一件做完马上流到下一道工序，不攒批、不等待，问题暴露得快，流动时间也短。丰田汽车的生产方式强调流动与拉动，道理就在这里：让产品流动起来，浪费自己会浮出水面。但也要实事求是：注塑、冲压、热处理这类受工艺批量或换型约束的场景，不硬性追求全工序零库存。改用受控小批流：最小可行转运批量、F I F O先进先出、超市拉动、在制上限，再加上经验证的瓶颈缓冲。达到在制限额，就按规则停止释放新工单，先把现场的货流完，再投新的。攻坚原则记牢：降低无效在制，不降低必要缓冲、良品产出和客户交付能力。先验证单件流试点，再按产品族复制。",
+          deliverable:"" },
+        { step:"在制和流动时间的关系", title:"在制和流动时间的关系，有一条很实用的规律，叫利特尔定律", src:"/assets/public-media/qilylean/daily/assets/audio/2026-12-25/full14.mp3.b64?v=36e8dba65856", anchor:"s5",
+          text:"在制和流动时间的关系，有一条很实用的规律，叫利特尔定律。还是先声明，下面是教学示例，演示数据。按同一流程边界、稳定期间的长期平均值，平均在制量等于平均吞吐率乘以平均流动时间。假设平均产出都是每天贰佰件，在制量由壹仟件降至肆佰件，那么平均流动时间就由五日降至二日，在制量下降了百分之六十。换句话说，产出速度不变，现场压的货越少，每件货从投产到完工就越快，交付周期自然缩短。再算资金账：如果可比的平均单位在制品账面成本都是贰拾元，平均资金占用就由贰万元降至零点八万元，减少壹点二万元。同样要提醒，这不是已回收现金，也不是新增利润。实际验证要以分工序价值、财务复核为准，并同时看准交率、产出和一次合格率，不向其他库位转移积压。麻省理工学院关于生产系统流动性的研究也指出，流动时间与在制量之间存在这种稳定的数量关系，所以压在制不是搞运动，是有账可算的。",
+          deliverable:"" },
+        { step:"第六个主题", title:"第六个主题，M E S协同", src:"/assets/public-media/qilylean/daily/assets/audio/2026-12-25/full15.mp3.b64?v=1da1a80d8d1c", anchor:"s6",
+          text:"第六个主题，M E S协同，用M E S连接计划、现场与经营数据。先把分工讲清。未来建设M E S，建议参考I S A九十五企业与控制系统集成框架，先定义计划权、执行权、数据归属及接口边界，谁有权下计划、谁负责执行、数据归谁管，先说清再上系统。E R P管理订单、物料与财务主账；P M C负责审核及发布可执行计划，可以与A P S高级计划与排程配合；M E S承接工单和工序执行，采集现场实际。仓储、质量由既有模块或W M S仓储管理系统、Q M S质量管理系统协同，具体架构按企业现状选定，不必一刀切。顺序上要记住：计划下达、现场执行、实绩回传、经营复盘，这是一个闭环。系统是为这个闭环服务的，不是为了让现场多填几张表。I S A提出的集成框架，核心就是把企业层与控制层的边界和接口定义清楚，避免各系统各说各话。",
+          deliverable:"" },
+        { step:"协同落地靠数据链", title:"协同落地靠数据链", src:"/assets/public-media/qilylean/daily/assets/audio/2026-12-25/full16.mp3.b64?v=0e98e98e0be9", anchor:"s6",
+          text:"协同落地靠数据链。先建立统一的物料、工单、工序、版本与批次标识，同一事物各系统必须同名。下达的内容包括订单、冻结计划、B O M、工艺路线和标准工时；M E S回传开完工时间、良品、报废、返工、停机及在制状态；仓储确认领退料与合格入库。财务库存以批准过账为准，明确唯一过账来源，避免M E S与E R P重复扣账，一批料扣两次，账就乱了。实际数据回流之后，用于P M C重排、交付预警及库存分析，计划才能越排越准。推广节奏是先试点再推广：逐项验证工单下达、变更与撤销、数量守恒、质量状态、时间戳与库存账实一致。接口须具备唯一业务键、重复报文防护、失败重试、对账与异常告警，断网异常要有受控补录与恢复流程。最后一句要记牢：M E S上线不是改善验收，仍以交付、周转及库存浪费的真实结果衡量。验收标准是：一份计划、一套工单标识、一条可追溯实绩链，系统协同服务生产运营，而不是让现场重复录入。",
+          deliverable:"" },
+        { step:"最后把全年的路线排出来", title:"最后把全年的路线排出来", src:"/assets/public-media/qilylean/daily/assets/audio/2026-12-25/full17.mp3.b64?v=5b8699068a34", anchor:"s7",
+          text:"最后把全年的路线排出来。第一季度，基线与设计：完成主数据治理、现场分工序在制数量及金额盘点，建立可比基线，明确M E S接口、系统权责及验收场景。经营层批准四项目标、试点边界、资源与退出条件，不预设改善比例。这一条很重要：基线没摸清之前先喊改善百分之多少，那是拍脑袋，摸清基线再定目标，才是工程态度。第二季度，验证与试点：以代表产品族验证单件流或受控小批流、有限产能排程和库存交付联动，并按M E S建设进度开展接口试点。试点要选有代表性的产品族，太简单的验不出问题，太难的容易把信心打没。试点的价值在于用真实数据回答三个问题：流动能不能快起来、计划能不能兑现、库存能不能降下来，而且质量和交付不退化。答得上来，才有资格谈复制。",
+          deliverable:"" },
+        { step:"第三季度", title:"第三季度，复制与扩展：仅在业务绩效、数据一致性、质量及服", src:"/assets/public-media/qilylean/daily/assets/audio/2026-12-25/full18.mp3.b64?v=0e5ed5a7a6b2", anchor:"s7",
+          text:"第三季度，复制与扩展：仅在业务绩效、数据一致性、质量及服务验收之后，才按验证标准扩线，系统协同同步复制。没有验收通过就不扩展，这是纪律，防止把试点的问题放大到全厂。第四季度，验收与固化：复核财务影响、系统实绩、岗位职责与异常机制，把验证过的做法写进标准和制度，让改善不依赖某一个人的盯守。治理节奏也要定下来：P M C每日核计划与异常，制造、工程每周复盘瓶颈，物控及仓库每周核积压，信息技术与业务共同复核接口，财务每月核库存与资金占用；经营层每月协调资源，董事会季度审核绩效与风险。日、周、月、季各管一层，问题在哪一层暴露，就在哪一层解决，不往上推，也不往下压。交付物是数据基线、试点证据、责任分工和决策验收记录，全年攻坚要留得下证据链。",
+          deliverable:"" },
+        { step:"收尾之前", title:"收尾之前，把验收的总纲再收一遍", src:"/assets/public-media/qilylean/daily/assets/audio/2026-12-25/full19.mp3.b64?v=9611c02be60d", anchor:"s7",
+          text:"收尾之前，把验收的总纲再收一遍。这一年的攻坚，最终要由交付、资金周转及持续经营能力共同证明：排产有真实产能与物料依据，交付按时率提升、周期缩短、尾部风险下降，库存周转用同口径财务数据确认，异常库存净压缩、新增受控，现场无效在制下降而必要缓冲和良品产出不降，系统协同做到一份计划、一套标识、一条可追溯实绩链。参考依据也交代清楚：丰田汽车的生产方式、A S C M的供应链运作参考模型及其完美订单履约指标、美国国家标准与技术研究院制造业扩展伙伴计划的价值流图析、I S A九十五集成框架、麻省理工学院关于利特尔定律与生产系统流动性的研究。这些是方法来源，具体目标与统计口径必须根据企业自己的基线审批，不能照搬别人的数字。I E的精髓是永远有更好的方法，生产系统的价值，最终要由交付、资金周转及持续经营能力共同证明。",
+          deliverable:"" },
+        { step:"作业与问答", title:"作业与问答", src:"/assets/public-media/qilylean/daily/assets/audio/2026-12-25/full20.mp3.b64?v=b3e1c17ca6e4", anchor:"s7",
+          text:"最后，我留一个作业给大家：请对照自己工厂的现状，做四件小事。第一，挑一条产线，数一数各工序之间的在制量和等待时间，分清必要缓冲和超额积压。第二，拿最近一个月的工单，按今天讲的口径算一次计划准时达成率，到期未完工的也要算进分母。第三，用同口径数据算一次库存周转天数，原材料、在制品、成品分开看。第四，列一张异常库存清单，标明库龄、状态和处置建议。四件事都不大，但做完之后，你对自己工厂的生产系统会有完全不同的认识。作业做完欢迎回来交流，做的过程中遇到口径拿不准、数据对不上的地方，也随时提出来。大家有任何问题，现在都可以提，我们一起讨论，把问题聊透。",
+          deliverable:"" }
+      ]
+      /* chapter -> original-article section (2026-12-25); anchor ids are this page's own (#briefTitle, #s0..#s7). */
+      var CHAPTER_ANCHORS = ['#briefTitle', '#s0', '#s0', '#s1', '#s1', '#s2', '#s2', '#s3', '#s3', '#s4', '#s4', '#s5', '#s5', '#s5', '#s6', '#s6', '#s7', '#s7', '#s7', '#s7'];
+var audio = document.getElementById('qilyLecAudio');
+
+      var current = 0, speed = 1, pitch = 0;
+
+      /* ---- subtitles: sentence split (char-weighted) + sync ---- */
+      var lastRate = null, lastSubIdx = -1;
+      function splitSentences(t){
+        var m = t.match(/[^。！？；…]+[。！？；…]*/g);
+        return m ? m : [t];
+      }
+      CHAPTERS.forEach(function(ch){
+        ch.sentences = splitSentences(ch.text);
+        var total = 0, cum = [0];
+        ch.sentences.forEach(function(s){ total += s.length; cum.push(total); });
+        ch.cum = cum.map(function(v){ return total ? v / total : 0; });
+      });
+      function subIndexFor(ch){
+        if (!audio.duration || !isFinite(audio.duration) || audio.duration <= 0) return 0;
+        var p = Math.min(1, Math.max(0, audio.currentTime / audio.duration));
+        var idx = 0;
+        for (var k = 0; k < ch.sentences.length; k++){ if (p >= ch.cum[k]) idx = k; }
+        return idx;
+      }
+      function updateSubtitle(force){
+        var ch = CHAPTERS[current];
+        var idx = subIndexFor(ch);
+        if (!force && idx === lastSubIdx) return;
+        lastSubIdx = idx;
+        var cur = document.getElementById('qilyLecSubCur');
+        var nxt = document.getElementById('qilyLecSubNext');
+        if (!cur || !nxt) return;
+        cur.textContent = ch.sentences[idx] || '';
+        var nextTxt = ch.sentences[idx + 1];
+        nxt.textContent = nextTxt ? nextTxt : (current < CHAPTERS.length - 1 ? '本段完 · 将自动接下一段' : '本段完 · 全文结束');
+        var card = document.getElementById('qilyLecCh-' + current);
+        if (card){
+          var spans = card.querySelectorAll('.lec-sen');
+          for (var j = 0; j < spans.length; j++) spans[j].classList.toggle('on', j === idx);
+        }
+        lecHighlightArticleSentence(current, idx);
+      }
+      /* play() can reject when called outside a user gesture (iOS Safari):
+         surface it honestly instead of failing silently. */
+      function safePlay(){
+        var p;
+        try{ p = audio.play(); }catch(err){ p = null; }
+        if (p && p.catch) p.catch(function(){
+          setPlayUI(false);
+          document.getElementById('qilyLecNowStep').textContent = '讲课音频 · ' + CHAPTERS[current].step + '（' + (current + 1) + ' / ' + CHAPTERS.length + '）· 点播放继续';
+        });
+      }
+      /* Shared fetch+decode for loadChapter and preloadChapter. */
+      function fetchChapterData(ch, i, stepLabel){
+        fetch(ch.src).then(function(r){ if(!r.ok) throw new Error('audio load failed'); return r.text(); }).then(function(b64){
+          var bin = atob(b64.replace(/\s+/g, ''));
+          var bytes = new Uint8Array(bin.length);
+          for (var k = 0; k < bin.length; k++) bytes[k] = bin.charCodeAt(k);
+          ch.blobUrl = URL.createObjectURL(new Blob([bytes], {type: 'audio/mpeg'}));
+          ch.loading = false;
+          /* v2.6.2 (2026-11-14): preload the NEXT chapter as soon as this one
+             is ready, so tapping next/prev finds it already downloaded
+             instead of starting a cold fetch. The <10s and on-play preloads
+             remain as fallbacks; preloadChapter() no-ops if already loaded. */
+          preloadChapter(i + 1);
+          if (current !== i){
+            if (ch.wantPlay){ ch.wantPlay = false; loadChapter(i, true); }
+            return;
+          }
+          audio.src = ch.blobUrl;
+          audio.load();
+          applyRate();
+          document.getElementById('qilyLecNowStep').textContent = stepLabel;
+          updateSubtitle(true);
+          if (ch.wantPlay){ ch.wantPlay = false; safePlay(); }
+        }).catch(function(){
+          ch.loading = false;
+          if (current !== i){
+            if (ch.wantPlay){ ch.wantPlay = false; document.getElementById('qilyLecNowStep').textContent = '讲课音频 · ' + ch.step + '（' + (i + 1) + ' / ' + CHAPTERS.length + '）· 加载失败，请重试'; }
+            return;
+          }
+          document.getElementById('qilyLecNowStep').textContent = stepLabel + ' · 加载失败，请重试';
+        });
+      }
+      /* Download the next chapter in the background while the current one
+         plays, so tapping "next" hits the cached path and play() still runs
+         inside the tap gesture. */
+      function preloadChapter(i){
+        if (i < 0 || i >= CHAPTERS.length) return;
+        var ch = CHAPTERS[i];
+        if (ch.blobUrl || ch.loading) return;
+        ch.loading = true; ch.wantPlay = false;
+        fetchChapterData(ch, i, '讲课音频 · ' + ch.step + '（' + (i + 1) + ' / ' + CHAPTERS.length + '）');
+      }
+      /* Step to a chapter without skipping: if the target is still loading,
+         just queue the play and wait for its fetch instead of advancing again.
+         v2.6.2 (2026-11-14): a tap on next/prev must NEVER be silent — show
+         "正在加载下一段/上一段…" immediately so the user sees the tap was
+         heard, then play the target as soon as its fetch completes. */
+      function goTo(i, autoplay){
+        if (i < 0) i = 0;
+        if (i > CHAPTERS.length - 1) i = CHAPTERS.length - 1;
+        var ch = CHAPTERS[i];
+        if (ch.loading){
+          ch.wantPlay = ch.wantPlay || autoplay;
+          var dir = (i > current) ? '下一段' : (i < current ? '上一段' : '本段');
+          document.getElementById('qilyLecNowStep').textContent = '正在加载' + dir + ' · ' + ch.step + '（' + (i + 1) + ' / ' + CHAPTERS.length + '）…';
+          return;
+        }
+        loadChapter(i, autoplay);
+      }
+      /* A rapid second tap on prev/next (within 300ms) is one intended step,
+         not two: ignore it. Deliberate steps more than 300ms apart still
+         work, and auto-advance on chapter end bypasses this guard.
+         v2.6.2 (2026-11-14): 1s was too long — a normal single tap after a
+         loading tap felt dead. 300ms still blocks accidental double-taps
+         while letting deliberate steps through. */
+      var lastNavAt = 0;
+      function navGuard(){
+        var now = Date.now();
+        if (now - lastNavAt < 300) return false;
+        lastNavAt = now;
+        return true;
+      }
+
+      /* build chapter cards */
+      var list = document.getElementById('qilyLecChapters');
+      CHAPTERS.forEach(function(ch, i){
+        var el = document.createElement('article');
+        el.className = 'chapter'; el.id = 'qilyLecCh-' + i;
+        var html = '<div class="chapter-head"><div class="ch-num">' + (i===0 ? '序' : (i===CHAPTERS.length-1 ? '结' : i)) + '</div>' +
+          '<h3>' + ch.step + ' · ' + ch.title + '</h3>' +
+          '<button class="ch-play" data-play="' + i + '">▶ 播放本段</button></div>' +
+          '<p>' + ch.sentences.map(function(s){ return '<span class="lec-sen">' + s + '</span>'; }).join('') + '</p>';
+        if (ch.deliverable) html += '<div class="deliverable"><b>交付物与易错点：</b>' + ch.deliverable + '</div>';
+        el.innerHTML = html;
+        list.appendChild(el);
+      });
+
+      function fmt(s){ if(!isFinite(s)) s = 0; s = Math.max(0, Math.floor(s)); return Math.floor(s/60) + ':' + ('0' + (s%60)).slice(-2); }
+
+      function applyRate(){
+        /* Speed uses pitch-preserving time-stretch. When a pitch shift is
+           requested, pitch-preserving is switched off and the rate is
+           compounded so the pitch moves by the chosen semitones.
+           The rate is only re-applied when it actually changed: setting
+           playbackRate on every timeupdate can interrupt playback on iOS. */
+        var rate = (pitch === 0) ? speed : speed * Math.pow(2, pitch / 12);
+        var preserve = (pitch === 0);
+        if (audio.preservesPitch !== preserve){
+          audio.preservesPitch = preserve;
+          audio.mozPreservesPitch = preserve;
+          audio.webkitPreservesPitch = preserve;
+        }
+        if (lastRate !== rate){ audio.playbackRate = rate; lastRate = rate; }
+        document.getElementById('qilyLecSpeedOut').textContent = speed.toFixed(2) + '×';
+        document.getElementById('qilyLecPitchOut').textContent = pitch === 0 ? '原调' : (pitch > 0 ? '+' : '') + pitch + ' 半音';
+        var chips = document.querySelectorAll('#qilyLecSpeedChips .chip');
+        chips.forEach(function(c){ c.classList.toggle('on', Math.abs(parseFloat(c.dataset.speed) - speed) < 0.01); });
+      }
+
+      function loadChapter(i, autoplay){
+        clearAutoNext();
+        current = i;
+        lastRate = null;
+        lastSubIdx = -1;
+        var ch = CHAPTERS[i];
+        var stepLabel = '讲课音频 · ' + ch.step + '（' + (i+1) + ' / ' + CHAPTERS.length + '）';
+        document.getElementById('qilyLecNowStep').textContent = stepLabel;
+        document.getElementById('qilyLecNowTitle').textContent = ch.title;
+        syncMini();
+        document.querySelectorAll('#qily-lecture .lec-sen.on').forEach(function(sp){ sp.classList.remove('on'); });
+        updateSubtitle(true);
+        document.querySelectorAll('#qily-lecture .chapter').forEach(function(el, j){ el.classList.toggle('active', j === i); });
+        document.querySelectorAll('#qily-lecture [data-play]').forEach(function(b, j){ b.textContent = (j === i && !audio.paused) ? '⏸ 播放中' : '▶ 播放本段'; });
+        followChapter(i, autoplay || !audio.paused);
+        if (ch.blobUrl){
+          audio.src = ch.blobUrl;
+          audio.load();
+          applyRate();
+          if (autoplay) safePlay();
+          return;
+        }
+        if (ch.loading){ ch.wantPlay = ch.wantPlay || autoplay; return; }
+        ch.loading = true;
+        ch.wantPlay = autoplay;
+        document.getElementById('qilyLecNowStep').textContent = stepLabel + ' · 加载中…';
+        fetchChapterData(ch, i, stepLabel);
+      }
+
+      function setPlayUI(playing){
+        document.getElementById('qilyLecPlayIcon').style.display = playing ? 'none' : '';
+        document.getElementById('qilyLecPauseIcon').style.display = playing ? '' : 'none';
+        document.querySelectorAll('#qily-lecture [data-play]').forEach(function(b, j){ b.textContent = (j === current && playing) ? '⏸ 播放中' : '▶ 播放本段'; });
+        syncMini();
+      }
+
+      document.getElementById('qilyLecPlayBtn').addEventListener('click', function(){
+        if (!audio.src) { loadChapter(current, true); return; }
+        if (audio.paused) safePlay(); else audio.pause();
+      });
+      document.getElementById('qilyLecPrevBtn').addEventListener('click', function(){ if (navGuard()) goTo(current - 1, true); });
+      document.getElementById('qilyLecNextBtn').addEventListener('click', function(){ if (navGuard()) goTo(current + 1, true); });
+      list.addEventListener('click', function(e){
+        var b = e.target.closest('[data-play]'); if(!b) return;
+        var i = parseInt(b.dataset.play, 10);
+        if (i === current && audio.src){ if (audio.paused) safePlay(); else audio.pause(); }
+        else loadChapter(i, true);
+      });
+
+      audio.addEventListener('play', function(){ clearAutoNext(); setPlayUI(true); preloadChapter(current + 1); scrollToArticle(current); });
+      audio.addEventListener('pause', function(){ setPlayUI(false); });
+      audio.addEventListener('loadedmetadata', function(){
+        document.getElementById('qilyLecDurTime').textContent = fmt(audio.duration);
+        updateSubtitle(true);
+      });
+      audio.addEventListener('timeupdate', function(){
+        document.getElementById('qilyLecCurTime').textContent = fmt(audio.currentTime);
+        if (audio.duration) document.getElementById('qilyLecSeek').value = (audio.currentTime / audio.duration) * 100;
+        updateSubtitle(false);
+        if (audio.duration && audio.duration - audio.currentTime < 10) preloadChapter(current + 1);
+      });
+      /* Auto-advance rule (user-set 2026-11-11, 1.5s from 2026-11-11 21:15):
+         when a segment ends, pause 1.5 seconds, then automatically play the
+         next segment. The 1.5s gap is a short breathing pause between
+         segments, not a stall — the next chapter is preloaded during the
+         pause so the switch is immediate. If the user navigates or presses
+         play during the pause, the timer is cancelled and no auto-advance
+         happens. */
+      var autoNextTimer = null;
+      function clearAutoNext(){ if (autoNextTimer){ clearTimeout(autoNextTimer); autoNextTimer = null; } }
+      audio.addEventListener('ended', function(){
+        if (current >= CHAPTERS.length - 1){ setPlayUI(false); return; }
+        var endedIdx = current;
+        var nextIdx = current + 1;
+        preloadChapter(nextIdx);
+        var stepEl = document.getElementById('qilyLecNowStep');
+        stepEl.textContent = '本段完 · 1.5 秒后自动接下一段';
+        autoNextTimer = setTimeout(function(){
+          autoNextTimer = null;
+          if (current === endedIdx && audio.paused) goTo(nextIdx, true);
+        }, 1500);
+      });
+
+      document.getElementById('qilyLecSeek').addEventListener('input', function(e){
+        if (audio.duration) audio.currentTime = (parseFloat(e.target.value) / 100) * audio.duration;
+      });
+      document.getElementById('qilyLecSpeed').addEventListener('input', function(e){
+        speed = parseFloat(e.target.value); applyRate();
+      });
+      document.getElementById('qilyLecSpeedChips').addEventListener('click', function(e){
+        var c = e.target.closest('[data-speed]'); if(!c) return;
+        speed = parseFloat(c.dataset.speed);
+        document.getElementById('qilyLecSpeed').value = speed; applyRate();
+      });
+      document.getElementById('qilyLecPitch').addEventListener('input', function(e){
+        pitch = parseFloat(e.target.value); applyRate();
+      });
+      document.getElementById('qilyLecVolume').addEventListener('input', function(e){
+        audio.volume = parseFloat(e.target.value);
+        document.getElementById('qilyLecVolOut').textContent = Math.round(audio.volume * 100) + '%';
+      });
+      document.getElementById('qilyLecResetBtn').addEventListener('click', function(){
+        speed = 1; pitch = 0;
+        document.getElementById('qilyLecSpeed').value = 1;
+        document.getElementById('qilyLecPitch').value = 0;
+        applyRate();
+      });
+      document.getElementById('qilyLecCtlToggle').addEventListener('click', function(){
+        var c = document.getElementById('qilyLecControls');
+        var open = c.classList.toggle('open');
+        this.setAttribute('aria-expanded', open);
+        this.textContent = open ? '收起语速 / 音调 / 音量设置' : '语速 / 音调 / 音量设置';
+      });
+
+      /* ---- player auto-hide / pop-out ---- */
+      var playerEl = document.getElementById('qilyLecPlayer');
+      var miniEl = document.getElementById('qilyLecMini');
+      var miniPlayEl = document.getElementById('qilyLecMiniPlay');
+      var miniTitleEl = document.getElementById('qilyLecMiniTitle');
+      var collapseBtn = document.getElementById('qilyLecCollapseBtn');
+      function syncMini(){
+        if (!miniTitleEl || !miniPlayEl) return;
+        var ch = CHAPTERS[current];
+        miniTitleEl.textContent = '讲课音频 · ' + ch.step + ' — ' + ch.title;
+        miniPlayEl.textContent = audio.paused ? '▶' : '⏸';
+      }
+      function setCollapsed(collapsed, manual){
+        playerEl.classList.toggle('qily-lec-collapsed', collapsed);
+        miniEl.classList.toggle('show', collapsed);
+        collapseBtn.textContent = collapsed ? '▴ 展开' : '▾ 收起';
+        if (manual){ try{ localStorage.setItem('qilyLecCollapsed', collapsed ? '1' : '0'); }catch(e){} }
+        syncMini();
+      }
+      collapseBtn.addEventListener('click', function(){ setCollapsed(true, true); });
+      miniEl.addEventListener('click', function(e){
+        if (e.target === miniPlayEl){
+          if (!audio.src){ loadChapter(current, true); }
+          else if (audio.paused){ safePlay(); } else { audio.pause(); }
+          return;
+        }
+        setCollapsed(false, true);
+      });
+      miniEl.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); setCollapsed(false, true); }
+      });
+      try{
+        if (localStorage.getItem('qilyLecCollapsed') !== '0'){ setCollapsed(true, false); }
+      }catch(e){}
+
+      /* ---- subtitle click: jump to the matching chapter card in the article ---- */
+      (function(){
+        var sub = document.getElementById('qilyLecSub');
+        if (!sub) return;
+        function jumpToCard(){
+          var card = document.getElementById('qilyLecCh-' + current);
+          if (!card) return;
+          card.scrollIntoView({behavior: 'smooth', block: 'center'});
+          card.classList.add('sub-flash');
+          setTimeout(function(){ card.classList.remove('sub-flash'); }, 1400);
+        }
+        sub.addEventListener('click',function(ev){/*QILY-LOCATE-20261215*/var ch=CHAPTERS[current];if(!ch||!audio.duration){jumpToCard(current);return;}var p=audio.currentTime/audio.duration;var idx=subIndexFor(ch,p);var tg=ev&&ev.target;if(tg&&tg.closest&&tg.closest('#qilyLecSubNext,.s-next')){idx=Math.min(idx+1,ch.sentences.length-1);}var startP=(ch.cum[idx]||0);followOn=true;followSuspended=false;followLabel();audio.currentTime=Math.max(0,startP*audio.duration+0.01);if(audio.paused){var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){});}try{updateSubtitle();}catch(e){}setTimeout(function(){var span=(typeof lecLastArtSpan!=='undefined')?lecLastArtSpan:null;if(span){span.scrollIntoView({behavior:'smooth',block:'center'});}else{scrollToArticle(current);}},80);});
+        sub.addEventListener('keydown', function(e){
+          if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); jumpToCard(); }
+        });
+      })();
+
+      /* ---- v2.4 follow-the-article: scroll the original text in sync ----
+         While the lecture plays, the matching original section scrolls into
+         view and gets a light-gold background (kept for the whole chapter,
+         moving to the next section when the chapter changes), so the reader
+         can follow the article without staying in the lecture section. Chapter-level sync only:
+         the lecture is a re-teaching, not a verbatim reading, so sentences
+         have no one-to-one article anchor. A manual scroll suspends the
+         follow for the current chapter only; the next chapter resumes it.
+         The toggle is remembered per browser. */
+      var followOn = true, followSuspended = false, followTarget = null;
+      try{ if (localStorage.getItem('qilyLecFollow') === '0') followOn = false; }catch(e){}
+      function followLabel(){
+        var b = document.getElementById('qilyLecFollowBtn');
+        if (!b) return;
+        b.setAttribute('aria-pressed', followOn ? 'true' : 'false');
+        b.textContent='跟随原文';
+      }
+      function scrollToArticle(i){
+        if (!followOn || followSuspended) return;
+        var sel = CHAPTER_ANCHORS[i];
+        var el = sel ? document.querySelector(sel) : null;
+        if (!el) return;
+        if (followTarget && followTarget !== el) followTarget.classList.remove('lec-follow');
+        followTarget = el;
+        el.classList.add('lec-follow');
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+      }
+      function followChapter(i, playing){
+        followSuspended = false;
+        if (playing) scrollToArticle(i);
+      }
+      ['wheel', 'touchmove'].forEach(function(ev){
+        window.addEventListener(ev, function(){
+          if (!audio.paused) followSuspended = true;
+        }, {passive: true});
+      });
+      (function(){
+        var b = document.getElementById('qilyLecFollowBtn');
+        if (!b) return;
+        followLabel();
+        b.addEventListener('click',function(){/*QILY-FOLLOW-20261215*/followOn=true;followSuspended=false;followLabel();try{updateSubtitle();}catch(e){}var span=(typeof lecLastArtSpan!=='undefined')?lecLastArtSpan:null;if(span){span.scrollIntoView({behavior:'smooth',block:'center'});}else{scrollToArticle(current);}});
+      })();
+
+
+      /* ---- v2.6.0 article sentence sync: highlight the sentence being spoken
+         in the ORIGINAL article text, so the class can follow from the article
+         alone while the player is collapsed. The lecture re-teaches rather than
+         reading verbatim, so each lecture sentence is matched to the article
+         sentence in the same section with the longest shared run of characters
+         (longest common substring); a match needs >= 8 shared characters, else
+         no article highlight for that sentence (subtitle + chapter card still
+         highlight). Sentence spans are built once at load; matching is lazy
+         and cached per (chapter, sentence).
+         v4 (2026-12-01): tiered thresholds — a strong literal match (>= 8) or
+         a strong semantic match (>= 0.40) wins as before; in the marginal zone
+         a literal run of >= 6 or a semantic score of >= 0.30 also lights up
+         (19 near-miss sentences that previously stayed dark, e.g. the
+         engineering-department sentence in segment 11 and the horizontal-copy
+         sentence in segment 34). A strong semantic match (>= 0.40) is checked
+         before a marginal literal run (6-7), so a correct meaning match is
+         never displaced by a generic shared phrase (e.g. “中小型制造企业”).
+         Sentences shorter than 8 characters are still never matched. */
+      function lecStripPunct(t){
+        return t.replace(/[。！？；…，、：；""''（）《》【】·—…\s]/g, '');
+      }
+      function lecLCS(a, b){
+        var m = a.length, n = b.length;
+        if (!m || !n) return 0;
+        var prev = [], cur = [], best = 0, i, j;
+        for (j = 0; j <= n; j++){ prev[j] = 0; cur[j] = 0; }
+        for (i = 1; i <= m; i++){
+          for (j = 1; j <= n; j++){
+            if (a.charAt(i - 1) === b.charAt(j - 1)){
+              cur[j] = prev[j - 1] + 1;
+              if (cur[j] > best) best = cur[j];
+            } else {
+              cur[j] = 0;
+            }
+          }
+          var tmp = prev; prev = cur; cur = tmp;
+          for (j = 0; j <= n; j++) cur[j] = 0;
+        }
+        return best;
+      }
+      /* KTV-SEMANTIC-20261125: semantic-scene mapping (Hunter 2026-11-25).
+         Path 1 literal LCS>=8 (existing). Path 2 bigram containment>=0.40.
+         v4 (2026-12-01): marginal zone — LCS>=6 or bigram>=0.30; a strong
+         semantic match (>=0.40) is preferred over a marginal LCS (6-7). */
+      function lecSemanticScore(a, b){
+        if (a.length < 2 || b.length < 2) return 0;
+        var setA = {}, setB = {}, i;
+        for (i = 0; i < a.length - 1; i++) setA[a.substr(i, 2)] = 1;
+        for (i = 0; i < b.length - 1; i++) setB[b.substr(i, 2)] = 1;
+        var inter = 0, total = 0;
+        for (var k in setA){ total++; if (setB[k]) inter++; }
+        return total ? inter / total : 0;
+      }
+      var lecArtSpansBySection = [];
+      function lecWrapArticleSentences(){
+        CHAPTER_ANCHORS.forEach(function(sel, ci){
+          var root = sel ? document.querySelector(sel) : null;
+          var spans = [];
+          if (root){
+            /* v2.6.1: the anchor may be a HEADING, not a container. On the
+               visual page the anchors are h3s whose paragraphs are SIBLINGS,
+               so wrapping only inside the anchor covered just the heading and
+               no article sentence could ever light up (user report 2026-11-11:
+               visual page "还未闭环"). Wrap the anchor PLUS its following
+               siblings up to the next anchor (or the end of the parent). On
+               the model page the anchors are <section> containers, so the
+               range is just the section itself — same behaviour as v2.6.0. */
+            var nextSel = CHAPTER_ANCHORS[ci + 1];
+            var nextEl = (nextSel && nextSel !== sel) ? document.querySelector(nextSel) : null;
+            var els = [root];
+            var sib = root.nextSibling;
+            while (sib){
+              if (sib === nextEl) break;
+              if (sib.nodeType === 1) els.push(sib);
+              sib = sib.nextSibling;
+            }
+            els.forEach(function(el){
+              var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+              var nodes = [];
+              while (walker.nextNode()) nodes.push(walker.currentNode);
+              nodes.forEach(function(node){
+                var parent = node.parentNode;
+                if (!parent) return;
+                /* KTV dark-surface guard (2026-12-10, experience-page lesson):
+                   never wrap text that lives on a dark surface — white text would
+                   vanish under the light-gold sentence highlight. */
+                if (parent.closest && parent.closest('.module-hero,.daily-hero,.hero,[data-qily-dark-surface="true"]')) return;
+                var tag = parent.nodeName;
+                if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return;
+                /* QILY-LECTURE-SVG-TEXT-20261114: never wrap text inside SVG.
+                   An HTML <span> is not renderable inside SVG <text>; wrapping
+                   figure labels in <span class="lec-art-sen"> makes them
+                   invisible (hometown Fig2/Fig3/Fig4, 2026-11-14). */
+                if (parent.closest && parent.closest('svg')) return;
+                var text = node.nodeValue;
+                if (!text || !text.trim()) return;
+                var parts = text.match(/[^。！？；…]+[。！？；…]*/g);
+                if (!parts) return;
+                var frag = document.createDocumentFragment();
+                parts.forEach(function(p){
+                  var sp = document.createElement('span');
+                  sp.className = 'lec-art-sen';
+                  sp.textContent = p;
+                  frag.appendChild(sp);
+                  spans.push(sp);
+                });
+                parent.replaceChild(frag, node);
+              });
+            });
+          }
+          lecArtSpansBySection[ci] = spans;
+        });
+      }
+      function lecArticleSpanFor(chIdx, senIdx){
+        var ch = CHAPTERS[chIdx];
+        if (!ch.artMap) ch.artMap = {};
+        if (ch.artMap.hasOwnProperty(senIdx)) return ch.artMap[senIdx];
+        var best = null, bestScore = 0;
+        var key = lecStripPunct(ch.sentences[senIdx] || '');
+        var spans = lecArtSpansBySection[chIdx] || [];
+        if (key.length >= 8){
+          for (var i = 0; i < spans.length; i++){
+            var cand = lecStripPunct(spans[i].textContent);
+            if (!cand) continue;
+            var score = lecLCS(key, cand);
+            if (score > bestScore){ bestScore = score; best = spans[i]; }
+          }
+          /* KTV-SEMANTIC-20261125: semantic fallback when literal LCS < 8.
+             v4 (2026-12-01): tiered — a strong semantic match (>=0.40) beats a
+             marginal literal run (6-7); otherwise a literal run >= 6 or a
+             semantic score >= 0.30 also matches. The 8-character minimum key
+             length is unchanged: short bridge sentences are never matched. */
+          if (bestScore < 8){
+            var bestSem = 0, bestSemSpan = null;
+            for (var j = 0; j < spans.length; j++){
+              var cand2 = lecStripPunct(spans[j].textContent);
+              if (!cand2) continue;
+              var s = lecSemanticScore(key, cand2);
+              if (s > bestSem){ bestSem = s; bestSemSpan = spans[j]; }
+            }
+            if (bestSem >= 0.40){ bestScore = 8; best = bestSemSpan; }
+            else if (bestScore >= 6){ bestScore = 6; }
+            else if (bestSem >= 0.30){ bestScore = 6; best = bestSemSpan; }
+          }
+        }
+        var found = (bestScore >= 6) ? best : null;
+        ch.artMap[senIdx] = found;
+        return found;
+      }
+      var lecLastArtSpan = null;
+      function lecHighlightArticleSentence(chIdx, senIdx){
+        var span = lecArticleSpanFor(chIdx, senIdx);
+        if (lecLastArtSpan && lecLastArtSpan !== span) lecLastArtSpan.classList.remove('on');
+        lecLastArtSpan = span;
+        if (!span) return;
+        span.classList.add('on');
+        if (followOn && !followSuspended){
+          var r = span.getBoundingClientRect();
+          if (r.top < 80 || r.bottom > window.innerHeight - 320){
+            span.scrollIntoView({behavior: 'smooth', block: 'center'});
+          }
+        }
+      }
+      lecWrapArticleSentences();
+
+      loadChapter(0, false);
+      /* v2.6.2 (2026-11-14): start downloading chapter 1 immediately on page
+         load (in parallel with chapter 0), so the first "next" tap finds it
+         ready instead of starting a cold fetch. */
+      preloadChapter(1);
+</script>
+<!-- QILY-LOCATE-20261216 v20261216-followfix2 -->
+<style id="qily-lec-v2-css">
+#qilyLecSub{height:auto!important;max-height:none!important;overflow:visible!important}
+#qilyLecSub .s-prev,#qilyLecSub .s-cur,#qilyLecSub .s-next{display:block!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;word-break:break-word;line-height:1.55;max-height:none!important;height:auto!important}
+#qilyLecSub .s-prev{opacity:.55;font-size:13px}
+.lec-art-sen.qily-v2-on{background:linear-gradient(transparent 55%,rgba(255,233,168,.95) 55%)!important;outline:1px solid rgba(201,162,39,.45)}
+</style>
+<script>
+(function(){if(window.__qilyLocateV2)return;window.__qilyLocateV2='20261216-followfix2';
+document.documentElement.setAttribute('data-qily-lec-version','20261216-followfix2');
+function $(id){return document.getElementById(id)}
+function norm(s){return (s||'').replace(/[^一-龥a-zA-Z0-9]/g,'')}
+function ensurePrev(){var cur=$('qilyLecSubCur');if(!cur||$('qilyLecSubPrev'))return;var d=document.createElement('div');d.className='s-prev';d.id='qilyLecSubPrev';d.setAttribute('role','button');cur.parentNode.insertBefore(d,cur);}
+function chapter(){try{return (window.CHAPTERS||[])[window.current||0]}catch(e){return null}}
+function sentIdx(){try{return window.lastSubIdx||0}catch(e){return 0}}
+function syncPrev(){ensurePrev();var ch=chapter(),i=sentIdx(),p=$('qilyLecSubPrev');if(p&&ch&&ch.sentences)p.textContent=i>0?ch.sentences[i-1]:'';}
+function bestSpan(){
+ var on=document.querySelector('.lec-art-sen.on');if(on)return on;
+ var ch=chapter(),i=sentIdx();if(!ch||!ch.sentences||!ch.sentences[i])return null;
+ var key=norm(ch.sentences[i]);if(key.length<4)return null;
+ var spans=[].slice.call(document.querySelectorAll('.lec-art-sen'));var best=null,bs=0;
+ spans.forEach(function(sp){var t=norm(sp.textContent);var s=0;for(var n=Math.min(14,key.length);n>=4;n--){if(t.indexOf(key.slice(0,n))>=0){s=n;break}}if(s>bs){bs=s;best=sp}});
+ return bs>=4?best:null;}
+function headingFallback(){var ch=chapter();var heads=[].slice.call(document.querySelectorAll('article h1,article h2,main h1,main h2,h1,h2')).filter(function(h){return h.getClientRects().length&&h.textContent.trim()});
+ if(ch&&ch.anchor){var a=document.getElementById(ch.anchor);if(a)return a}
+ if(ch&&ch.title){var tn=norm(ch.title);for(var i=0;i<heads.length;i++){if(tn.indexOf(norm(heads[i].textContent))>=0)return heads[i]}}
+ return heads[0]||document.querySelector('article,main');}
+function locate(){
+ syncPrev();var t=bestSpan();
+ document.querySelectorAll('.lec-art-sen.qily-v2-on').forEach(function(x){if(x!==t)x.classList.remove('qily-v2-on')});
+ if(t)t.classList.add('qily-v2-on');else t=headingFallback();
+ if(!t)return;
+ var r=t.getBoundingClientRect();
+ if(r.top<90||r.bottom>window.innerHeight-300){try{t.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){t.scrollIntoView()}}
+}
+function followOn(){var b=$('qilyLecFollowBtn');return !b||b.getAttribute('aria-pressed')!=='false'}
+var lastKey='';
+setInterval(function(){var a=$('qilyLecAudio');syncPrev();
+ var key=(window.current||0)+':'+sentIdx();
+ if(a&&!a.paused&&followOn()&&key!==lastKey){lastKey=key;setTimeout(locate,80)}},500);
+document.addEventListener('click',function(e){
+ if(!e.target.closest)return;
+ if(e.target.closest('#qilyLecFollowBtn')){setTimeout(locate,80);setTimeout(locate,700)}
+ else if(e.target.closest('#qilyLecSub')){setTimeout(locate,450);setTimeout(locate,1400)}
+},true);
+ensurePrev();syncPrev();})();
+</script>
 </body></html>
