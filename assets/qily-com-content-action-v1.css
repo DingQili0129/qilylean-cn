@@ -1,3 +1,63 @@
+/* Universal navigation and control feedback (international only).
+   Visual sway is painted with shadows; the pointer target never translates. */
+@property --qily-feedback-sway {syntax:"<length>";inherits:false;initial-value:0px}
+@layer qilyComUniversalFeedback {
+  @keyframes qilyComVisualSway {
+    0%,100% {--qily-feedback-sway:0px}
+    25% {--qily-feedback-sway:-3px}
+    50% {--qily-feedback-sway:3px}
+    75% {--qily-feedback-sway:-1px}
+  }
+  /* Actual focusable links, controls, disclosures and dynamic route elements.
+     Do not change their resting color, dimensions, padding, or typography. */
+  html body :is(a[href]:not([href=""]),button:not(:disabled),summary,select:not(:disabled),
+    input:is([type=button],[type=submit],[type=reset]):not(:disabled),[role=button],[role=link],
+    [data-qily-interaction="route"]):not([aria-disabled="true"]):not([data-qily-interaction="static"]):not(.qily-static-token) {
+    transition-property:color,background-color,border-color,box-shadow,outline-color!important;
+  }
+  /* Static placement for explicitly routed buttons, menus, nav and image entry links.
+     Keep baseline dimensions and avoid a hover moving the hit area off the mouse. */
+  html body :is(header nav a[href],nav a[href],.site-header .brand,header select,
+    .qily-route-action,[data-qily-interaction="route"],.qily-system-axis__step[href],
+    .hero-inner>.toc>a[href],.qily-home-project-visual>a[href],.module-subnav>a[href],
+    #floatDock button,#floatDock a[href],.site-footer a[href],footer a[href]){
+    transform:none!important;translate:none!important;scale:none!important;rotate:none!important;
+  }
+  html body :is(a[href]:not([href=""]),button:not(:disabled),summary,select:not(:disabled),
+    input:is([type=button],[type=submit],[type=reset]):not(:disabled),[role=button],[role=link],
+    [data-qily-interaction="route"]):not([aria-disabled="true"]):not([data-qily-interaction="static"]):not(.qily-static-token):is(:hover,:focus-visible,:active){
+    background-color:#ffe39b!important;color:#12343b!important;-webkit-text-fill-color:#12343b!important;
+    border-color:#caa15f!important;outline:2px solid #caa15f!important;outline-offset:1px!important;
+    box-shadow:var(--qily-feedback-sway,0px) 0 0 2px rgba(202,161,95,.65),0 5px 14px rgba(202,161,95,.18)!important;
+    animation:qilyComVisualSway .36s ease-in-out 1!important;cursor:pointer!important;
+  }
+  html body :is(header nav a[href],nav a[href],header select,.hero-inner>.toc>a[href],.module-subnav>a[href],
+    #floatDock button,#floatDock a[href],button:not(:disabled),summary,select:not(:disabled)):is(:hover,:focus-visible,:active) {
+    background-image:none!important;
+  }
+  /* Photos, artwork, the logo and SVGs keep their original colors. For image cards
+     place the gold feedback on the real outline and the caption, never the image. */
+  html body :is(a.brand,a[href]:has(>img),a[href]:has(>picture),a[href]:has(>video),
+    .qily-home-project-visual>a[href]):is(:hover,:focus-visible,:active) {
+    outline:2px solid #ffe39b!important;
+  }
+  html body .qily-home-project-visual>a[href]:is(:hover,:focus-visible,:active) :is(figcaption,.qily-hero-caption-desktop,.qily-hero-caption-mobile) {
+    background:#ffe39b!important;color:#12343b!important;-webkit-text-fill-color:#12343b!important;
+    border-color:#caa15f!important;
+  }
+  html body .qily-home-project-visual>a[href]:is(:hover,:focus-visible,:active) figcaption :is(span,strong,b) {
+    color:#12343b!important;-webkit-text-fill-color:#12343b!important;
+  }
+  html body :is(a.module-card,a.paper-card,a.project-card,a.project-list-card,a.resource-card,a.knowledge-card,a.qily-value-card,a.qily-ia-card)[href]:is(:hover,:focus-visible,:active) :is(h2,h3,h4,p,small,strong) {
+    color:#12343b!important;-webkit-text-fill-color:#12343b!important;
+  }
+  @media(prefers-reduced-motion:reduce) {
+    html body :is(a[href],button:not(:disabled),summary,select:not(:disabled),input:is([type=button],[type=submit],[type=reset]),[role=button],[role=link],[data-qily-interaction="route"]):is(:hover,:focus-visible,:active) {
+      animation:none!important;transition:none!important;
+    }
+  }
+}
+
 /* COM content action controls, not the persistent navigation or full content-card links.
    A single-line label, visible hover/focus/press feedback without layout movement. */
 @layer qilyComActionRule {
