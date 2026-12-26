@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 1d821e2e02a29405381415402c6ccdb3042ce008
+          ref: 3ba03b7afc8953904446f5f655016f46ca99dfa8
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -31,15 +31,16 @@ jobs:
               pg.wait_for_timeout(1000)
               sec=pg.locator('#qilyHumanResources'); sec.scroll_into_view_if_needed()
               assert sec.locator('.qily-hr-slot').count()==4
+              assert '01｜主理人' in sec.inner_text() and '样板履历' not in sec.inner_text() and '预留卡位' not in sec.inner_text()
               assert sec.locator('.qily-hr-tags li').count()==6
               assert sec.locator('a').count()==1
               assert sec.locator('.qily-hr-placeholder a, .qily-hr-placeholder button').count()==0
               assert sec.locator('a').get_attribute('href').endswith('pdf?v=0b9e21a5e4cd')
               m=sec.evaluate("""el=>{let g=el.querySelector('.qily-hr-grid'),e=el.querySelector('.qily-hr-eyebrow');return {background:getComputedStyle(el).backgroundColor,border:getComputedStyle(el).borderTopWidth,grid:getComputedStyle(g).gridTemplateColumns,color:getComputedStyle(e).color,eyebrowBackground:getComputedStyle(e).backgroundColor,overflow:[...g.children].map(x=>x.scrollWidth-x.clientWidth),page:document.documentElement.scrollWidth-innerWidth}}""")
               print('CHILDREN',sec.locator('.qily-hr-sample').evaluate("el=>[...el.querySelectorAll('*')].map(e=>[e.tagName,e.className,e.textContent,e.clientWidth,e.scrollWidth]).filter(a=>a[4]>a[3]+1)"));print(w,m,sec.evaluate("el=>[!!document.getElementById('qily-human-resources-vi-20261226-v2'),el.getAttribute('style')]"))
-              assert m['color']=='rgb(255, 227, 155)' and m['eyebrowBackground']=='rgb(15, 75, 90)' and m['border']=='4px',m
+              assert m['color']=='rgb(147, 103, 28)' and m['eyebrowBackground']=='rgba(0, 0, 0, 0)' and m['border']=='4px',m
               assert len(m['grid'].split())==(4 if w>767 else 2) and max(m['overflow'])<=1 and m['page']<=1,m
-              a=sec.locator('a');a.scroll_into_view_if_needed();pg.wait_for_timeout(350); measure="e=>{let r=e.getBoundingClientRect();return [r.x+scrollX,r.y+scrollY,r.width,r.height]}"; before=a.evaluate(measure);a.hover();pg.wait_for_timeout(100); after=a.evaluate(measure);print('HOVER',before,after,a.evaluate("e=>[getComputedStyle(e).backgroundColor,getComputedStyle(e).color,getComputedStyle(e).animationName,getComputedStyle(e).transform]"))
+              a=sec.locator('a');a.scroll_into_view_if_needed();pg.mouse.move(1,1);pg.wait_for_timeout(350); normal=a.evaluate("e=>[getComputedStyle(e).backgroundColor,getComputedStyle(e).color]");print('NORMAL',normal);assert normal[0]=='rgb(255, 255, 255)' and normal[1] in ['rgb(15, 75, 90)','rgb(18, 52, 60)','rgb(24, 36, 32)'],normal; measure="e=>{let r=e.getBoundingClientRect();return [r.x+scrollX,r.y+scrollY,r.width,r.height]}"; before=a.evaluate(measure);a.hover();pg.wait_for_timeout(100); after=a.evaluate(measure);print('HOVER',before,after,a.evaluate("e=>[getComputedStyle(e).backgroundColor,getComputedStyle(e).color,getComputedStyle(e).animationName,getComputedStyle(e).transform]"))
               assert all(abs(x-y)<0.1 for x,y in zip(before,after)) and a.evaluate("e=>{let c=getComputedStyle(e).backgroundColor.match(/\\d+/g).map(Number);return c[0]>=240&&c[1]>=215&&c[2]>=140&&c[2]<=190}") and a.evaluate("e=>getComputedStyle(e).transform")=='none'
               pg.locator('#searchInput').fill('OpenAI');pg.wait_for_timeout(500);assert '1 家' in pg.locator('#resultText').inner_text()
               pg.locator('#searchInput').fill('');pg.wait_for_timeout(500);assert '100 家' in pg.locator('#resultText').inner_text()
