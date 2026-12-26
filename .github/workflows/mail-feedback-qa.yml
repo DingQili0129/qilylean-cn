@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ed47ac550f9072bec0640265e13faefcb4c14e8b
+          ref: 75293528e32e5a575d3e0ef1bdcaa4291bae2d85
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -47,7 +47,7 @@ jobs:
               assert pg.locator('#qilyHumanResources .qily-hr-slot').count()==4
               assert pg.locator('#qilyHumanResources .qily-hr-tags li').count()==6
               assert pg.locator('#qilyHumanResources .qily-hr-placeholder-content h3,#qilyHumanResources .qily-hr-placeholder-content p').evaluate_all("els=>els.map(e=>getComputedStyle(e).color)")==['rgb(147, 103, 28)']*6
-              print('PASS',w,'fixed draft / no send / no numbering',flush=True)
+              pg.goto('http://127.0.0.1:8765/',wait_until='domcontentloaded');a=pg.locator('.qily-home-flight-jump a');assert a.inner_text()=='启力精益品牌视觉 ↓';a.click();pg.wait_for_timeout(1200);assert pg.evaluate('location.hash')=='#qily-home-brand-extension';assert pg.locator('#qily-home-brand-extension video').evaluate('e=>e.paused && !e.autoplay');print('PASS',w,'fixed draft / no send / no numbering / brand shortcut',flush=True)
               pg.close()
             b.close()
           PY
