@@ -38,6 +38,7 @@
     { title: '代表项目', url: '/notes/', category: '实践与成果' },
     { title: '信任中心', url: '/trust/', category: '公开记录' }
   ];
+  var TRAINING_LINKS = [{ title: '库存周转率（Inventory Turnover）｜单点培训 OPL', url: '/archive/knowledge/terminology/?opl=Inventory%20Turnover', category: '库存周转天数 · 库存资金占用 · 专项课件' }];
   var MAX_RESULTS = 50;
 
   var dialog = null;
@@ -162,7 +163,7 @@
     var terms = query.split(/[\s,，。；;、|/]+/).map(compact).filter(function (term) { return term.length > 0; });
     list.textContent = '';
     var seen = {};
-    var rows = QUICK_LINKS.concat(index || []).filter(function (row) {
+    var rows = QUICK_LINKS.concat(TRAINING_LINKS, index || []).filter(function (row) {
       if (seen[row.url]) return false;
       seen[row.url] = true;
       return true;
