@@ -1,0 +1,52 @@
+name: QilyLean focused table and hover QA
+on:
+  push:
+    branches: [audit/20261226-table-short-label]
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ae4a6387489046c86b3e5744a410e3bf2ee04198
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          cat > table-qa.py <<'PY'
+          from pathlib import Path
+          from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+          from threading import Thread
+          from functools import partial
+          from playwright.sync_api import sync_playwright
+          import json
+          root=Path.cwd();ts=json.loads("[{\"path\":\"/archive/improvements/lean-operating-system/\",\"tables\":[{\"i\":0,\"cls\":\"method-table\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"},{\"i\":1,\"cls\":\"method-table\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"}]},{\"path\":\"/archive/reference/training/2026-08-08/\",\"tables\":[{\"i\":0,\"cls\":\"rule-table balanced-cols compact-first-col\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"},{\"i\":1,\"cls\":\"rule-table balanced-cols compact-first-col\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"}]},{\"path\":\"/briefs/\",\"tables\":[{\"i\":0,\"cls\":\"rule-table career-table\",\"caption\":\"\",\"header\":true,\"short\":[{\"text\":\"2026年\",\"len\":5,\"lines\":2},{\"text\":\"2025年\",\"len\":5,\"lines\":2},{\"text\":\"2024年\",\"len\":5,\"lines\":2},{\"text\":\"2023年\",\"len\":5,\"lines\":2},{\"text\":\"2022年\",\"len\":5,\"lines\":2},{\"text\":\"2021年\",\"len\":5,\"lines\":2},{\"text\":\"2020年\",\"len\":5,\"lines\":2},{\"text\":\"2019年\",\"len\":5,\"lines\":2}],\"layout\":\"auto\"}]},{\"path\":\"/briefs/archive/2026-07-29/\",\"tables\":[{\"i\":0,\"cls\":\"rule-table compact-first-col\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"},{\"i\":1,\"cls\":\"rule-table compact-first-col\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"}]},{\"path\":\"/briefs/archive/2026-08-08/\",\"tables\":[{\"i\":0,\"cls\":\"rule-table balanced-cols compact-first-col\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"},{\"i\":1,\"cls\":\"rule-table balanced-cols compact-first-col\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"},{\"i\":2,\"cls\":\"rule-table balanced-cols compact-first-col\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"}]},{\"path\":\"/briefs/archive/2026-08-09/\",\"tables\":[{\"i\":0,\"cls\":\"rule-table balanced-cols compact-first-col\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"},{\"i\":1,\"cls\":\"rule-table balanced-cols compact-first-col\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"}]},{\"path\":\"/briefs/archive/2026-08-12/\",\"tables\":[{\"i\":0,\"cls\":\"rule-table balanced-cols compact-first-col\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"},{\"i\":1,\"cls\":\"rule-table balanced-cols compact-first-col\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"},{\"i\":2,\"cls\":\"rule-table balanced-cols compact-first-col\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"}]},{\"path\":\"/briefs/archive/2026-08-14/\",\"tables\":[{\"i\":0,\"cls\":\"rule-table balanced-cols\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"},{\"i\":1,\"cls\":\"rule-table balanced-cols\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"},{\"i\":2,\"cls\":\"rule-table balanced-cols compact-first-col\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"},{\"i\":3,\"cls\":\"rule-table balanced-cols\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"},{\"i\":4,\"cls\":\"rule-table balanced-cols\",\"caption\":\"\",\"header\":true,\"short\":[{\"text\":\"已实现损益收益\",\"len\":7,\"lines\":2}],\"layout\":\"auto\"},{\"i\":5,\"cls\":\"rule-table balanced-cols compact-first-col\",\"caption\":\"\",\"header\":true,\"short\":[{\"text\":\"每月经营评审\",\"len\":6,\"lines\":2}],\"layout\":\"auto\"}]},{\"path\":\"/briefs/archive/2026-09-28/\",\"tables\":[{\"i\":0,\"cls\":\"load-table\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"}]},{\"path\":\"/briefs/archive/2026-10-25/\",\"tables\":[{\"i\":0,\"cls\":\"w43-table\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"}]},{\"path\":\"/briefs/archive/2026-10-27/\",\"tables\":[{\"i\":0,\"cls\":\"qkc-table\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"}]},{\"path\":\"/briefs/archive/2026-11-08/\",\"tables\":[{\"i\":0,\"cls\":\"qv-table\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"},{\"i\":1,\"cls\":\"qv-table\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"},{\"i\":2,\"cls\":\"qv-table\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"}]},{\"path\":\"/briefs/archive/2026-11-10/\",\"tables\":[{\"i\":0,\"cls\":\"hc-table\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"},{\"i\":1,\"cls\":\"hc-table\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"},{\"i\":2,\"cls\":\"hc-table\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"}]},{\"path\":\"/links/hometown-manufacturing/\",\"tables\":[{\"i\":0,\"cls\":\"paper-table\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"},{\"i\":1,\"cls\":\"paper-table\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"},{\"i\":2,\"cls\":\"paper-table\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"},{\"i\":3,\"cls\":\"paper-table\",\"caption\":\"\",\"header\":true,\"short\":[],\"layout\":\"auto\"}]}]")
+          class H(SimpleHTTPRequestHandler):
+           def log_message(self,*a):pass
+          srv=ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=str(root)));Thread(target=srv.serve_forever,daemon=True).start();origin=f'http://127.0.0.1:{srv.server_port}'
+          g={}
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(args=['--no-sandbox'])
+           for width in [1363,428,390,320]:
+            ctx=b.new_context(viewport={'width':width,'height':936});ctx.route('**/*',lambda x:x.continue_() if x.request.url.startswith(origin) and x.request.resource_type not in ['media','image','font'] else x.abort());pg=ctx.new_page()
+            for t in ts:
+             path=t['path'];pg.goto(origin+path,wait_until='domcontentloaded',timeout=10000)
+             d=pg.evaluate("""(ts)=>{let a=[...document.querySelectorAll('main table')];function lines(e){let rng=document.createRange(),walker=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),rects=[];while(walker.nextNode()){let n=walker.currentNode;if(n.textContent.trim()){rng.selectNodeContents(n);rects.push(...rng.getClientRects())}}return new Set(rects.map(x=>Math.round(x.y/3)*3)).size}return{tables:ts.map(t=>{let e=a[t.i],hs=[...e.querySelectorAll(':scope>thead>tr>th')];return{header:hs.length>0&&hs.every(x=>getComputedStyle(x).textAlign==='center'),short:t.short.map(z=>{let c=[...e.querySelectorAll(':scope>tbody>tr>td:first-child')].find(x=>x.innerText.trim()===z.text);return c?{text:z.text,lines:lines(c),white:getComputedStyle(c).whiteSpace}:null})}}),overflow:document.documentElement.scrollWidth-innerWidth}}""",t['tables'])
+             ok=all(q['header'] and all(x and x['lines']==1 for x in q['short']) for q in d['tables']) and d['overflow']<=2;g[f'{width}:{path}']=ok
+             if not ok:print('FAIL',width,path,d,flush=True)
+             if path=='/briefs/archive/2026-08-14/':print('SHORT',width,d,flush=True)
+            ctx.close()
+           # Diagnose measured movement before applying any further rules, do not click links.
+           pg=b.new_page(viewport={'width':1363,'height':936});pg.route('**/*',lambda x:x.continue_() if x.request.url.startswith(origin) and x.request.resource_type not in ['media','image','font'] else x.abort())
+           for path,select in [('/archive/','a.catalog-card'),('/archive/categories/digital-professional/','a.article-link'),('/archive/global-knowledge/','a.card'),('/archive/improvements/visual/','button.m-play'),('/archive/practice/factory-layout/','button.factory-plan-preview'),('/archive/practice/factory-layout/','button.factory-plan-preview-original-thumb'),('/resources/','a.qily-cross-site-primary')]:
+            pg.goto(origin+path,wait_until='domcontentloaded',timeout=8000);e=pg.locator(select).first;e.scroll_into_view_if_needed();pg.mouse.move(0,0);pg.wait_for_timeout(200);get=lambda z:z.evaluate('e=>{let a=[];for(let n=e;n&&a.length<8;n=n.parentElement){let s=getComputedStyle(n),r=n.getBoundingClientRect();a.push({tag:n.tagName,cls:n.className,transform:s.transform,translate:s.translate,y:r.y+scrollY})}return a}');old=get(e);e.hover(timeout=3000);pg.wait_for_timeout(160);after=get(e);print('HOVER_DIAG',path,select,json.dumps([(x['cls'],x['transform'],y['transform'],x['translate'],y['translate'],round(y['y']-x['y'],2)) for x,y in zip(old,after) if x['transform']!=y['transform'] or x['translate']!=y['translate']],ensure_ascii=False),flush=True)
+           b.close()
+          print('SUMMARY',sum(g.values()),len(g));assert len(g)==56 and all(g.values())
+          
+          PY
+          python table-qa.py
