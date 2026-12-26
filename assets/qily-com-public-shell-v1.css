@@ -154,3 +154,15 @@
   }
  }
 }
+
+/* 2026-12-26: anchored, non-layout-moving home feedback, shared VI. */
+@layer qilyComPublic {
+ header.site-header .header-inner > a.brand {overflow:visible!important;isolation:isolate!important;position:relative!important;z-index:4!important}
+ header.site-header .header-inner > a.brand:is(:hover,:focus-visible)::after {content:"返回首页"!important;display:flex!important;align-items:center!important;justify-content:center!important;position:absolute!important;inset:auto!important;top:calc(100% + 7px)!important;left:0!important;right:auto!important;bottom:auto!important;width:max-content!important;min-width:96px!important;height:auto!important;max-width:none!important;margin:0!important;padding:7px 12px!important;box-sizing:border-box!important;background:#ffe39b!important;color:#12343b!important;-webkit-text-fill-color:#12343b!important;border:1px solid #caa15f!important;border-radius:8px!important;box-shadow:0 4px 12px rgba(15,75,90,.2)!important;text-indent:0!important;font-size:15px!important;font-weight:700!important;letter-spacing:0!important;line-height:1.4!important;white-space:nowrap!important;transform:none!important;pointer-events:none!important;opacity:1!important;visibility:visible!important;z-index:5!important}
+}
+
+@layer qilyComPublic {
+ header.site-header #qilyCnPrimaryNavigation > a[data-qily-nav-key="home"]{display:none!important}
+ @media(min-width:1101px){header.site-header #qilyCnPrimaryNavigation{grid-template-columns:repeat(8,minmax(0,1fr))!important} header.site-header #qilyCnPrimaryNavigation > a{font-size:17px!important}}
+ @media(max-width:1100px){header.site-header #qilyCnPrimaryNavigation > a{font-size:16px!important}}
+}
