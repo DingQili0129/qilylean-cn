@@ -459,7 +459,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
       <!-- QILY-HUMAN-RESOURCES:START -->
 <section id="qilyHumanResources" aria-labelledby="qilyHumanResourcesTitle" data-qily-interaction="static">
   <div class="qily-hr-heading"><span class="qily-hr-eyebrow">HUMAN RESOURCES｜专业人才履历</span><h2 id="qilyHumanResourcesTitle">人力资源｜人才履历</h2><p>让专业被看见。预留专业人才履历展示卡位，用于经本人授权的专业经历与能力档案展示；不提供招聘撮合、中介或收费服务。</p></div>
-  <div class="qily-hr-grid" aria-label="预留人才履历卡位">
+  <div class="qily-hr-grid" style="display:grid!important;grid-template-columns:repeat(var(--qily-hr-cols,4),minmax(0,1fr))!important;gap:var(--qily-hr-gap,12px)!important" aria-label="预留人才履历卡位">
     <article class="qily-hr-slot" data-qily-interaction="static"><span class="qily-hr-number">01｜预留卡位</span><h3>人才履历</h3><p>待授权展示</p></article>
     <article class="qily-hr-slot" data-qily-interaction="static"><span class="qily-hr-number">02｜预留卡位</span><h3>人才履历</h3><p>待授权展示</p></article>
     <article class="qily-hr-slot" data-qily-interaction="static"><span class="qily-hr-number">03｜预留卡位</span><h3>人才履历</h3><p>待授权展示</p></article>
@@ -477,7 +477,7 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 #qilyHumanResources .qily-hr-slot h3{color:#0f4b5a!important;font-size:20px!important;line-height:1.35!important;margin:7px 0 3px!important}
 #qilyHumanResources .qily-hr-slot p{color:#526967!important;font-size:15px!important;line-height:1.5!important;margin:0!important}
 #qilyHumanResources .qily-hr-slot:hover{background:#f4f9f8!important;color:#0f4b5a!important;border-color:#aac9c5!important;transform:none!important;animation:none!important;box-shadow:none!important;cursor:default!important}
-@media(max-width:767px){#qilyHumanResources{padding:22px 14px!important;margin:16px 0!important}#qilyHumanResources .qily-hr-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}#qilyHumanResources .qily-hr-slot{padding:13px 10px!important;min-height:96px!important}#qilyHumanResources .qily-hr-slot h3{font-size:18px!important}#qilyHumanResources .qily-hr-heading>p{font-size:16px!important}}
+@media(max-width:767px){#qilyHumanResources{--qily-hr-cols:2!important;--qily-hr-gap:9px!important;padding:22px 14px!important;margin:16px 0!important}#qilyHumanResources .qily-hr-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}#qilyHumanResources .qily-hr-slot{padding:13px 10px!important;min-height:96px!important}#qilyHumanResources .qily-hr-slot h3{font-size:18px!important}#qilyHumanResources .qily-hr-heading>p{font-size:16px!important}}
 </style>
 <!-- QILY-HUMAN-RESOURCES:END -->
 <div class="toolbar"><input id="searchInput" class="search" type="search" placeholder="搜索公司中文名、英文名、国家或技术领域……" aria-label="搜索友情链接"><div class="filters" id="filters"></div><p class="result" id="resultText">当前显示 100 家企业</p></div>
