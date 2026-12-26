@@ -315,3 +315,14 @@
 
 /* Keep the two confirmed compact labels in the speech-marked article on one line without altering the speech DOM. */
 @layer qilyComUniversalFeedback{html:has(link[rel="canonical"][href="https://qilylean.com/briefs/archive/2026-08-14/"]) body main td[data-qily-vi-short-label="20261226"] .lec-art-sen{display:inline!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;max-width:none!important}}
+
+/* 20261226 measured hitbox displacement: remove geometric motion only; retain gold and visual sway feedback. */
+@layer qilyComUniversalFeedback{
+ html:has(link[rel="canonical"][href="https://qilylean.com/archive/"]) body main a.catalog-card[href],
+ html:has(link[rel="canonical"][href="https://qilylean.com/archive/categories/digital-professional/"]) body main a.article-link[href],
+ html:has(link[rel="canonical"][href="https://qilylean.com/archive/global-knowledge/"]) body main a.card[href],
+ html:has(link[rel="canonical"][href="https://qilylean.com/archive/improvements/visual/"]) body main button:is(.m-play,.ch-play):not([disabled]),
+ html:has(link[rel="canonical"][href="https://qilylean.com/archive/practice/factory-layout/"]) body main button.factory-plan-preview:not([disabled]),
+ html:has(link[rel="canonical"][href="https://qilylean.com/resources/"]) body main a.qily-cross-site-primary[href]{transform:none!important;translate:none!important;scale:none!important;rotate:none!important}
+ html:has(link[rel="canonical"][href="https://qilylean.com/archive/improvements/visual/"]) body main .show:has(button:is(.m-play,.ch-play)){transform:none!important;translate:none!important;scale:none!important;rotate:none!important;animation:none!important;transition:none!important}
+}
