@@ -163,6 +163,6 @@
 
 @layer qilyComPublic {
  header.site-header #qilyCnPrimaryNavigation > a[data-qily-nav-key="home"]{display:none!important}
- @media(min-width:1101px){header.site-header #qilyCnPrimaryNavigation{grid-template-columns:repeat(8,minmax(0,1fr))!important} header.site-header #qilyCnPrimaryNavigation > a{font-size:17px!important}}
- @media(max-width:1100px){header.site-header #qilyCnPrimaryNavigation > a{font-size:16px!important}}
+ @media(min-width:1101px){header.site-header #qilyCnPrimaryNavigation{grid-template-columns:repeat(8,minmax(0,1fr))!important} header.site-header #qilyCnPrimaryNavigation > a{font-size:18px!important}}
+ @media(max-width:1100px){header.site-header #qilyCnPrimaryNavigation > a{font-size:18px!important}}
 }
