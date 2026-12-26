@@ -1,0 +1,52 @@
+name: QilyLean resume and current-axis candidate QA
+on:
+  push:
+    branches: [audit/20261226-resume-qa]
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 52560629a005defdf44f346405366f6d529ce189
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          cat > resume-test.py <<'PY'
+          from pathlib import Path
+          from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+          from threading import Thread
+          from functools import partial
+          from playwright.sync_api import sync_playwright
+          import hashlib
+          root=Path.cwd()
+          assets=root/'assets/public-media/assets/resume'
+          assert hashlib.sha256((assets/'ding-qili-resume-2026-12.pdf').read_bytes()).hexdigest()=='0b9e21a5e4cd9939ea791ffc18625ba88ed503f77a94de3272aa93d09610cb31'
+          assert hashlib.sha256((assets/'ding-qili-resume-2026-12-cover.png').read_bytes()).hexdigest()=='a398e0466d94f1be5d2a6d156368a0a71d2e0c532429ccf0262863e4f913ce9b'
+          old=[str(f.relative_to(root)) for f in root.rglob('*.html') if 'ding-qili-resume-2026-11.pdf' in f.read_text(errors='ignore')]
+          print('OLD_PDF_LINKS',old)
+          class H(SimpleHTTPRequestHandler):
+           def log_message(self,*a):pass
+          srv=ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=str(root)));Thread(target=srv.serve_forever,daemon=True).start();origin=f'http://127.0.0.1:{srv.server_port}'
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(args=['--no-sandbox'])
+           for width in [1363,428,390,320]:
+            pg=b.new_page(viewport={'width':width,'height':936});pg.route('**/*',lambda x:x.continue_() if x.request.url.startswith(origin) and x.request.resource_type not in ['media'] else x.abort());pg.goto(origin+'/archive/profile/experience/',wait_until='domcontentloaded',timeout=12000)
+            q=pg.locator('#career-resume-20261102');assert q.locator('h2').inner_text()=='最新版职业简历';assert q.locator('.resume-pdf-kicker').inner_text()=='LATEST RESUME';assert q.locator('.resume-pdf-meta').inner_text()=='A4 × 3页 · PDF 原件';assert q.locator('.resume-pdf-cover-caption').inner_text()=='点击缩略图\n在线预览完整 PDF';assert q.locator('.resume-pdf-cover img').evaluate('e=>e.complete || e.loading==="lazy"');assert q.locator('a[href*="ding-qili-resume-2026-12.pdf"]').count()==3;assert pg.locator('.career-full-card').count()==4 and pg.locator('#qilyLecPlayer').count()==1
+            active=pg.locator('.qily-system-axis__step').first;active.scroll_into_view_if_needed();pg.mouse.move(0,0);pg.wait_for_timeout(160);style=lambda e:e.evaluate('e=>[getComputedStyle(e).backgroundColor,getComputedStyle(e).color,getComputedStyle(e).borderColor,getComputedStyle(e).boxShadow]');pos=lambda e:e.evaluate('e=>{let r=e.getBoundingClientRect();return [r.x+scrollX,r.y+scrollY,r.width,r.height]}');before=style(active);assert before[:3]==['rgb(15, 75, 90)','rgb(255, 255, 255)','rgb(202, 161, 95)'],before
+            r=pos(active);active.hover(timeout=3000);pg.wait_for_timeout(160);hover=style(active);r2=pos(active);assert hover[:2]==['rgb(255, 227, 155)','rgb(18, 52, 59)'],hover;assert max(abs(a-b) for a,b in zip(r,r2))<=1,(r,r2);pg.mouse.move(0,0);pg.wait_for_timeout(500);assert style(active)==before,(width,before,style(active))
+            assert pg.evaluate('document.documentElement.scrollWidth-innerWidth')<=2
+            img=q.locator('.resume-pdf-cover img');img.scroll_into_view_if_needed();pg.wait_for_function("document.querySelector('.resume-pdf-cover img').naturalWidth>0");assert img.evaluate('e=>e.naturalWidth')>500
+            q.screenshot(path=f'resume-{width}.png')
+            print('PASS',width, 'current, hover, stable, undated, 3 PDF links, 4 career blocks, no overflow, cover loaded')
+            pg.close()
+           b.close()
+          print('EXACT_BLOBS AND FOUR_VIEWPORTS_PASS')
+          PY
+          python resume-test.py
