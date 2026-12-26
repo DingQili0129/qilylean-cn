@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 6c92efbcc3d65989431124a30ad4274b6076e095
+          ref: 03ee0a932a68cb6b2a3a1a60de16b5f879bcdde0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -26,7 +26,7 @@ jobs:
           assert hashlib.sha256(f.read_bytes()).hexdigest()=='0b9e21a5e4cd9939ea791ffc18625ba88ed503f77a94de3272aa93d09610cb31'
           assert len(PdfReader(str(f)).pages)==3
           with sync_playwright() as p:
-            b=p.chromium.launch()
+            b=p.chromium.launch(channel='chromium')
             for w in [1363,428,390,320]:
               pg=b.new_page(viewport={'width':w,'height':936},accept_downloads=True)
               pg.goto('http://127.0.0.1:8765/archive/profile/experience/',wait_until='domcontentloaded')
@@ -37,12 +37,14 @@ jobs:
               x,y=box['x']+box['width']/2,box['y']+box['height']/2
               hit=pg.evaluate("([x,y])=>document.elementFromPoint(x,y).closest('a')?.getAttribute('href')",[x,y])
               assert hit and hit.endswith('pdf?v=0b9e21a5e4cd'),hit
-              with pg.expect_popup(timeout=12000) as popup:
+              with pg.context.expect_event('request',predicate=lambda r:'ding-qili-resume-2026-12.pdf?v=0b9e21a5e4cd' in r.url,timeout=12000) as req:
                 pg.mouse.click(x,y)
-              dest=popup.value
-              dest.wait_for_url('**/ding-qili-resume-2026-12.pdf?v=0b9e21a5e4cd',timeout=12000)
               assert pg.locator('.qily-lightbox').count()==0
-              print('PASS',w,dest.url,flush=True)
-              dest.close();pg.close()
+              print('PDF CLICK',w,req.value.url,flush=True)
+              pg.goto('http://127.0.0.1:8765/resources/',wait_until='domcontentloaded');pg.wait_for_timeout(300)
+              gold='rgb(147, 103, 28)'
+              assert pg.locator('#qilyHumanResources .qily-hr-placeholder-content h3,#qilyHumanResources .qily-hr-placeholder-content p').evaluate_all("els=>els.map(e=>getComputedStyle(e).color)")==[gold]*6
+              assert pg.locator('.qily-industry-collaboration__soon').evaluate_all("els=>els.map(e=>getComputedStyle(e).color)")==[gold]*3
+              print('PASS',w,'PDF + all 9 labels',flush=True);pg.close()
             b.close()
           PY
