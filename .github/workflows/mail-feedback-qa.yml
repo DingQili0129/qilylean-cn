@@ -1,0 +1,53 @@
+name: Mail feedback and talent labels QA
+on:
+  push:
+    branches: [audit/mail-feedback-1226]
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ed47ac550f9072bec0640265e13faefcb4c14e8b
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Verify draft generation, no collection and visual layout
+        run: |
+          python -m http.server 8765 > /tmp/qily-http.log 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from urllib.parse import urlsplit,parse_qs
+          with sync_playwright() as p:
+            b=p.chromium.launch()
+            for w in [1363,428,390,320]:
+              pg=b.new_page(viewport={'width':w,'height':936})
+              pg.goto('http://127.0.0.1:8765/about/',wait_until='domcontentloaded')
+              section=pg.locator('#qilyMailFeedback');form=pg.locator('#qilyMailFeedbackForm');link=pg.locator('#qilyMailFeedbackSend')
+              section.scroll_into_view_if_needed()
+              assert form.count()==1 and not form.evaluate('e=>e.checkValidity()')
+              assert form.get_attribute('action')=='mailto:admin@qilylean.com'
+              assert form.locator('input').count()==1 and form.locator('textarea').count()==1 and form.locator('select option').count()==4
+              pg.locator('#qilyMailCategory').select_option('意见与建议')
+              pg.locator('#qilyMailSubject').fill('测试主题 & ? 中文')
+              pg.locator('#qilyMailBody').fill('仅用于离线门禁，未发送。\n第二行；&?')
+              assert form.evaluate('e=>e.checkValidity()')
+              dest=urlsplit(link.get_attribute('href'));parts=parse_qs(dest.query)
+              assert dest.scheme=='mailto' and dest.path=='admin@qilylean.com'
+              assert parts['subject']==['启力精益｜意见与建议｜测试主题 & ? 中文']
+              assert '第二行；&?' in parts['body'][0] and '仅用于离线门禁' in parts['body'][0]
+              metric=section.evaluate("""e=>{const g=e.querySelector('.qily-mail-grid');return {cols:getComputedStyle(g).gridTemplateColumns.split(' ').length,surface:getComputedStyle(e).backgroundColor,overflow:e.scrollWidth-e.clientWidth,fields:[...e.querySelectorAll('input,select,textarea')].map(x=>[x.scrollWidth-x.clientWidth,getComputedStyle(x).backgroundColor]),page:document.documentElement.scrollWidth-innerWidth}}""")
+              print(w,metric,flush=True)
+              assert metric['cols']==(2 if w>767 else 1) and metric['surface']=='rgb(240, 248, 246)' and metric['overflow']<=1 and metric['page']<=1 and all(x[0]<=1 and x[1]=='rgb(255, 255, 255)' for x in metric['fields'])
+              pg.locator('#qilyMailSubject').fill(' ');assert not form.evaluate('e=>e.checkValidity()')
+              pg.goto('http://127.0.0.1:8765/resources/',wait_until='domcontentloaded')
+              assert pg.locator('#qilyHumanResources .qily-hr-number').count()==0
+              assert pg.locator('#qilyHumanResources .qily-hr-slot').count()==4
+              assert pg.locator('#qilyHumanResources .qily-hr-tags li').count()==6
+              assert pg.locator('#qilyHumanResources .qily-hr-placeholder-content h3,#qilyHumanResources .qily-hr-placeholder-content p').evaluate_all("els=>els.map(e=>getComputedStyle(e).color)")==['rgb(147, 103, 28)']*6
+              print('PASS',w,'fixed draft / no send / no numbering',flush=True)
+              pg.close()
+            b.close()
+          PY
