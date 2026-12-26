@@ -1,0 +1,48 @@
+name: Complete resume PDF click QA
+on:
+  push:
+    branches: [audit/resume-thumbnail-1226]
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6c92efbcc3d65989431124a30ad4274b6076e095
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright pypdf
+      - run: python -m playwright install --with-deps chromium
+      - name: Click thumbnail and verify original three-page PDF
+        run: |
+          python -m http.server 8765 > /tmp/qily-http.log 2>&1 &
+          python - <<'PY'
+          import hashlib
+          from pathlib import Path
+          from pypdf import PdfReader
+          from playwright.sync_api import sync_playwright
+          f=Path('assets/public-media/assets/resume/ding-qili-resume-2026-12.pdf')
+          assert hashlib.sha256(f.read_bytes()).hexdigest()=='0b9e21a5e4cd9939ea791ffc18625ba88ed503f77a94de3272aa93d09610cb31'
+          assert len(PdfReader(str(f)).pages)==3
+          with sync_playwright() as p:
+            b=p.chromium.launch()
+            for w in [1363,428,390,320]:
+              pg=b.new_page(viewport={'width':w,'height':936},accept_downloads=True)
+              pg.goto('http://127.0.0.1:8765/archive/profile/experience/',wait_until='domcontentloaded')
+              cover=pg.locator('.resume-pdf-cover');img=cover.locator('img');img.scroll_into_view_if_needed()
+              pg.wait_for_timeout(400)
+              assert img.evaluate("e=>getComputedStyle(e).pointerEvents")=='none'
+              box=img.bounding_box()
+              x,y=box['x']+box['width']/2,box['y']+box['height']/2
+              hit=pg.evaluate("([x,y])=>document.elementFromPoint(x,y).closest('a')?.getAttribute('href')",[x,y])
+              assert hit and hit.endswith('pdf?v=0b9e21a5e4cd'),hit
+              with pg.expect_popup(timeout=12000) as popup:
+                pg.mouse.click(x,y)
+              dest=popup.value
+              dest.wait_for_url('**/ding-qili-resume-2026-12.pdf?v=0b9e21a5e4cd',timeout=12000)
+              assert pg.locator('.qily-lightbox').count()==0
+              print('PASS',w,dest.url,flush=True)
+              dest.close();pg.close()
+            b.close()
+          PY
