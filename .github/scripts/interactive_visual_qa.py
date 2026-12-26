@@ -73,6 +73,38 @@ with sync_playwright() as p:
     require(page.evaluate('document.documentElement.scrollWidth <= innerWidth + 2'),'mobile tool page has no new horizontal overflow')
     page.set_viewport_size({'width':1363,'height':936});page.emulate_media(reduced_motion='reduce');page.goto(base+'/',wait_until='domcontentloaded')
     nav=page.locator('#qilyCnPrimaryNavigation a[href="/archive/profile/tools/"]');nav.scroll_into_view_if_needed();nav.hover();require(nav.evaluate('e=>getComputedStyle(e).animationName')=='none','reduced motion preference respected')
+    # Aircraft: an automatic full fetch must expose controls only after the
+    # original asset is locally playable. Test the real 24-second clip offline.
+    if page.locator('#qily-flight-prebuffer-script-20261226').count():
+        import hashlib
+        media=ROOT/'QilyLean-Flight-V2-Web.mp4'
+        require(media.is_file() and media.stat().st_size==24548400 and hashlib.sha256(media.read_bytes()).hexdigest()=='46584cabe5821fdc604da4a1dccb9fd6ee2c01a190ab432c92c6cd3838e149cf','aircraft original MP4 bytes, size and digest unchanged')
+        flight_browser=p.chromium.launch(channel='chrome',headless=True)
+        flight=flight_browser.new_page(viewport={'width':390,'height':844})
+        flight.route('**/*',lambda route: route.continue_() if route.request.url.startswith((base,'blob:','data:')) else route.abort())
+        flight.on('pageerror',lambda error: print('flight page error:',error,flush=True))
+        flight.on('response',lambda response: print('flight media HTTP:',response.status,flush=True) if 'QilyLean-Flight-V2-Web.mp4' in response.url else None)
+        flight.on('requestfailed',lambda request: print('flight media request failed:',request.failure,flush=True) if 'QilyLean-Flight-V2-Web.mp4' in request.url else None)
+        flight.goto(base+'/',wait_until='domcontentloaded')
+        try:
+            flight.wait_for_function("['ready','error'].includes(document.querySelector('.qily-flight-buffer').dataset.state)",timeout=60000)
+        finally:
+            print('flight readiness diagnostic:',flight.evaluate('''()=>{const b=document.querySelector('.qily-flight-buffer'),v=document.querySelector('#qily-home-brand-extension video');return {state:b.dataset.state,progress:b.querySelector('progress').value,label:b.querySelector('[role=status]').textContent,srcType:v.currentSrc.split(':')[0],readiness:v.readyState,network:v.networkState,mediaError:v.error?.message,h264:v.canPlayType('video/mp4; codecs="avc1.640028, mp4a.40.2"')}}'''),flush=True)
+        assert flight.locator('.qily-flight-buffer').get_attribute('data-state')=='ready','original MP4 was not ready for playback'
+        player=flight.locator('#qily-home-brand-extension video.qily-plane-video')
+        require(player.evaluate("v=>v.paused && v.currentTime===0 && v.controls && v.currentSrc.startsWith('blob:') && v.readyState>=3 && v.videoWidth===1920 && v.videoHeight===1080"),'automatic prefetch ready without autoplay, original 1080p local blob')
+        require(flight.locator('.qily-flight-buffer').evaluate("e=>e.hidden && e.querySelector('progress').value===24548400"),'buffer completion verified before controls exposed')
+        flight.evaluate("""()=>{const v=document.querySelector('#qily-home-brand-extension video'); window.flightQA={waiting:0,stalled:0,error:0};for(const event of ['waiting','stalled','error'])v.addEventListener(event,()=>window.flightQA[event]++);}""")
+        flight.context.set_offline(True)
+        try:
+            player.evaluate("v=>{v.muted=true;return v.play()}")
+            flight.wait_for_function("document.querySelector('#qily-home-brand-extension video').ended",timeout=40000)
+            result=flight.evaluate("""()=>({...window.flightQA,ended:document.querySelector('#qily-home-brand-extension video').ended,current:document.querySelector('#qily-home-brand-extension video').currentTime,duration:document.querySelector('#qily-home-brand-extension video').duration})""")
+            require(result['ended'] and result['duration']==24 and result['current']==24 and not any(result[k] for k in ('waiting','stalled','error')),'unchanged full 24-second offline playback with zero stalls: '+str(result))
+        finally:
+            flight.context.set_offline(False)
+            flight.close()
+            flight_browser.close()
     browser.close()
 server.shutdown()
 print('FAIL' if errors else 'PASS',len(errors),'errors')
