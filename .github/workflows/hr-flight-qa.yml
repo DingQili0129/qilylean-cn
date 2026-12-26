@@ -1,0 +1,55 @@
+name: HR and flight shortcut candidate QA
+on:
+  push:
+    branches: [audit/hr-flight-anchor-1226]
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: da5d1a5984b7d4bc7b60a4a30d9cef037dd0a6d9
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Real browser candidate verification
+        run: |
+          python -m http.server 8765 > /tmp/qily-http.log 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          import hashlib
+          expected='0b9e21a5e4cd9939ea791ffc18625ba88ed503f77a94de3272aa93d09610cb31'
+          assert hashlib.sha256(Path('assets/public-media/assets/resume/ding-qili-resume-2026-12.pdf').read_bytes()).hexdigest()==expected
+          with sync_playwright() as p:
+            b=p.chromium.launch()
+            for w in [1363,428,390,320]:
+              pg=b.new_page(viewport={'width':w,'height':936})
+              pg.goto('http://127.0.0.1:8765/resources/',wait_until='domcontentloaded')
+              pg.wait_for_timeout(1000)
+              sec=pg.locator('#qilyHumanResources'); sec.scroll_into_view_if_needed()
+              assert sec.locator('.qily-hr-slot').count()==4
+              assert sec.locator('.qily-hr-tags li').count()==6
+              assert sec.locator('a').count()==1
+              assert sec.locator('.qily-hr-placeholder a, .qily-hr-placeholder button').count()==0
+              assert sec.locator('a').get_attribute('href').endswith('pdf?v=0b9e21a5e4cd')
+              m=sec.evaluate("""el=>{let g=el.querySelector('.qily-hr-grid'),e=el.querySelector('.qily-hr-eyebrow');return {background:getComputedStyle(el).backgroundColor,border:getComputedStyle(el).borderTopWidth,grid:getComputedStyle(g).gridTemplateColumns,color:getComputedStyle(e).color,eyebrowBackground:getComputedStyle(e).backgroundColor,overflow:[...g.children].map(x=>x.scrollWidth-x.clientWidth),page:document.documentElement.scrollWidth-innerWidth}}""")
+              print(w,m)
+              assert m['color']=='rgb(255, 227, 155)' and m['eyebrowBackground']=='rgb(15, 75, 90)' and m['border']=='4px',m
+              assert len(m['grid'].split())==(4 if w>767 else 2) and max(m['overflow'])<=1 and m['page']<=1,m
+              a=sec.locator('a');a.scroll_into_view_if_needed(); before=a.bounding_box();a.hover();pg.wait_for_timeout(100); after=a.bounding_box()
+              assert before==after and a.evaluate("e=>getComputedStyle(e).backgroundColor")=='rgb(243, 228, 186)'
+              pg.locator('#searchInput').fill('OpenAI');pg.wait_for_timeout(500);assert '1 家' in pg.locator('#resultText').inner_text()
+              pg.locator('#searchInput').fill('');pg.wait_for_timeout(500);assert '100 家' in pg.locator('#resultText').inner_text()
+              pg.goto('http://127.0.0.1:8765/',wait_until='domcontentloaded')
+              pg.locator('.qily-home-flight-jump a').click();pg.wait_for_timeout(1200)
+              assert pg.evaluate("location.hash")=='#qily-home-brand-extension'
+              v=pg.locator('#qily-home-brand-extension video')
+              assert v.count()==1 and v.evaluate("e=>e.paused && !e.autoplay")
+              assert pg.locator('#qily-home-brand-extension').evaluate('e=>e.getBoundingClientRect().top<innerHeight && e.getBoundingClientRect().bottom>0')
+              print('PASS',w)
+              pg.close()
+            b.close()
+          PY
