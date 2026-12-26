@@ -1,0 +1,43 @@
+name: QilyLean human resources candidate QA
+on:
+  push:
+    branches: [audit/20261226-human-resources-qa]
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7b206e5c562769b1fb2d98b43e1d8816c9a1b60d
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          cat > hr-test.py <<'PY'
+          from pathlib import Path
+          from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+          from threading import Thread
+          from functools import partial
+          from playwright.sync_api import sync_playwright
+          root=Path.cwd()
+          class H(SimpleHTTPRequestHandler):
+           def log_message(self,*a):pass
+          srv=ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=str(root)));Thread(target=srv.serve_forever,daemon=True).start();origin=f'http://127.0.0.1:{srv.server_port}'
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(args=['--no-sandbox'])
+           for width in [1363,428,390,320]:
+            pg=b.new_page(viewport={'width':width,'height':936});pg.route('**/*',lambda x:x.continue_() if x.request.url.startswith(origin) and x.request.resource_type not in ['media','image','font'] else x.abort());pg.goto(origin+'/resources/',wait_until='domcontentloaded',timeout=12000);pg.wait_for_function("document.querySelector('#companyGrid').children.length===100",timeout=5000)
+            d=pg.evaluate("""()=>{let a=document.querySelector('#qilyHumanResources'),b=document.querySelector('#qilyPublicKnowledgeInitiative'),c=document.querySelector('.toolbar');return {order:!!(b.compareDocumentPosition(a)&4)&&!!(a.compareDocumentPosition(c)&4),slots:a.querySelectorAll('.qily-hr-slot').length,actions:a.querySelectorAll('a[href],button,input').length,cols:getComputedStyle(a.querySelector('.qily-hr-grid')).gridTemplateColumns.split(' ').length,count:document.querySelector('#companyGrid').children.length,overflow:document.documentElement.scrollWidth-innerWidth} }""")
+            assert d['order'] and d['slots']==4 and d['actions']==0 and d['cols']==(4 if width>767 else 2) and d['count']==100 and d['overflow']<=2,d
+            e=pg.locator('.qily-hr-slot').first;e.scroll_into_view_if_needed();sty=lambda z:z.evaluate('e=>[getComputedStyle(e).backgroundColor,getComputedStyle(e).boxShadow,getComputedStyle(e).transform,getComputedStyle(e).animationName,getComputedStyle(e).cursor]');before=sty(e);e.hover(timeout=2000);pg.wait_for_timeout(200);assert sty(e)==before and before[-1]=='default',(before,sty(e))
+            pg.locator('#searchInput').fill('OpenAI');pg.wait_for_function("document.querySelector('#companyGrid').children.length===1",timeout=5000);pg.locator('#searchInput').fill('');pg.wait_for_function("document.querySelector('#companyGrid').children.length===100",timeout=5000)
+            pg.locator('#qilyHumanResources').screenshot(path=f'hr-{width}.png');print('PASS',width,d,'static hover unchanged; search 100→1→100');pg.close()
+           b.close()
+          print('FOUR_VIEWPORTS_PASS')
+          PY
+          python hr-test.py
