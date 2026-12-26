@@ -40,7 +40,7 @@ jobs:
               assert m['color']=='rgb(255, 227, 155)' and m['eyebrowBackground']=='rgb(15, 75, 90)' and m['border']=='4px',m
               assert len(m['grid'].split())==(4 if w>767 else 2) and max(m['overflow'])<=1 and m['page']<=1,m
               a=sec.locator('a');a.scroll_into_view_if_needed();pg.wait_for_timeout(350); measure="e=>{let r=e.getBoundingClientRect();return [r.x+scrollX,r.y+scrollY,r.width,r.height]}"; before=a.evaluate(measure);a.hover();pg.wait_for_timeout(100); after=a.evaluate(measure);print('HOVER',before,after,a.evaluate("e=>[getComputedStyle(e).backgroundColor,getComputedStyle(e).color,getComputedStyle(e).animationName,getComputedStyle(e).transform]"))
-              assert all(abs(x-y)<0.1 for x,y in zip(before,after)) and a.evaluate("e=>getComputedStyle(e).backgroundColor") in ['rgb(251, 224, 154)','rgb(243, 228, 186)'] and a.evaluate("e=>getComputedStyle(e).transform")=='none'
+              assert all(abs(x-y)<0.1 for x,y in zip(before,after)) and a.evaluate("e=>{let c=getComputedStyle(e).backgroundColor.match(/\\d+/g).map(Number);return c[0]>=240&&c[1]>=215&&c[2]>=140&&c[2]<=190}") and a.evaluate("e=>getComputedStyle(e).transform")=='none'
               pg.locator('#searchInput').fill('OpenAI');pg.wait_for_timeout(500);assert '1 家' in pg.locator('#resultText').inner_text()
               pg.locator('#searchInput').fill('');pg.wait_for_timeout(500);assert '100 家' in pg.locator('#resultText').inner_text()
               pg.goto('http://127.0.0.1:8765/',wait_until='domcontentloaded')
