@@ -281,3 +281,12 @@
     transition:background-color .14s ease,color .14s ease,border-color .14s ease,box-shadow .14s ease!important;
   }
 }
+
+/* 2026-12-26 confirmed dark-surface contrast findings; exact audited routes only. */
+@layer qilyComUniversalFeedback {
+ html:has(link[rel="canonical"]:is([href$="/archive/knowledge/terminology/baseline/"],[href$="/archive/knowledge/terminology/pph/"],[href$="/archive/knowledge/terminology/owner/"])) body #main section.opl-main .opl-inner > a.back.qily-route-action:not(:hover,:focus-visible,:active){color:#FFE39B!important;-webkit-text-fill-color:#FFE39B!important;opacity:1!important}
+ html:has(link[rel="canonical"]:is([href$="/archive/knowledge/terminology/baseline/"],[href$="/archive/knowledge/terminology/pph/"],[href$="/archive/knowledge/terminology/owner/"])) body #main section.opl-main .opl-inner > a.back.qily-route-action:is(:hover,:focus-visible,:active){background:#FFE39B!important;color:#12343b!important;-webkit-text-fill-color:#12343b!important}
+ html:has(link[rel="canonical"][href$="/archive/reference/production-operations-organization/"]) body section.document-hero figure.hero-cover > figcaption{color:#FFE39B!important;-webkit-text-fill-color:#FFE39B!important;opacity:1!important}
+ html:has(link[rel="canonical"]:is([href$="/archive/reference/reference-audit-documents/"],[href$="/archive/reference/reference-iatf16949-core-tools/"],[href$="/archive/reference/reference-materials/"],[href$="/archive/reference/reference-one-piece-flow/"])) body section.hero .hero-inner .summary > strong{color:#FFE39B!important;-webkit-text-fill-color:#FFE39B!important;opacity:1!important}
+ html:has(link[rel="canonical"][href$="/courses/lean-waste/"]) body #main section.module-hero.knowledge-brief-hero .module-inner > span.module-eyebrow{color:#FFE39B!important;-webkit-text-fill-color:#FFE39B!important;opacity:1!important}
+}
