@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 7b206e5c562769b1fb2d98b43e1d8816c9a1b60d
+          ref: b467d6ade857e7efc8749a59a4b7cfdc18b112b9
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
