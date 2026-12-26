@@ -1,0 +1,86 @@
+name: QilyLean public contrast audit (read-only)
+on:
+  push:
+    branches: [audit/20261226-public-contrast]
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser and audit dependency
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Audit public pages without changing production
+        run: |
+          mkdir -p audit-output
+          cat > audit.py <<'PY'
+          #!/usr/bin/env python3
+          """Read-only audit of the current static site. Outputs JSONL findings, no website writes."""
+          from pathlib import Path
+          import urllib.request
+          from urllib.parse import urlsplit
+          from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+          from threading import Thread
+          from functools import partial
+          from playwright.async_api import async_playwright
+          import argparse,asyncio,json,xml.etree.ElementTree as ET,time
+          ap=argparse.ArgumentParser();ap.add_argument('--root',required=True);ap.add_argument('--out',required=True);ap.add_argument('--workers',type=int,default=2);a=ap.parse_args()
+          root='https://qilylean.com';out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
+          paths=sorted(set(urlsplit(x.text).path for x in ET.fromstring(urllib.request.urlopen(root+'/sitemap.xml',timeout=15).read()).iter() if x.tag.endswith('loc') and x.text))
+          origin=root
+          JS="""()=>{
+          function rgb(x){const m=x.match(/rgba?\\(([^)]*)\\)/);if(!m)return null;const v=m[1].split(/[,\\s\\/]+/).filter(Boolean).map(Number);return v.length>=3&&v.slice(0,3).every(Number.isFinite)?v:null}
+          function l(c){return c.slice(0,3).map(x=>x/255).map(v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)).reduce((t,x,i)=>t+x*[.2126,.7152,.0722][i],0)}
+          function bg(e){let chain=[];for(let a=e;a;a=a.parentElement){let c=getComputedStyle(a);if(c.backgroundImage.includes('gradient')){let m=c.backgroundImage.match(/rgba?\\([^)]*\\)/g);if(m?.length){let g=m.map(rgb).filter(Boolean);if(g.length&&g.every(x=>x.length===3||x[3]>.8))return {c:g.reduce((best,x)=>l(x)<l(best)?x:best),kind:'gradient-darkest',selector:a.tagName+'.'+a.className?.toString().slice(0,90)}}}let p=rgb(c.backgroundColor);if(p&&(p.length===3||p[3]>.85))return {c:p,kind:'solid',selector:a.tagName+'.'+a.className?.toString().slice(0,90)};if(p&&p[3]>0.05) return null}return null}
+          function selector(e){let parts=[];for(let a=e;a&&parts.length<4;a=a.parentElement){let p=a.tagName.toLowerCase();if(a.id){parts.unshift('#'+a.id);break}if(a.classList?.length)p+='.'+[...a.classList].slice(0,3).join('.');parts.unshift(p)}return parts.join(' > ')}
+          let matches=[],seen=new Set();
+          for(let e of document.querySelectorAll('main *,header *,footer *')){if(e.closest('svg,script,style,template,[aria-hidden=true]'))continue;let t=[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).filter(Boolean).join(' ');if(t.length<2||!e.getClientRects().length)continue;let st=getComputedStyle(e);if(st.visibility!=='visible'||st.display==='none'||Number(st.opacity)<.3||st.fontSize==='0px')continue;let f=rgb(st.webkitTextFillColor||st.color),b=bg(e);if(!f||!b||f.length>3&&f[3]<.8||l(f)>.3||b.c[1]<b.c[0]+8||b.c[2]<b.c[0]+8||l(b.c)>.28)continue;let a=l(f),v=l(b.c);let cr=(Math.max(a,v)+.05)/(Math.min(a,v)+.05);if(cr>=4.5)continue;let k=selector(e)+'|'+f+'|'+b.c;if(seen.has(k))continue;seen.add(k);matches.push({selector:selector(e),text:t.slice(0,100),fg:f,bg:b.c,contrast:Math.round(cr*100)/100,bgKind:b.kind,bgSource:b.selector})}
+          return {matches,terms:[...document.querySelectorAll('.top20 .top20-in>p')].map(e=>({text:e.textContent.slice(0,100),color:getComputedStyle(e).webkitTextFillColor,background:bg(e)}))};
+          }"""
+          async def go():
+           q=asyncio.Queue()
+           for path in paths:q.put_nowait(path)
+           lock=asyncio.Lock();finished=[];start=time.time()
+           async with async_playwright() as pw:
+            b=await pw.chromium.launch(args=['--no-sandbox'])
+            async def worker():
+             ctx=await b.new_context(viewport={'width':1363,'height':936})
+             async def route(req):
+              if not req.request.url.startswith(origin) or req.request.resource_type in ['image','media','font']:await req.abort()
+              else:await req.continue_()
+             await ctx.route('**/*',route);pg=await ctx.new_page()
+             while not q.empty():
+              try:path=q.get_nowait()
+              except asyncio.QueueEmpty:break
+              rec={'path':path}
+              try:
+               resp=await pg.goto(origin+path,wait_until='domcontentloaded',timeout=12000)
+               rec['status']=resp.status if resp else None;rec.update(await pg.evaluate(JS))
+              except Exception as e:rec['error']=str(e)[:200]
+              async with lock:
+               with (out/'results.jsonl').open('a') as f:f.write(json.dumps(rec,ensure_ascii=False)+'\n')
+               finished.append(rec)
+               if len(finished)%25==0:print('progress',len(finished),'/',len(paths),flush=True)
+              q.task_done()
+             await ctx.close()
+            await asyncio.gather(*(worker() for _ in range(min(a.workers,3))))
+            await b.close()
+           ok=[x for x in finished if x.get('status')==200 and 'error' not in x];hits=[x for x in ok if x.get('matches')]
+           summary={'routes':len(paths),'checked':len(finished),'ok':len(ok),'pages_with_candidates':len(hits),'candidate_count':sum(len(x['matches']) for x in hits),'errors':[x['path'] for x in finished if x not in ok],'elapsed':time.time()-start,'site_root':str(root)}
+           (out/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2));print(summary,flush=True)
+          asyncio.run(go())
+          PY
+          python audit.py --root https://qilylean.com --out audit-output --workers 2
+      - name: Preserve partial or completed evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qilylean-international-contrast-audit
+          path: audit-output/
+          retention-days: 3
