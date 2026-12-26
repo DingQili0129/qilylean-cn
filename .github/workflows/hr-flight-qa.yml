@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: da5d1a5984b7d4bc7b60a4a30d9cef037dd0a6d9
+          ref: 8d5bb8e2896b160aa8dde25631f481d65e93dfe0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -36,7 +36,7 @@ jobs:
               assert sec.locator('.qily-hr-placeholder a, .qily-hr-placeholder button').count()==0
               assert sec.locator('a').get_attribute('href').endswith('pdf?v=0b9e21a5e4cd')
               m=sec.evaluate("""el=>{let g=el.querySelector('.qily-hr-grid'),e=el.querySelector('.qily-hr-eyebrow');return {background:getComputedStyle(el).backgroundColor,border:getComputedStyle(el).borderTopWidth,grid:getComputedStyle(g).gridTemplateColumns,color:getComputedStyle(e).color,eyebrowBackground:getComputedStyle(e).backgroundColor,overflow:[...g.children].map(x=>x.scrollWidth-x.clientWidth),page:document.documentElement.scrollWidth-innerWidth}}""")
-              print(w,m)
+              print(w,m,sec.evaluate("el=>[!!document.getElementById('qily-human-resources-vi-20261226-v2'),el.getAttribute('style')]"))
               assert m['color']=='rgb(255, 227, 155)' and m['eyebrowBackground']=='rgb(15, 75, 90)' and m['border']=='4px',m
               assert len(m['grid'].split())==(4 if w>767 else 2) and max(m['overflow'])<=1 and m['page']<=1,m
               a=sec.locator('a');a.scroll_into_view_if_needed(); before=a.bounding_box();a.hover();pg.wait_for_timeout(100); after=a.bounding_box()
