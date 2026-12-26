@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: a60d662572fadb8a494d2b663b2ae7bee605d2ce
+          ref: 1d821e2e02a29405381415402c6ccdb3042ce008
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -36,7 +36,7 @@ jobs:
               assert sec.locator('.qily-hr-placeholder a, .qily-hr-placeholder button').count()==0
               assert sec.locator('a').get_attribute('href').endswith('pdf?v=0b9e21a5e4cd')
               m=sec.evaluate("""el=>{let g=el.querySelector('.qily-hr-grid'),e=el.querySelector('.qily-hr-eyebrow');return {background:getComputedStyle(el).backgroundColor,border:getComputedStyle(el).borderTopWidth,grid:getComputedStyle(g).gridTemplateColumns,color:getComputedStyle(e).color,eyebrowBackground:getComputedStyle(e).backgroundColor,overflow:[...g.children].map(x=>x.scrollWidth-x.clientWidth),page:document.documentElement.scrollWidth-innerWidth}}""")
-              print(w,m,sec.evaluate("el=>[!!document.getElementById('qily-human-resources-vi-20261226-v2'),el.getAttribute('style')]"))
+              print('CHILDREN',sec.locator('.qily-hr-sample').evaluate("el=>[...el.querySelectorAll('*')].map(e=>[e.tagName,e.className,e.textContent,e.clientWidth,e.scrollWidth]).filter(a=>a[4]>a[3]+1)"));print(w,m,sec.evaluate("el=>[!!document.getElementById('qily-human-resources-vi-20261226-v2'),el.getAttribute('style')]"))
               assert m['color']=='rgb(255, 227, 155)' and m['eyebrowBackground']=='rgb(15, 75, 90)' and m['border']=='4px',m
               assert len(m['grid'].split())==(4 if w>767 else 2) and max(m['overflow'])<=1 and m['page']<=1,m
               a=sec.locator('a');a.scroll_into_view_if_needed();pg.wait_for_timeout(350); measure="e=>{let r=e.getBoundingClientRect();return [r.x+scrollX,r.y+scrollY,r.width,r.height]}"; before=a.evaluate(measure);a.hover();pg.wait_for_timeout(100); after=a.evaluate(measure);print('HOVER',before,after,a.evaluate("e=>[getComputedStyle(e).backgroundColor,getComputedStyle(e).color,getComputedStyle(e).animationName,getComputedStyle(e).transform]"))
