@@ -238,4 +238,4 @@ body[data-cn-public-kind="terminology"] .mirror-article-fidelity .term-opl-conta
 body[data-cn-public-kind="terminology"] .mirror-article-fidelity{--qily-forest:#0f4b5a;--qily-teal:#178b94;--qily-line:#d5e4e3;--qily-ink:#182420;--qily-muted:#5f7474}
 
 /* 2026-12-26: shared OPL brand slogan, preserving print and screen content. */
-body[data-cn-public-kind="terminology"] .mirror-article-fidelity .term-opl-brandbar>span,body[data-cn-public-kind="terminology"] .mirror-article-fidelity .term-opl-running-head>span{color:#FFE39B!important;-webkit-text-fill-color:#FFE39B!important;opacity:1!important;-webkit-text-stroke:.35px #82672e}
+body[data-cn-public-kind="terminology"] .mirror-article-fidelity .term-opl-brandbar>span,body[data-cn-public-kind="terminology"] .mirror-article-fidelity .term-opl-running-head>span{color:#93671C!important;-webkit-text-fill-color:#93671C!important;opacity:1!important;-webkit-text-stroke:0}
