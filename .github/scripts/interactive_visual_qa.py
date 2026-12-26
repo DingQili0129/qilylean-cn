@@ -79,10 +79,18 @@ with sync_playwright() as p:
         import hashlib
         media=ROOT/'QilyLean-Flight-V2-Web.mp4'
         require(media.is_file() and media.stat().st_size==24548400 and hashlib.sha256(media.read_bytes()).hexdigest()=='46584cabe5821fdc604da4a1dccb9fd6ee2c01a190ab432c92c6cd3838e149cf','aircraft original MP4 bytes, size and digest unchanged')
-        flight=browser.new_page(viewport={'width':390,'height':844})
-        flight.route('**/*',lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
+        flight_browser=p.chromium.launch(channel='chrome',headless=True)
+        flight=flight_browser.new_page(viewport={'width':390,'height':844})
+        flight.route('**/*',lambda route: route.continue_() if route.request.url.startswith((base,'blob:','data:')) else route.abort())
+        flight.on('pageerror',lambda error: print('flight page error:',error,flush=True))
+        flight.on('response',lambda response: print('flight media HTTP:',response.status,flush=True) if 'QilyLean-Flight-V2-Web.mp4' in response.url else None)
+        flight.on('requestfailed',lambda request: print('flight media request failed:',request.failure,flush=True) if 'QilyLean-Flight-V2-Web.mp4' in request.url else None)
         flight.goto(base+'/',wait_until='domcontentloaded')
-        flight.wait_for_function("document.querySelector('.qily-flight-buffer').dataset.state==='ready'",timeout=60000)
+        try:
+            flight.wait_for_function("['ready','error'].includes(document.querySelector('.qily-flight-buffer').dataset.state)",timeout=60000)
+        finally:
+            print('flight readiness diagnostic:',flight.evaluate('''()=>{const b=document.querySelector('.qily-flight-buffer'),v=document.querySelector('#qily-home-brand-extension video');return {state:b.dataset.state,progress:b.querySelector('progress').value,label:b.querySelector('[role=status]').textContent,srcType:v.currentSrc.split(':')[0],readiness:v.readyState,network:v.networkState,mediaError:v.error?.message,h264:v.canPlayType('video/mp4; codecs="avc1.640028, mp4a.40.2"')}}'''),flush=True)
+        assert flight.locator('.qily-flight-buffer').get_attribute('data-state')=='ready','original MP4 was not ready for playback'
         player=flight.locator('#qily-home-brand-extension video.qily-plane-video')
         require(player.evaluate("v=>v.paused && v.currentTime===0 && v.controls && v.currentSrc.startsWith('blob:') && v.readyState>=3 && v.videoWidth===1920 && v.videoHeight===1080"),'automatic prefetch ready without autoplay, original 1080p local blob')
         require(flight.locator('.qily-flight-buffer').evaluate("e=>e.hidden && e.querySelector('progress').value===24548400"),'buffer completion verified before controls exposed')
@@ -96,6 +104,7 @@ with sync_playwright() as p:
         finally:
             flight.context.set_offline(False)
             flight.close()
+            flight_browser.close()
     browser.close()
 server.shutdown()
 print('FAIL' if errors else 'PASS',len(errors),'errors')
