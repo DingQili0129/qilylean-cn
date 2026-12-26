@@ -9,6 +9,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 22
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 45d336a2949593adbd9b78d22460e3c30481d392
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            **/*.html
+            **/*.css
+            **/*.js
+            /sitemap.xml
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -16,14 +26,13 @@ jobs:
         run: |
           python -m pip install playwright
           python -m playwright install --with-deps chromium
-      - name: Audit public pages without changing production
+      - name: Audit exact current source locally without changing production
         run: |
           mkdir -p audit-output
           cat > audit.py <<'PY'
           #!/usr/bin/env python3
           """Read-only audit of the current static site. Outputs JSONL findings, no website writes."""
           from pathlib import Path
-          import urllib.request
           from urllib.parse import urlsplit
           from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
           from threading import Thread
@@ -31,9 +40,11 @@ jobs:
           from playwright.async_api import async_playwright
           import argparse,asyncio,json,xml.etree.ElementTree as ET,time
           ap=argparse.ArgumentParser();ap.add_argument('--root',required=True);ap.add_argument('--out',required=True);ap.add_argument('--workers',type=int,default=2);a=ap.parse_args()
-          root='https://qilylean.com';out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
-          paths=sorted(set(urlsplit(x.text).path for x in ET.fromstring(urllib.request.urlopen(root+'/sitemap.xml',timeout=15).read()).iter() if x.tag.endswith('loc') and x.text))
-          origin=root
+          root=Path(a.root).resolve();out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
+          paths=sorted(set(urlsplit(x.text).path for x in ET.parse(root/'sitemap.xml').getroot().iter() if x.tag.endswith('loc') and x.text))
+          class H(SimpleHTTPRequestHandler):
+           def log_message(self,*args):pass
+          s=ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=str(root)));Thread(target=s.serve_forever,daemon=True).start();origin=f'http://127.0.0.1:{s.server_port}'
           JS="""()=>{
           function rgb(x){const m=x.match(/rgba?\\(([^)]*)\\)/);if(!m)return null;const v=m[1].split(/[,\\s\\/]+/).filter(Boolean).map(Number);return v.length>=3&&v.slice(0,3).every(Number.isFinite)?v:null}
           function l(c){return c.slice(0,3).map(x=>x/255).map(v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)).reduce((t,x,i)=>t+x*[.2126,.7152,.0722][i],0)}
@@ -76,7 +87,15 @@ jobs:
            (out/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2));print(summary,flush=True)
           asyncio.run(go())
           PY
-          python audit.py --root https://qilylean.com --out audit-output --workers 2
+          python audit.py --root . --out audit-output --workers 2
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          rs=[json.loads(l) for l in Path('audit-output/results.jsonl').read_text().splitlines()]
+          for r in rs:
+            if r.get('terms') and r['path']=='/archive/knowledge/terminology/': print('TERM',json.dumps(r['terms'],ensure_ascii=False))
+            if r.get('matches'): print('FINDING',r['path'],json.dumps(r['matches'],ensure_ascii=False))
+          PY
       - name: Preserve partial or completed evidence
         if: always()
         uses: actions/upload-artifact@v4
