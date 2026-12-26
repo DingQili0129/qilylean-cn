@@ -312,3 +312,6 @@
  html:has(link[rel="canonical"][href="https://qilylean.com/briefs/"]) body main .career-table col.career-year-col{width:6em!important;min-width:6em!important}
  main .career-table>tbody>tr>td:first-child,main .career-table>tbody>tr>td:first-child>a,main td[data-qily-vi-short-label="20261226"]{white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important}
 }
+
+/* Keep the two confirmed compact labels in the speech-marked article on one line without altering the speech DOM. */
+@layer qilyComUniversalFeedback{html:has(link[rel="canonical"][href="https://qilylean.com/briefs/archive/2026-08-14/"]) body main td[data-qily-vi-short-label="20261226"] .lec-art-sen{display:inline!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;max-width:none!important}}
