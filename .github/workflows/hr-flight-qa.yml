@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 3ba03b7afc8953904446f5f655016f46ca99dfa8
+          ref: 6af8dbb2cd69f0f041199a3500d23069561e8461
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -35,6 +35,7 @@ jobs:
               assert sec.locator('.qily-hr-tags li').count()==6
               assert sec.locator('a').count()==1
               assert sec.locator('.qily-hr-placeholder a, .qily-hr-placeholder button').count()==0
+              borders=sec.locator('.qily-hr-placeholder').evaluate_all("els=>els.map(e=>[getComputedStyle(e).borderTopWidth,getComputedStyle(e).borderTopStyle,getComputedStyle(e).backgroundColor])");print('BORDERS',borders);assert all(x==['1px','solid','rgb(255, 255, 255)'] for x in borders)
               assert sec.locator('a').get_attribute('href').endswith('pdf?v=0b9e21a5e4cd')
               m=sec.evaluate("""el=>{let g=el.querySelector('.qily-hr-grid'),e=el.querySelector('.qily-hr-eyebrow');return {background:getComputedStyle(el).backgroundColor,border:getComputedStyle(el).borderTopWidth,grid:getComputedStyle(g).gridTemplateColumns,color:getComputedStyle(e).color,eyebrowBackground:getComputedStyle(e).backgroundColor,overflow:[...g.children].map(x=>x.scrollWidth-x.clientWidth),page:document.documentElement.scrollWidth-innerWidth}}""")
               print('CHILDREN',sec.locator('.qily-hr-sample').evaluate("el=>[...el.querySelectorAll('*')].map(e=>[e.tagName,e.className,e.textContent,e.clientWidth,e.scrollWidth]).filter(a=>a[4]>a[3]+1)"));print(w,m,sec.evaluate("el=>[!!document.getElementById('qily-human-resources-vi-20261226-v2'),el.getAttribute('style')]"))
