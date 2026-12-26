@@ -1,0 +1,64 @@
+name: QilyLean full table and current feedback candidate QA
+on:
+  push:
+    branches: [audit/20261226-table-vi-v2]
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 560514860183b7dd7c57fac166cf7e26bc093387
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          cat > vi-audit.py <<'PY'
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+          from threading import Thread
+          from functools import partial
+          from playwright.sync_api import sync_playwright
+          import json,xml.etree.ElementTree as ET,time,re
+          root=Path.cwd();out=Path('audit-output');out.mkdir(exist_ok=True);routes=sorted(set(urlsplit(x.text).path for x in ET.parse(root/'sitemap.xml').getroot().iter() if x.tag.endswith('loc') and x.text))
+          class H(SimpleHTTPRequestHandler):
+           def log_message(self,*a):pass
+          srv=ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=str(root)));Thread(target=srv.serve_forever,daemon=True).start();origin=f'http://127.0.0.1:{srv.server_port}'
+          JS="""()=>{function rgb(x){let m=x.match(/rgba?\\(([^)]*)\\)/);return m?m[1].split(/[,\\s\\/]+/).filter(Boolean).map(Number):null}function l(c){return c.slice(0,3).map(x=>x/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((t,x,i)=>t+x*[.2126,.7152,.0722][i],0)}let t=[];for(let [i,a] of [...document.querySelectorAll('main table')].entries()){if(a.closest('.term-opl-dialog,.opl-table-wrap,.matrix-wrap,.qily-decision-matrices')||a.matches('.ql-decision-compare,.compare,.role-table,.decision-table,.capacity-matrix'))continue;let hs=[...a.querySelectorAll(':scope>thead>tr>th')];if(!hs.length)continue;let c=rgb(getComputedStyle(hs[0]).backgroundColor);if(!c||c[1]<c[0]+8||c[2]<c[0]+8||l(c)>.28)continue;let labels=[...a.querySelectorAll(':scope>tbody>tr>td:first-child')];let short=labels.map(e=>{let text=e.innerText.trim();let rng=document.createRange();rng.selectNodeContents(e);let lines=new Set([...rng.getClientRects()].map(x=>Math.round(x.y))).size;return {text:text.slice(0,40),len:text.length,lines}}).filter(x=>x.len<=8&&x.lines>1);let bad=hs.some(e=>getComputedStyle(e).textAlign!=='center');if(bad||short.length)t.push({i,cls:a.className,caption:a.caption?.innerText||'',header:bad,short,layout:getComputedStyle(a).tableLayout})}let h=[...document.querySelectorAll('main>section.page-hero>.content:has(>h1)')].map(e=>({paddingTop:getComputedStyle(e).paddingTop,paddingBottom:getComputedStyle(e).paddingBottom})).filter(x=>parseFloat(x.paddingTop)<30||parseFloat(x.paddingBottom)<30);let cand=[...document.querySelectorAll('main a[href],main button')].filter(e=>e.getClientRects().length&&e.textContent.trim()&&!e.closest('.term-opl-dialog')).slice(0,150);let groups={};for(let e of cand){let k=e.tagName+'.'+[...e.classList].sort().join('.');if(!groups[k])groups[k]=e.textContent.trim().slice(0,65)}return {tables:t,hero:h,groups}}"""
+          results=[];seen=set()
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(args=['--no-sandbox']);ctx=b.new_context(viewport={'width':1363,'height':936})
+           ctx.route('**/*',lambda x:x.continue_() if x.request.url.startswith(origin) and x.request.resource_type not in ['media','image','font'] else x.abort());pg=ctx.new_page()
+           for n,path in enumerate(routes):
+            rec={'path':path}
+            try:
+             res=pg.goto(origin+path,wait_until='domcontentloaded',timeout=8000);rec['status']=res.status if res else None;rec.update(pg.evaluate(JS))
+             rec['interactionSamples']=[]
+             for key,txt in rec['groups'].items():
+              if key in seen or not txt:continue
+              if len(rec['interactionSamples'])>=3:break
+              # Only actual links/buttons, sampled by visible text, no clicks.
+              loc=pg.get_by_text(txt,exact=True).first
+              try:
+               e=loc.locator('xpath=ancestor-or-self::*[self::a or self::button][1]');e.scroll_into_view_if_needed(timeout=1200);pg.mouse.move(0,0);pg.wait_for_timeout(80);pos=lambda z:z.evaluate('e=>{let r=e.getBoundingClientRect();return [r.x+scrollX,r.y+scrollY,r.width,r.height]}');sty=lambda z:z.evaluate('e=>[getComputedStyle(e).backgroundColor,getComputedStyle(e).color,getComputedStyle(e).animationName]');p=pos(e);before=sty(e);e.hover(timeout=1500);pg.wait_for_timeout(130);after=sty(e);q=pos(e);pg.mouse.move(0,0);pg.wait_for_timeout(240);end=sty(e);rec['interactionSamples'].append({'class':key,'text':txt,'before':before,'after':after,'stable':max(abs(x-y) for x,y in zip(p,q))<=1,'stop':end[2]=='none'});seen.add(key)
+              except:pass
+             rec.pop('groups',None)
+            except Exception as e:rec['error']=str(e)[:200]
+            results.append(rec)
+            with (out/'vi-audit.jsonl').open('a') as f:f.write(json.dumps(rec,ensure_ascii=False)+'\n')
+            if n%50==0:print('progress',n+1,'/',len(routes),flush=True)
+           b.close()
+          tot={'routes':len(routes),'ok':sum(r.get('status')==200 and 'error' not in r for r in results),'table_candidates':sum(len(r.get('tables',[])) for r in results),'title_candidates':sum(len(r.get('hero',[])) for r in results),'interaction_samples':sum(len(r.get('interactionSamples',[])) for r in results)};print('SUMMARY',tot);(out/'summary.json').write_text(json.dumps(tot))
+          for r in results:
+           if r.get('tables'):print('TABLE',r['path'],json.dumps(r['tables'],ensure_ascii=False))
+           if r.get('hero'):print('TITLE',r['path'],json.dumps(r['hero'],ensure_ascii=False))
+           for x in r.get('interactionSamples',[]):
+            if x['before']==x['after'] or not x['stable'] or x['after'][2]=='none' or not x['stop']:print('INTERACTION_REVIEW',r['path'],json.dumps(x,ensure_ascii=False))
+          PY
+          python vi-audit.py
